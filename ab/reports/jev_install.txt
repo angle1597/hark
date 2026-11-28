@@ -1,0 +1,10 @@
+install_rc=0 install_secs=33
+model.safetensors: OK
+sha256sum: README.md: No such file or directory
+README.md: FAILED open or read
+sha256sum: requirements.txt: No such file or directory
+requirements.txt: FAILED open or read
+tokenizer_config.json: OK
+tokenizer.json: OK
+sha256sum: WARNING: 5 listed files could not be read
+first_chapter_score_secs=250

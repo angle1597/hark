@@ -1,0 +1,8 @@
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+[transformers] You are using a model of type `jev_dual` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+ab/baseline/main/第005章.md	174	0	2	250	0.109	0.448	33	0.566
+  最差: 0.5663 他拿左手大拇指按着罐盖边缘，磨了一夜的铁皮已经薄得像纸，稍微一用力，凹下去一小块。
+  最差: 0.5619 天空静止了两秒。
+  最差: 0.5089 岛上的泥土散发着股生硬的味道，闻着像新刷上墙还没干透的腻子粉。
+  最差: 0.5047 味道是真的，甜得牙根发酸，但年代不对。
+  最差: 0.4598 吼声从他嗓子里爆开，在空旷的云层上方震出回音。

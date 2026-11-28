@@ -1,0 +1,21 @@
+===== 1. oh-story 句式扫描
+/home/runner/work/hark/hark/ab/baseline/main/第004章.md:5:1: [advisory] micro-action-tic: 微动作复读：「了下/了一下」式轻量补语 13 处（6.9/千字）；同一反应模板高密度复现是机械指纹，合并动作 beat、换具体细节，别每个动作都补一个轻反应尾巴。 (了两下 了一会 了一声 了一圈 了气 了一下)
+/home/runner/work/hark/hark/ab/baseline/main/第004章.md:5:1: [advisory] metaphor-density-tic: 比喻密度过高：像/好像/仿佛/如同等比喻标记 8 处（4.2/千字）；保留最有叙事功能的少数比喻，其余回到直白情绪、角色判断、对话或具体后果，不要换成新比喻或小动作。 (手机还在兜里，早没电了，他摸出来按了两下，黑屏里照出他半张脸，跟鬼一样 | 砖不够高，他又把另一边塌下来的土块捧过来垒了一排，垒得歪歪扭扭，像小孩过家家搭...)
+/home/runner/work/hark/hark/ab/baseline/main/第004章.md:89:1: [advisory] negation-pair-tic: 否定对偶偏多：「没A，也没B」式叙述 7 处；写人物没做什么是英文式节奏，改成他做了什么（留一两处真正要强调的）。 (没有往他身上瞟，也没有 | 没光，周姐那边也没 | 没追着问，也不 | 没落地，也没)
+===== 2. oh-story 退化扫描
+===== 3. general-novel 7Gate 闸口
+字数：3100（正文非空白字符，不含标题行）/ 2520（汉字）
+结果：通过
+===== 4. humanizer 去味指数（≥90 过）
+index=99
+===== 5. 自制扫描
+汉字 2520
+[WARN] 句号密度每百字 3.1（目标5–8）
+自制扫描： 通过
+===== 6. sloptrim-zh detect_zh（Apache-2.0；ai_tell_score ≤20 即 clean 过）
+SLOPTRIM	82_zh_numerals	{"label": "时间、时长、价钱用了中文数字（偏好，仅提示）", "count": 5, "samples": ["十…", "一…", "二十…"]}
+SLOPTRIM	85_opener_sameness	{"label": "段首或连续句首雷同（仅提示）", "count": 3, "samples": ["段首“程蛋”×11", "段首“他把”×3", "段首“那边”×4"]}
+SLOPTRIM	58_em_dash_overuse	{"label": "破折号过多（每段≥2）", "count": 1, "samples": ["“嗤——啦，嗤——啦。”"]}
+sloptrim_score=0
+===== 汇总: patterns=1 degeneration=0 gate=0 index=99 custom=0 sloptrim=0
+总判定：通过

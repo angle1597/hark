@@ -1,0 +1,85 @@
+{
+ "model": "gemini-4-hydrogen",
+ "model_info": {
+  "name": "models/gemini-4-hydrogen",
+  "displayName": "Gemini 4 Hydrogen",
+  "version": "3.0",
+  "inputTokenLimit": 1048576,
+  "outputTokenLimit": 65536,
+  "supportedGenerationMethods": [
+   "generateContent",
+   "countTokens",
+   "batchGenerateContent"
+  ],
+  "thinking": true,
+  "temperature": 1,
+  "maxTemperature": 2,
+  "topP": 0.95,
+  "description": "Gemini 4 Hydrogen"
+ },
+ "thinking": {
+  "low": {
+   "ok": true,
+   "thoughts": 135,
+   "out": 9,
+   "secs": 1.4,
+   "answer": "23 12",
+   "error": ""
+  },
+  "high": {
+   "ok": false,
+   "thoughts": null,
+   "out": null,
+   "secs": 0,
+   "answer": "",
+   "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  "medium": {
+   "ok": true,
+   "thoughts": 148,
+   "out": 9,
+   "secs": 4.3,
+   "answer": "23 12",
+   "error": ""
+  },
+  "minimal": {
+   "ok": false,
+   "thoughts": null,
+   "out": null,
+   "secs": 0,
+   "answer": "",
+   "error": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Thinking level MINIMAL is not supported for this model. Please retry with other thinking level.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
+  }
+ },
+ "first_response_headers": {
+  "X-Gemini-Service-Tier": "standard",
+  "Content-Type": "application/json; charset=UTF-8",
+  "Vary": "X-Origin",
+  "Date": "Sat, 28 Nov 2026 10:02:55 GMT",
+  "Server": "scaffolding on HTTPServer2",
+  "X-XSS-Protection": "0",
+  "X-Frame-Options": "SAMEORIGIN",
+  "X-Content-Type-Options": "nosniff",
+  "Server-Timing": "gfet4t7; dur=1352",
+  "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+  "Accept-Ranges": "none",
+  "Connection": "close",
+  "Transfer-Encoding": "chunked"
+ },
+ "temperature": {
+  "0.0": [
+   "锦绣良缘",
+   "盛世良缘"
+  ],
+  "2.0": [
+   "佳期婚礼",
+   "悦喜婚庆"
+  ],
+  "5.0(越界)": {
+   "ok": false,
+   "status": 400,
+   "error": "{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"* GenerateContentRequest.generation_config.temperature: temperature must be in the range [0.0, 2.0].\\n\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
+  }
+ },
+ "available": true
+}

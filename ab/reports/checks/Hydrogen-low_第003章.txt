@@ -1,0 +1,31 @@
+===== 1. oh-story 句式扫描
+/home/runner/work/hark/hark/novel/hydrogen-ab/low/第003章.md:21:13: [advisory] em-dash: 旁白破折号偏密：4 处（2.1/千字）；保留关键反转、系统提示或情绪揭底拍，其余按功能改逗号或冒号。 (六步，我猛地回头—— | 生产日期和保质期—— | 。我没舍得烧水泡——那桶十升装的塑料 | 、没人要的大包裹——)
+===== 2. oh-story 退化扫描
+===== 3. general-novel 7Gate 闸口
+字数：2528（正文非空白字符，不含标题行）/ 2167（汉字）
+[FAIL] 字数不足：2528 < 下限 3000（差 472 字）；按章纲各情节点的预算对账，缺口补在缺回合的情节点里，不在章末加感想、不新增事件
+
+命中 2 处（blocking 2 / advisory 0，需人工改写）：
+  第189行 [blocking] [禁用词] 仿佛
+      我站在原地，浑身的血仿佛都凉透了。
+  第123行 [blocking] [毒句式] 否定排比（没有X，没有Y连排）: 没有吃的，没有喝的
+      里面没有吃的，没有喝的。
+
+结果：未通过
+===== 4. humanizer 去味指数（≥90 过）
+index=85
+===== 5. 自制扫描
+汉字 2167
+[FAIL] 禁用词「仿佛」×1
+[FAIL] 旁白破折号 ×4
+[WARN] Tier2 套词每千字 6.0（上限3）
+[WARN] 句号密度每百字 3.6（目标5–8）
+自制扫描： 未通过
+===== 6. sloptrim-zh detect_zh（Apache-2.0；ai_tell_score ≤20 即 clean 过）
+SLOPTRIM	25_question_answer	{"label": "自问自答", "count": 1, "samples": ["为什么？\n\n因为"]}
+SLOPTRIM	56_boldface	{"label": "粗体当装饰", "count": 1, "samples": ["**有人在看。**"]}
+SLOPTRIM	2_model_dialect	{"label": "模型腔／网文腔用语", "count": 2, "samples": ["家人们"]}
+SLOPTRIM	82_zh_numerals	{"label": "时间、时长、价钱用了中文数字（偏好，仅提示）", "count": 3, "samples": ["一…"]}
+sloptrim_score=16
+===== 汇总: patterns=1 degeneration=0 gate=1 index=85 custom=1 sloptrim=16
+总判定：未通过

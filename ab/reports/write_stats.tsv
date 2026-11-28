@@ -1,0 +1,4 @@
+档位	章	字数	耗时秒	请求数	输入token	思考token	输出token	结束原因
+low	1	2249	24	3	10958	None	2267	STOP
+low	2	3470	36	1	13493	1951	3501	STOP
+low	3	2173	24	2	16987	None	2198	STOP

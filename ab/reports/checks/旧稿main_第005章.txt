@@ -1,0 +1,17 @@
+===== 1. oh-story 句式扫描
+/home/runner/work/hark/hark/ab/baseline/main/第005章.md:67:1: [advisory] negation-pair-tic: 否定对偶偏多：「没A，也没B」式叙述 3 处；写人物没做什么是英文式节奏，改成他做了什么（留一两处真正要强调的）。 (没有大餐，也没有 | 没有肉，也没有 | 不见包裹，也没)
+===== 2. oh-story 退化扫描
+===== 3. general-novel 7Gate 闸口
+字数：3439（正文非空白字符，不含标题行）/ 3005（汉字）
+结果：通过
+===== 4. humanizer 去味指数（≥90 过）
+index=93
+===== 5. 自制扫描
+汉字 3005
+自制扫描： 通过
+===== 6. sloptrim-zh detect_zh（Apache-2.0；ai_tell_score ≤20 即 clean 过）
+SLOPTRIM	82_zh_numerals	{"label": "时间、时长、价钱用了中文数字（偏好，仅提示）", "count": 6, "samples": ["一…", "十…", "三…"]}
+SLOPTRIM	85_opener_sameness	{"label": "段首或连续句首雷同（仅提示）", "count": 4, "samples": ["段首“程蛋”×16", "段首“看客”×3", "段首“他把”×4"]}
+sloptrim_score=0
+===== 汇总: patterns=1 degeneration=0 gate=0 index=93 custom=0 sloptrim=0
+总判定：通过

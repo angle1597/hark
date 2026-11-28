@@ -1,0 +1,19 @@
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+[transformers] You are using a model of type `jev_dual` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+novel/hydrogen-ab/low/第001章.md	119	0	2	176	0.139	0.454	26	0.764
+  最差: 0.7637 没有风声，没有惨叫，像一块石头丢进了棉絮里。
+  最差: 0.6306 下一秒，我肩膀剧烈地抖了起来，两只手捂住脸，指缝留出一道刚好能露出一只眼睛的宽度，嗓音哑着往外挤哭腔：
+  最差: 0.5911 我盯着那小包，咽了口唾沫，喉咙干得像吞了把沙子。
+  最差: 0.5812 不行，太僵硬了，像假笑。
+  最差: 0.5272 还是没响，像扔进了另一个世界。
+Traceback (most recent call last):
+  File "/home/runner/work/hark/hark/ab/jev_score.py", line 27, in <module>
+    fp = pathlib.Path(f); ss = sents(fp.read_text(encoding="utf-8"))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'novel/hydrogen-ab/high/第001章.md'

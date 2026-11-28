@@ -1,0 +1,17 @@
+===== 1. oh-story 句式扫描
+===== 2. oh-story 退化扫描
+===== 3. general-novel 7Gate 闸口
+字数：3317（正文非空白字符，不含标题行）/ 2813（汉字）
+结果：通过
+===== 4. humanizer 去味指数（≥90 过）
+index=96
+===== 5. 自制扫描
+汉字 2813
+自制扫描： 通过
+===== 6. sloptrim-zh detect_zh（Apache-2.0；ai_tell_score ≤20 即 clean 过）
+SLOPTRIM	2_model_dialect	{"label": "模型腔／网文腔用语", "count": 6, "samples": ["家人们"]}
+SLOPTRIM	82_zh_numerals	{"label": "时间、时长、价钱用了中文数字（偏好，仅提示）", "count": 14, "samples": ["一…", "十六…", "十…"]}
+SLOPTRIM	85_opener_sameness	{"label": "段首或连续句首雷同（仅提示）", "count": 2, "samples": ["段首“程蛋”×9", "段首“南边”×3"]}
+sloptrim_score=5
+===== 汇总: patterns=0 degeneration=0 gate=0 index=96 custom=0 sloptrim=5
+总判定：通过

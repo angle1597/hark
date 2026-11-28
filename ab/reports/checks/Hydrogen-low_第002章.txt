@@ -1,0 +1,30 @@
+===== 1. oh-story 句式扫描
+/home/runner/work/hark/hark/novel/hydrogen-ab/low/第002章.md:19:3: [advisory] negation-parade: 否定排比：「没有X，没有Y…」/「没X，没有Y，只是Z」是 AI 高频排比模板；删掉否定清单，直接写现场实际有什么，最多留一个最有信息量的否定。 (没有罐头，没有水，)
+/home/runner/work/hark/hark/novel/hydrogen-ab/low/第002章.md:37:7: [advisory] not-is-comparison: 高频 AI 对比句式；删掉否定铺垫，直接写后项（直白情绪、判断、对话或具体细节皆可）。 (不是我演砸了，是上面那个“看客”，嫌我哭得太假，直接给我扔了块砖头砸场子)
+/home/runner/work/hark/hark/novel/hydrogen-ab/low/第002章.md:236:1: [advisory] not-is-comparison: 高频 AI 对比句式；删掉否定铺垫，直接写后项（直白情绪、判断、对话或具体细节皆可）。 (不是风吹歪的！ 是上面那个看客，故意挑的那边)
+===== 2. oh-story 退化扫描
+===== 3. general-novel 7Gate 闸口
+字数：4033（正文非空白字符，不含标题行）/ 3463（汉字）
+
+命中 2 处（blocking 2 / advisory 0，需人工改写）：
+  第89行 [blocking] [禁用词] 似乎
+      大姐骂完，似乎消了气，低头摆弄起自己脚边的东西。隐约能听见她自言自语地嘟囔：
+  第19行 [blocking] [毒句式] 否定排比（没有X，没有Y连排）: 没有罐头，没有水，甚至连包榨菜都没有
+      里头没有罐头，没有水，甚至连包榨菜都没有。
+
+结果：未通过
+===== 4. humanizer 去味指数（≥90 过）
+index=94
+===== 5. 自制扫描
+汉字 3463
+[FAIL] 旁白破折号 ×2
+[WARN] Tier2 套词每千字 4.0（上限3）
+[WARN] 句号密度每百字 3.0（目标5–8）
+自制扫描： 未通过
+===== 6. sloptrim-zh detect_zh（Apache-2.0；ai_tell_score ≤20 即 clean 过）
+SLOPTRIM	82_zh_numerals	{"label": "时间、时长、价钱用了中文数字（偏好，仅提示）", "count": 7, "samples": ["一…", "两…", "十…"]}
+SLOPTRIM	85_opener_sameness	{"label": "段首或连续句首雷同（仅提示）", "count": 3, "samples": ["段首“我把”×3", "段首“就在”×3", "段首“东北”×3"]}
+SLOPTRIM	58_em_dash_overuse	{"label": "破折号过多（每段≥2）", "count": 1, "samples": ["“呜哇——！妈呀——！我想回家啊——！救命啊——！”"]}
+sloptrim_score=0
+===== 汇总: patterns=1 degeneration=0 gate=1 index=94 custom=1 sloptrim=0
+总判定：未通过
