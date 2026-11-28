@@ -1,0 +1,166 @@
+{
+  "chapter": 1,
+  "plannerInputs": [
+    "/home/runner/work/hark/hark/engine/inkos-project/books/规则怪谈-免责条款也是规则/story/author_intent.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/规则怪谈-免责条款也是规则/story/current_focus.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/规则怪谈-免责条款也是规则/story/outline/story_frame.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/规则怪谈-免责条款也是规则/story/outline/volume_map.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/规则怪谈-免责条款也是规则/story/chapter_summaries.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/规则怪谈-免责条款也是规则/story/book_rules.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/规则怪谈-免责条款也是规则/story/current_state.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/规则怪谈-免责条款也是规则/story/pending_hooks.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/规则怪谈-免责条款也是规则/story/memory.db"
+  ],
+  "composerInputs": [
+    "/home/runner/work/hark/hark/engine/inkos-project/books/规则怪谈-免责条款也是规则/story/runtime/chapter-0001.intent.md"
+  ],
+  "selectedSources": [
+    "runtime/chapter_memo",
+    "story/current_focus.md",
+    "story/author_intent.md",
+    "story/current_state.md",
+    "story/outline/story_frame.md#主题与基调",
+    "story/outline/story_frame.md#核心冲突-对手定性-前台-后台双层故事",
+    "story/outline/story_frame.md#世界观底色",
+    "story/outline/story_frame.md#终局方向",
+    "story/outline/volume_map.md#各卷-okr",
+    "story/outline/volume_map.md#节奏原则",
+    "story/outline/volume_map.md#第-1-章-电梯悬赏告示",
+    "story/outline/volume_map.md#第-2-章-第九个搭乘者",
+    "story/outline/volume_map.md#第-3-章-免责判定与清算",
+    "story/outline/volume_map.md#第-4-章-红星超市的无下巴导购",
+    "story/outline/volume_map.md#第-5-章-退换货指南",
+    "story/outline/volume_map.md#第-6-章-原路退回的法定货币",
+    "story/outline/volume_map.md#第-7-章-404路末班车",
+    "story/outline/volume_map.md#第-8-章-全额购票者",
+    "story/outline/volume_map.md#第-9-章-偷票者的代价",
+    "story/outline/volume_map.md#第-10-章-危险驾驶判定",
+    "story/outline/volume_map.md#第-11-章-四声敲门声",
+    "story/outline/volume_map.md#第-12-章-毒老抽与物料代偿",
+    "story/outline/volume_map.md#第-13-章-隐患排查表",
+    "story/outline/volume_map.md#第-14-章-太平间的绿洗手服",
+    "story/outline/volume_map.md#第-15-章-44号冰柜",
+    "story/outline/volume_map.md#第-16-章-死锁的厉鬼",
+    "story/outline/volume_map.md#第-17-章-出险责任全责方",
+    "story/outline/volume_map.md#第-18-章-同步自杀的班长",
+    "story/outline/volume_map.md#第-19-章-毁灭物证",
+    "story/outline/volume_map.md#第-20-章-隔离审查申请书",
+    "story/outline/volume_map.md#第-21-章-强制关停广播",
+    "story/outline/volume_map.md#第-22-章-302房的眼珠",
+    "story/outline/volume_map.md#第-23-章-伪造的音源",
+    "story/outline/volume_map.md#第-24-章-胃囊里的通风管",
+    "story/outline/volume_map.md#第-25-章-黑市回收商",
+    "story/outline/volume_map.md#第-26-章-连带保证责任",
+    "story/outline/volume_map.md#第-27-章-献祭打火机",
+    "story/outline/volume_map.md#第-28-章-香火归公",
+    "story/outline/volume_map.md#第-29-章-拿捏老油条",
+    "story/outline/volume_map.md#第-30-章-前序八案汇总"
+  ],
+  "promptPacks": [],
+  "contextTiers": {
+    "protectedSources": [
+      "runtime/chapter_memo",
+      "story/current_focus.md",
+      "story/author_intent.md",
+      "story/current_state.md",
+      "story/outline/story_frame.md#主题与基调",
+      "story/outline/story_frame.md#核心冲突-对手定性-前台-后台双层故事",
+      "story/outline/story_frame.md#世界观底色",
+      "story/outline/story_frame.md#终局方向",
+      "story/outline/volume_map.md#各卷-okr",
+      "story/outline/volume_map.md#节奏原则",
+      "story/outline/volume_map.md#第-1-章-电梯悬赏告示",
+      "story/outline/volume_map.md#第-2-章-第九个搭乘者",
+      "story/outline/volume_map.md#第-3-章-免责判定与清算",
+      "story/outline/volume_map.md#第-4-章-红星超市的无下巴导购",
+      "story/outline/volume_map.md#第-5-章-退换货指南",
+      "story/outline/volume_map.md#第-6-章-原路退回的法定货币",
+      "story/outline/volume_map.md#第-7-章-404路末班车",
+      "story/outline/volume_map.md#第-8-章-全额购票者",
+      "story/outline/volume_map.md#第-9-章-偷票者的代价",
+      "story/outline/volume_map.md#第-10-章-危险驾驶判定",
+      "story/outline/volume_map.md#第-11-章-四声敲门声",
+      "story/outline/volume_map.md#第-12-章-毒老抽与物料代偿",
+      "story/outline/volume_map.md#第-13-章-隐患排查表",
+      "story/outline/volume_map.md#第-14-章-太平间的绿洗手服",
+      "story/outline/volume_map.md#第-15-章-44号冰柜",
+      "story/outline/volume_map.md#第-16-章-死锁的厉鬼",
+      "story/outline/volume_map.md#第-17-章-出险责任全责方",
+      "story/outline/volume_map.md#第-18-章-同步自杀的班长",
+      "story/outline/volume_map.md#第-19-章-毁灭物证",
+      "story/outline/volume_map.md#第-20-章-隔离审查申请书",
+      "story/outline/volume_map.md#第-21-章-强制关停广播",
+      "story/outline/volume_map.md#第-22-章-302房的眼珠",
+      "story/outline/volume_map.md#第-23-章-伪造的音源",
+      "story/outline/volume_map.md#第-24-章-胃囊里的通风管",
+      "story/outline/volume_map.md#第-25-章-黑市回收商",
+      "story/outline/volume_map.md#第-26-章-连带保证责任",
+      "story/outline/volume_map.md#第-27-章-献祭打火机",
+      "story/outline/volume_map.md#第-28-章-香火归公",
+      "story/outline/volume_map.md#第-29-章-拿捏老油条",
+      "story/outline/volume_map.md#第-30-章-前序八案汇总"
+    ],
+    "compressibleSources": []
+  },
+  "tokenBudget": {
+    "protectedTokens": 36961,
+    "compressibleTokens": 0,
+    "totalSelectedTokens": 36961
+  },
+  "retrieval": {
+    "engine": "sqlite-fts5-bm25",
+    "query": "开篇即抛入核心危机，在老旧电梯内拉开诡异规则序幕，确立陈恪的前保险定损员思维\n电梯悬赏告示\n开篇即抛入核心危机，在老旧电梯内拉开诡异规则序幕，确立陈恪的前保险定损员思维\n电梯悬赏告示\nH001",
+    "candidates": [
+      {
+        "id": "hook:H001",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#H001",
+        "score": 4.328013686420599
+      },
+      {
+        "id": "hook:H006",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#H006",
+        "score": 2.569510261877988
+      },
+      {
+        "id": "hook:H004",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#H004",
+        "score": 1.7331120824283277
+      },
+      {
+        "id": "hook:H008",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#H008",
+        "score": 0.9452462946033453
+      },
+      {
+        "id": "hook:H007",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#H007",
+        "score": 0.0000014209774221206061
+      },
+      {
+        "id": "hook:H005",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#H005",
+        "score": 0.0000010493879273955256
+      },
+      {
+        "id": "hook:H002",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#H002",
+        "score": 0.0000010336798336798339
+      },
+      {
+        "id": "hook:H003",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#H003",
+        "score": 9.356417011667295e-7
+      }
+    ],
+    "semanticSelectedIds": []
+  },
+  "notes": []
+}

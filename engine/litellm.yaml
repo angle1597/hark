@@ -5,6 +5,7 @@ model_list:
       api_key: "os.environ/GEMINI_API_KEY"
       rpm: 20
       tpm: 250000
+      supports_system_message: true
   - model_name: novel
     litellm_params:
       model: "gemini/gemini-3.5-flash-lite"
@@ -19,16 +20,12 @@ model_list:
       tpm: 200000
   - model_name: novel-review
     litellm_params:
-      model: "groq/openai/gpt-oss-120b"
-      api_key: "os.environ/GROQ_API_KEY"
-      rpm: 24
-      tpm: 6400
-  - model_name: novel-review
-    litellm_params:
-      model: "groq/qwen/qwen3.8-27b"
-      api_key: "os.environ/GROQ_API_KEY"
-      rpm: 24
-      tpm: 6400
+      model: "openai/glm-4.7-flash"
+      api_key: "os.environ/ZAI_API_KEY"
+      rpm: 8
+      api_base: "https://api.z.ai/api/paas/v4/"
+      max_parallel_requests: 1
+      extra_body: {"thinking": {"type": "disabled"}}
   - model_name: novel-outline
     litellm_params:
       model: "gemini/gemini-3.8-flash"
@@ -41,7 +38,7 @@ router_settings:
   retry_after: 20
   allowed_fails: 2
   cooldown_time: 90
-  enable_pre_call_checks: true
+  enable_pre_call_checks: false
   fallbacks: [{"novel": []}, {"novel-writer": ["novel"]}, {"novel-review": ["novel"]}, {"novel-outline": ["novel-writer", "novel"]}]
   context_window_fallbacks: [{"novel": []}, {"novel-writer": ["novel"]}, {"novel-review": ["novel"]}, {"novel-outline": ["novel-writer", "novel"]}]
 litellm_settings:

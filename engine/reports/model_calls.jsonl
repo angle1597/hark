@@ -1,0 +1,11 @@
+{"t": "2026-11-28T11:15:42", "group": null, "model": "gemini-3.5-flash-lite", "secs": 80.4, "tokens": 30333}
+{"t": "2026-11-28T11:15:56", "group": null, "model": "gemini-3.5-flash-lite", "secs": 13.3, "tokens": 9685}
+{"t": "2026-11-28T11:16:34", "group": null, "model": "gemini-3.1-flash-lite", "secs": 38.4, "tokens": 3534}
+{"t": "2026-11-28T11:16:40", "group": null, "model": "gemini-3.5-flash-lite", "secs": 4.0, "tokens": 25933}
+{"t": "2026-11-28T11:16:40", "group": null, "model": "gemini-3.5-flash-lite", "secs": 0.6, "tokens": 1236}
+{"t": "2026-11-28T11:16:46", "group": null, "model": "gemini-3.1-flash-lite", "secs": 5.1, "tokens": 15204}
+{"t": "2026-11-28T11:16:46", "group": null, "model": "gemini-3.1-flash-lite", "secs": 0.3, "tokens": 748}
+{"t": "2026-11-28T11:17:14", "group": null, "model": "gemini-3.5-flash-lite", "secs": 28.4, "tokens": 45367}
+{"t": "2026-11-28T11:17:17", "group": null, "model": "gemini-3.5-flash-lite", "secs": 2.5, "tokens": 3381}
+{"t": "2026-11-28T11:17:20", "group": null, "model": "gemini-3.5-flash-lite", "secs": 3.6, "tokens": 43378}
+{"t": "2026-11-28T11:24:44", "group": null, "model": "glm-4.7-flash", "secs": 444.0, "tokens": 65894}

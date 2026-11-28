@@ -1,0 +1,30 @@
+(node:2470) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[migration] Book "规则怪谈-免责条款也是规则" uses legacy format (pre-v0.6). The next write will auto-migrate its state files.
+[1/1] 为「规则怪谈-免责条款也是规则」撰写章节...
+INFO  [inkos] 阶段：准备章节输入
+INFO  [inkos] 阶段：撰写章节草稿
+INFO  [writer] 阶段 1：创作正文（第1章）
+INFO  [writer] 阶段 2：状态结算（第1章，2481字）
+INFO  [writer] 阶段 2a：提取第1章事实
+INFO  [writer] 阶段 2b：把观察结果回写到真相文件
+WARN  [writer] 后写校验：第1章 0 个错误，3 个警告
+WARN  [writer] [warning] 转折词密度: 转折/惊讶标记词共4次（上限1次/2634字），明细："猛地"×3、"宛如"×1
+WARN  [writer] [warning] 段落过碎: 78个段落里有50个不足35字，段落被切得过碎。
+WARN  [writer] [warning] 连续短段: 连续出现9个不足35字的短段，容易形成短句堆砌。
+WARN  [writer] 伏笔健康：第1章发现 1 条警告
+WARN  [writer] [warning] 伏笔债务: 本章新开了 2 个伏笔，但没有回收任何旧债。
+INFO  [inkos] 阶段：审计草稿
+INFO  [inkos] streaming 30s, 5651 chars (1220 CJK)
+INFO  [inkos] streaming 60s, 11258 chars (2449 CJK)
+INFO  [inkos] streaming 90s, 16724 chars (3673 CJK)
+INFO  [inkos] streaming 120s, 22060 chars (4829 CJK)
+INFO  [inkos] streaming 150s, 27271 chars (5981 CJK)
+INFO  [inkos] streaming 180s, 32491 chars (7129 CJK)
+INFO  [inkos] streaming 210s, 38110 chars (8367 CJK)
+INFO  [inkos] streaming 240s, 43383 chars (9533 CJK)
+INFO  [inkos] streaming 270s, 48552 chars (10669 CJK)
+INFO  [inkos] streaming 300s, 53674 chars (11795 CJK)
+INFO  [inkos] streaming 330s, 58611 chars (12889 CJK)
+INFO  [inkos] streaming 360s, 63517 chars (13965 CJK)
+[ERROR] Failed to write chapter: PartialResponseError: Stream interrupted after 63753 chars: Error: model reached the output limit (length)

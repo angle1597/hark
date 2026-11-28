@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "kind": "long-fiction",
+  "id": "规则怪谈-免责条款也是规则:chapter-0001",
+  "stage": "chapter-1",
+  "model": "novel",
+  "skillIds": [
+    "inkos-long-writing"
+  ],
+  "resumeCursor": "1",
+  "status": "failed",
+  "artifacts": [],
+  "observations": [],
+  "error": "Stream interrupted after 63753 chars: Error: model reached the output limit (length)",
+  "updatedAt": "2026-11-28T11:24:44.918Z"
+}

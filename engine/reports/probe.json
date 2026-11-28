@@ -186,16 +186,16 @@
  },
  "groq_models_status": 200,
  "groq_models": [
-  "qwen/qwen3.8-27b",
-  "whisper-large-v3-turbo",
-  "canopylabs/orpheus-arabic-saudi",
-  "meta-llama/llama-prompt-guard-2-86m",
-  "whisper-large-v3",
   "canopylabs/orpheus-v1-english",
-  "openai/gpt-oss-120b",
+  "whisper-large-v3",
   "openai/gpt-oss-safeguard-20b",
   "meta-llama/llama-prompt-guard-2-22m",
   "allam-2-7b",
+  "openai/gpt-oss-120b",
+  "meta-llama/llama-prompt-guard-2-86m",
+  "canopylabs/orpheus-arabic-saudi",
+  "whisper-large-v3-turbo",
+  "qwen/qwen3.8-27b",
   "openai/gpt-oss-20b"
  ],
  "groq_limits": {
@@ -231,7 +231,18 @@
   "google/gemma-4-26b-a4b-it:free",
   "google/gemma-4-31b-it:free"
  ],
+ "gemma_probe": {
+  "with_system": {
+   "status": 200,
+   "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"The user is asking a simple math question: \\\"1+1=?\\\".\\nThe system instruction is: \\\"只回答一个字\\\" (Only answer with one character/word).\\n1+1 = 2.\\nThe answer \\\"2\\\" is one character.\",\n            \"thought\": "
+  },
+  "no_system": {
+   "status": 503,
+   "body": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  }
+ },
  "writer_model": "gemma-4-31b-it",
+ "review_model": "glm-4.7-flash",
  "review_group": "novel-review",
  "writer_group": "novel-writer",
  "primary_group": "novel",
@@ -239,8 +250,7 @@
   "gemini/gemma-4-31b-it",
   "gemini/gemini-3.5-flash-lite",
   "gemini/gemini-3.1-flash-lite",
-  "groq/openai/gpt-oss-120b",
-  "groq/qwen/qwen3.8-27b",
+  "openai/glm-4.7-flash",
   "gemini/gemini-3.8-flash"
  ]
 }

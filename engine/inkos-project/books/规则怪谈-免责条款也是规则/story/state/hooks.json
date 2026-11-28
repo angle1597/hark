@@ -1,0 +1,136 @@
+{
+  "hooks": [
+    {
+      "hookId": "H001",
+      "startChapter": 3,
+      "type": "主线暗桩",
+      "status": "deferred",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "终局",
+      "payoffTiming": "endgame",
+      "notes": "电梯干尸留下的化工厂工作证,指向旧城改建死火案",
+      "dependsOn": [],
+      "paysOffInArc": "第4卷末尾",
+      "coreHook": true,
+      "halfLifeChapters": 80,
+      "promoted": true
+    },
+    {
+      "hookId": "H002",
+      "startChapter": 6,
+      "type": "支线线索",
+      "status": "deferred",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "中程",
+      "payoffTiming": "slow-burn",
+      "notes": "撕不烂的退租合同,暗示房产中介资本与怪谈的利益勾连",
+      "dependsOn": [],
+      "paysOffInArc": "第2卷中段",
+      "coreHook": false,
+      "halfLifeChapters": 30,
+      "promoted": false
+    },
+    {
+      "hookId": "H003",
+      "startChapter": 10,
+      "type": "阵营暗桩",
+      "status": "deferred",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "近期",
+      "payoffTiming": "mid-arc",
+      "notes": "公交车残骸里的化工厂运输批号,指向民间猎杀组织",
+      "dependsOn": [
+        "H001"
+      ],
+      "paysOffInArc": "第2卷末尾",
+      "coreHook": false,
+      "halfLifeChapters": 30,
+      "promoted": true
+    },
+    {
+      "hookId": "H004",
+      "startChapter": 13,
+      "type": "核心道具",
+      "status": "deferred",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "终局",
+      "payoffTiming": "endgame",
+      "notes": "永不倒满的输液瓶,隐藏着未婚妻脑死亡的真正医学报告",
+      "dependsOn": [
+        "H001"
+      ],
+      "paysOffInArc": "第5卷终章",
+      "coreHook": true,
+      "halfLifeChapters": 80,
+      "promoted": true
+    },
+    {
+      "hookId": "H005",
+      "startChapter": 17,
+      "type": "阵营冲突",
+      "status": "deferred",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "中程",
+      "payoffTiming": "mid-arc",
+      "notes": "育英中学体检报告上的化工厂公章,牵扯出人口清洗实验",
+      "dependsOn": [
+        "H003"
+      ],
+      "paysOffInArc": "第3卷中段",
+      "coreHook": false,
+      "halfLifeChapters": 30,
+      "promoted": true
+    },
+    {
+      "hookId": "H006",
+      "startChapter": 20,
+      "type": "核心悬念",
+      "status": "deferred",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "终局",
+      "payoffTiming": "slow-burn",
+      "notes": "档案室保洁员尸体怀里的酒店房卡,直通幕后红笔客老巢",
+      "dependsOn": [
+        "H001"
+      ],
+      "paysOffInArc": "第4卷中段",
+      "coreHook": true,
+      "halfLifeChapters": 80,
+      "promoted": true
+    },
+    {
+      "hookId": "H007",
+      "startChapter": 24,
+      "type": "资本反噬",
+      "status": "deferred",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "中程",
+      "payoffTiming": "mid-arc",
+      "notes": "喜盈门酒店的隐秘资金账本,锁定顾曼背后上市公司的黑幕",
+      "dependsOn": [
+        "H002"
+      ],
+      "paysOffInArc": "第3卷末尾",
+      "coreHook": false,
+      "halfLifeChapters": 30,
+      "promoted": true
+    },
+    {
+      "hookId": "H008",
+      "startChapter": 29,
+      "type": "终极反派",
+      "status": "deferred",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "终局",
+      "payoffTiming": "endgame",
+      "notes": "戴破旧列车员大檐帽的“红笔客”,左手食指永远滴落血墨",
+      "dependsOn": [
+        "H006"
+      ],
+      "paysOffInArc": "第5卷中段",
+      "coreHook": true,
+      "halfLifeChapters": 80,
+      "promoted": true
+    }
+  ]
+}
