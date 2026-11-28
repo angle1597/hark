@@ -1,0 +1,25 @@
+(node:3641) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/1] 为「全民空岛-打赏越多-死得越快」撰写章节...
+INFO  [inkos] 阶段：准备章节输入
+INFO  [inkos] 阶段：撰写章节草稿
+INFO  [writer] 阶段 1：创作正文（第8章）
+INFO  [writer] 阶段 2：状态结算（第8章，1632字）
+INFO  [writer] 阶段 2a：提取第8章事实
+INFO  [writer] 阶段 2b：把观察结果回写到真相文件
+WARN  [writer] 后写校验：第8章 0 个错误，5 个警告
+WARN  [writer] [warning] 转折词密度: 转折/惊讶标记词共2次（上限1次/1688字），明细："猛地"×2
+WARN  [writer] [warning] 高疲劳词: 高疲劳词"瞬间"出现2次（上限1次/章）
+WARN  [writer] [warning] 高疲劳词: 高疲劳词"猛地"出现2次（上限1次/章）
+WARN  [writer] [warning] 高疲劳词: 高疲劳词"下意识"出现2次（上限1次/章）
+WARN  [writer] [warning] 连续短段: 连续出现3个不足35字的短段，容易形成短句堆砌。
+WARN  [writer] 伏笔健康：第8章发现 2 条警告
+WARN  [writer] [warning] 伏笔债务: 这些伏笔已经进入回收/推进压力，但本章没有真正处理：H01（中程，可回收）、rule-揭示更深层的-打赏判定机制-真痛苦与真心（近期，可回收）。
+WARN  [writer] [warning] 伏笔债务: 本章新开了 2 个伏笔，但没有回收任何旧债。
+INFO  [inkos] 阶段：审计草稿
+INFO  [inkos] 阶段：修复轮次 1/1（当前 78 分）
+INFO  [inkos] streaming 30s, 9895 chars (7467 CJK)
+INFO  [inkos] streaming 60s, 17970 chars (13226 CJK)
+INFO  [inkos] streaming 90s, 25057 chars (18275 CJK)
+INFO  [inkos] streaming 120s, 31695 chars (23010 CJK)
+[ERROR] Failed to write chapter: PartialResponseError: Stream interrupted after 32454 chars: Error: model reached the output limit (length)
