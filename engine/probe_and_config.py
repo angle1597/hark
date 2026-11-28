@@ -89,7 +89,14 @@ def add(group, model, key_env, rpm, tpm=None, extra=None):
     if extra: p.update(extra)
     dep.append({"model_name": group, "litellm_params": p})
 # 写手专用：Flash（质量最好但每模型只有 20 次/天），多个 Flash 模型各自计额
-for m in gem_flash: add("novel-writer", f"gemini/{m}", "GEMINI_API_KEY", 4, 200000)
+# 2026-11-28 rules-horror：写手由 WRITER 环境变量选（gemma=Gemma 4 31B 每天 14400 次；flash=3.x Flash 每模型 20 次/天）
+WRITER = os.getenv("WRITER", "flash")
+if WRITER == "gemma" and "gemma-4-31b-it" in ids:
+    add("novel-writer", "gemini/gemma-4-31b-it", "GEMINI_API_KEY", 20, int(os.getenv("GEMMA_TPM", "15000")))
+    rep["writer_model"] = "gemma-4-31b-it"
+else:
+    for m in gem_flash: add("novel-writer", f"gemini/{m}", "GEMINI_API_KEY", 4, 200000)
+    rep["writer_model"] = gem_flash
 # 主力：Flash-Lite（500 次/天/模型）
 for m in gem_lite: add("novel", f"gemini/{m}", "GEMINI_API_KEY", 12, 200000)
 # 大额度兜底：Gemma 4（14400 次/天，TPM 未公开，按 15K 保守估）

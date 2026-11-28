@@ -1,16 +1,16 @@
-name: engine-trial
-# 试用 InkOS（Narcooo/inkos，npm @actalk/inkos@1.8.0）续写本书；只在 engine-trial 分支提交。
+name: rules-horror
+# 新书《规则怪谈·副本流》：开书（kickoff.py，1–2 次 Flash 请求）+ InkOS 连写。基于 engine-trial 的 InkOS（Narcooo/inkos，npm @actalk/inkos@1.8.0）写新书；只在 rules-horror 分支提交。
 # 免费模型统一经本地 LiteLLM 代理（BerriAI/litellm）：按每家 RPM/TPM 节流、429 按 retry-after 退避、冷却后切下一家。
 on:
   workflow_dispatch:
     inputs:
       count: {description: "本轮写几章", default: "1"}
   push:
-    branches: [engine-trial]
+    branches: [rules-horror]
     paths: ['engine/TRIGGER']
 permissions:
   contents: write
-concurrency: {group: engine-trial, cancel-in-progress: false}
+concurrency: {group: rules-horror, cancel-in-progress: false}
 jobs:
   trial:
     runs-on: ubuntu-latest
@@ -25,9 +25,11 @@ jobs:
       INKOS_LLM_TEMPERATURE: "0.9"
       INKOS_DEFAULT_LANGUAGE: zh
       COUNT: ${{ inputs.count || '1' }}
+      ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+      WRITER: gemma
     steps:
       - uses: actions/checkout@v4
-        with: {ref: engine-trial}
+        with: {ref: rules-horror}
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - uses: actions/setup-python@v5
@@ -38,6 +40,8 @@ jobs:
           npm i -g @actalk/inkos@1.8.0 >/dev/null 2>&1
           pip install -q 'litellm[proxy]'
           inkos --version || true
+      - name: 开书（设定+第一卷副本+第1–30章细纲；已有则跳过）
+        run: timeout 40m python3 engine/kickoff.py
       - name: probe free endpoints & build throttled proxy config
         run: python3 engine/probe_and_config.py
       - name: start LiteLLM proxy
@@ -50,27 +54,27 @@ jobs:
           python3 engine/groq_guard.py
           jq '{gemini_picked, groq_models_status, groq_limits, review_group}' engine/reports/probe.json
           echo "INKOS_LLM_MODEL=$(jq -r .primary_group engine/reports/probe.json)" >> $GITHUB_ENV
-      - name: inkos create / import (once) + outline + chapter loop (write → repair-state → check → spot-fix ≤2)
+      - name: inkos create (once) + chapter loop (write → check → 补写/定点修 ≤2) + GLM 评审
+        if: contains(github.event.head_commit.message, '[write]')
         run: |
           set -x
           mkdir -p engine/inkos-project && cd engine/inkos-project
           [ -f inkos.json ] || inkos init --lang zh
           inkos config set-model writer "$(jq -r .writer_group ../reports/probe.json)" || true
           if [ -z "$(ls books 2>/dev/null)" ]; then
-            (cd ../.. && python3 engine/build_inputs.py 5)
-            timeout 60m inkos book create --title "全民空岛：打赏越多，死得越快" --genre other --platform tomato \
-              --target-chapters 150 --chapter-words 3300 --lang zh --brief ../inputs/brief.md 2>&1 | tee ../reports/01-create.log
+            (cd ../.. && python3 engine/build_inputs.py 1)
+            TITLE=$(python3 -c "import re;t=open('../../novel/rules-horror/00-开书.md',encoding='utf-8').read();m=re.search(r'^# 书名\s*\n+([^\n]+)',t,re.M);print(re.sub(r'[*《》#]','',m.group(1)).split('（')[0].strip()[:40] if m else '规则怪谈副本')")
+            timeout 60m inkos book create --title "$TITLE" --genre other --platform tomato \
+              --target-chapters 150 --chapter-words 3400 --lang zh --brief ../inputs/brief.md 2>&1 | tee ../reports/01-create.log
+            BOOK=$(ls books | head -1); VM=books/$BOOK/story/outline/volume_map.md
+            [ -f "$VM" ] && { printf "\n\n### 详细细纲（作者定稿，写作时以本节为本章执行细纲）\n\n" >> $VM; cat ../../novel/rules-horror/03-细纲-*.md >> $VM; }
           fi
           BOOK=$(ls books | head -1)
-          if [ "$(ls books/$BOOK/chapters 2>/dev/null | grep -c '\.md$')" -lt 4 ]; then
-            timeout 90m inkos import chapters "$BOOK" --from ../../novel/chapters 2>&1 | tee ../reports/02-import.log
-          fi
           cd ../..
-          OUTL=$(grep -o 'outline=[0-9]*-[0-9]*' engine/TRIGGER | cut -d= -f2 || true)
-          [ -n "$OUTL" ] && { timeout 25m python3 engine/gen_outline.py ${OUTL%-*} ${OUTL#*-} 2>&1 | tee engine/reports/10-outline.log || true; }
-          RANGE=$(grep -o 'range=[0-9]*-[0-9]*' engine/TRIGGER | cut -d= -f2 || true); RANGE=${RANGE:-5-5}
+          RANGE=$(grep -o 'range=[0-9]*-[0-9]*' engine/TRIGGER | cut -d= -f2 || true); RANGE=${RANGE:-1-5}
           timeout 300m bash engine/chapter_loop.sh ${RANGE%-*} ${RANGE#*-} 2>&1 | tee engine/reports/09-loop.log
           cat engine/reports/loop-summary.tsv
+          timeout 20m python3 engine/glm_judge.py ${RANGE%-*} ${RANGE#*-} || true
       - name: rate-limit stats (no keys)
         if: always()
         run: |
@@ -82,11 +86,11 @@ jobs:
             grep -io 'quota[^"]\{0,160\}' /tmp/litellm.log | sort | uniq -c | sort -rn | head -15
           } > engine/reports/08-ratelimit.txt
           cat engine/reports/08-ratelimit.txt
-      - name: commit to engine-trial only
+      - name: commit to rules-horror only
         if: always()
         run: |
           rm -f engine/litellm-nocb.yaml engine/inkos-project/.env engine/inkos-project/.inkos/secrets.json
-          git add -A engine novel/engine-trial
-          git commit -qm "engine-trial: 连写循环报告" || true
-          git pull -q --rebase origin engine-trial || true
-          git push -q origin HEAD:engine-trial || true
+          git add -A engine novel/rules-horror .github
+          git commit -qm "rules-horror: 开书+连写报告" || true
+          git pull -q --rebase origin rules-horror || true
+          git push -q origin HEAD:rules-horror || true
