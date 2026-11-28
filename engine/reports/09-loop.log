@@ -1,3 +1,5 @@
 补写结果不合格，保留原稿 2885 → 1910
 groq 今日用量 {} 审稿模型组 → novel-review
 1	2885	74	未通过	2	100	20	补写第2轮失败;audit-failed
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.

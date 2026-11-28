@@ -33,5 +33,38 @@
       "completionTokens": 6015,
       "totalTokens": 162927
     }
+  },
+  {
+    "number": 2,
+    "title": "第九个搭乘者",
+    "status": "audit-failed",
+    "wordCount": 2697,
+    "createdAt": "2026-11-28T11:10:10.053Z",
+    "updatedAt": "2026-11-28T11:10:10.053Z",
+    "auditIssues": [
+      "[info] “刺耳的超载警报声像淬冰的锥子扎进耳膜”使用了比喻修辞，略带AI味，建议改为更直接的感官描写。",
+      "[info] “触目惊心”属于常用成语，建议替换为更具象的描写。",
+      "[critical] 出现了「不是……而是……」句式",
+      "[warning] 连续出现6个不足35字的短段，容易形成短句堆砌。"
+    ],
+    "lengthWarnings": [],
+    "lengthTelemetry": {
+      "target": 3400,
+      "softMin": 2937,
+      "softMax": 3863,
+      "hardMin": 2473,
+      "hardMax": 4327,
+      "countingMode": "zh_chars",
+      "writerCount": 2956,
+      "postReviseCount": 2697,
+      "finalCount": 2697,
+      "repairApplied": true,
+      "lengthWarning": false
+    },
+    "tokenUsage": {
+      "promptTokens": 230601,
+      "completionTokens": 7181,
+      "totalTokens": 237782
+    }
   }
 ]

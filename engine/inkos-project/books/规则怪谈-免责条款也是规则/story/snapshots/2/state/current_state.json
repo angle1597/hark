@@ -1,0 +1,53 @@
+{
+  "chapter": 2,
+  "facts": [
+    {
+      "subject": "protagonist",
+      "predicate": "当前位置",
+      "object": "7号居民楼旧电梯轿厢内（悬挂于底坑上方三米处）",
+      "validFromChapter": 2,
+      "validUntilChapter": null,
+      "sourceChapter": 2
+    },
+    {
+      "subject": "protagonist",
+      "predicate": "主角状态",
+      "object": "刚承受【定损单】3倍神经逆流剧痛与15秒麻痹，面色苍白，口角溢血，右臂血色印记灼热，口中嚼着薄荷糖",
+      "validFromChapter": 2,
+      "validUntilChapter": null,
+      "sourceChapter": 2
+    },
+    {
+      "subject": "protagonist",
+      "predicate": "当前目标",
+      "object": "借助干尸卡门缝的物理机制突破当前电梯怪谈，寻找化工厂工作证线索",
+      "validFromChapter": 2,
+      "validUntilChapter": null,
+      "sourceChapter": 2
+    },
+    {
+      "subject": "protagonist",
+      "predicate": "当前限制",
+      "object": "处于神经反噬麻痹余波中，电梯门外传来不明拖地异响",
+      "validFromChapter": 2,
+      "validUntilChapter": null,
+      "sourceChapter": 2
+    },
+    {
+      "subject": "protagonist",
+      "predicate": "当前敌我",
+      "object": "敌对：轿厢外未知逼近怪物；从属/驯服：精神崩溃的张强；退场：诡异老妇、无头干尸",
+      "validFromChapter": 2,
+      "validUntilChapter": null,
+      "sourceChapter": 2
+    },
+    {
+      "subject": "protagonist",
+      "predicate": "当前冲突",
+      "object": "刚合力通过物理规则卡死超载电梯，正面对门外即将逼近的未知非人物理威胁",
+      "validFromChapter": 2,
+      "validUntilChapter": null,
+      "sourceChapter": 2
+    }
+  ]
+}

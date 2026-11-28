@@ -21,3 +21,17 @@
 {"t": "2026-11-28T11:08:15", "group": null, "model": "gemini-3.5-flash-lite", "secs": 0.7, "tokens": 4928}
 {"t": "2026-11-28T11:08:22", "group": null, "model": "gemini-3.5-flash-lite", "secs": 6.4, "tokens": 6087}
 {"t": "2026-11-28T11:08:28", "group": null, "model": "gemini-3.5-flash-lite", "secs": 4.1, "tokens": 5457}
+{"t": "2026-11-28T11:09:05", "group": null, "model": "gemini-3.5-flash-lite", "secs": 4.1, "tokens": 26616}
+{"t": "2026-11-28T11:09:09", "group": null, "model": "gemini-3.5-flash-lite", "secs": 4.1, "tokens": 26708}
+{"t": "2026-11-28T11:09:09", "group": null, "model": "gemini-3.5-flash-lite", "secs": 0.5, "tokens": 1371}
+{"t": "2026-11-28T11:09:10", "group": null, "model": "gemini-3.5-flash-lite", "secs": 0.8, "tokens": 15421}
+{"t": "2026-11-28T11:09:11", "group": null, "model": "gemini-3.5-flash-lite", "secs": 0.7, "tokens": 694}
+{"t": "2026-11-28T11:09:41", "group": null, "model": "gemini-3.5-flash-lite", "secs": 29.7, "tokens": 46186}
+{"t": "2026-11-28T11:09:44", "group": null, "model": "gemini-3.5-flash-lite", "secs": 2.9, "tokens": 3896}
+{"t": "2026-11-28T11:09:47", "group": null, "model": "gemini-3.5-flash-lite", "secs": 3.5, "tokens": 45623}
+{"t": "2026-11-28T11:09:49", "group": null, "model": "gemini-3.5-flash-lite", "secs": 1.8, "tokens": 50121}
+{"t": "2026-11-28T11:09:55", "group": null, "model": "gemini-3.5-flash-lite", "secs": 6.3, "tokens": 45863}
+{"t": "2026-11-28T11:09:58", "group": null, "model": "gemini-3.1-flash-lite", "secs": 2.3, "tokens": 49989}
+{"t": "2026-11-28T11:10:09", "group": null, "model": "gemini-3.5-flash-lite", "secs": 10.9, "tokens": 48949}
+{"t": "2026-11-28T11:10:10", "group": null, "model": "gemini-3.5-flash-lite", "secs": 0.8, "tokens": 6195}
+{"t": "2026-11-28T11:10:15", "group": null, "model": "gemini-3.5-flash-lite", "secs": 5.1, "tokens": 5697}

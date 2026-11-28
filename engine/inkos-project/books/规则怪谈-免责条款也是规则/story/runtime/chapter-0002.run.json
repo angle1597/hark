@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "kind": "long-fiction",
+  "id": "规则怪谈-免责条款也是规则:chapter-0002",
+  "stage": "chapter-2",
+  "model": "novel",
+  "skillIds": [
+    "inkos-long-writing"
+  ],
+  "resumeCursor": "2",
+  "status": "needs-review",
+  "artifacts": [
+    "chapters/0002_第九个搭乘者.md",
+    "chapters/index.json",
+    "story/current_state.md",
+    "story/pending_hooks.md",
+    "story/snapshots/2",
+    "story/runtime/chapter-0002.trace.json"
+  ],
+  "observations": [
+    {
+      "metric": "chapter-length",
+      "expected": {
+        "target": 3400,
+        "min": 2473,
+        "max": 4327,
+        "unit": "zh_chars"
+      },
+      "actual": {
+        "value": 2697,
+        "unit": "zh_chars"
+      },
+      "severity": "info",
+      "evidence": "chapters/0002_第九个搭乘者.md",
+      "repairable": false
+    }
+  ],
+  "updatedAt": "2026-11-28T11:10:10.071Z"
+}

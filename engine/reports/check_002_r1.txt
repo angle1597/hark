@@ -1,0 +1,40 @@
+===== 1. oh-story 句式扫描
+/home/runner/work/hark/hark/novel/rules-horror/chapters/第002章.md:11:1: [advisory] dramatic-cliche-tic: 戏剧套词刷屏：死寂/轰然/骤然/猛地/瞬间 聚集 16 处（7.3/千字）；保留最有冲击力的一处，其余改写为具体环境声响、人物失态动作或利害反应，避免强行拉满惊愕感。 (猛地 瞬间)
+/home/runner/work/hark/hark/novel/rules-horror/chapters/第002章.md:57:20: [advisory] not-is-comparison: 高频 AI 对比句式；删掉否定铺垫，直接写后项（直白情绪、判断、对话或具体细节皆可）。 (不是安全，而是被无形钢缆当场处决的违规极刑)
+===== 2. oh-story 退化扫描
+===== 3. general-novel 7Gate 闸口
+字数：2697（正文非空白字符，不含标题行）/ 2434（汉字）
+[FAIL] 字数不足：2697 < 下限 3000（差 303 字）；按章纲各情节点的预算对账，缺口补在缺回合的情节点里，不在章末加感想、不新增事件
+
+命中 4 处（blocking 4 / advisory 0，需人工改写）：
+  第35行 [blocking] [禁用词] 一丝
+      “看清楚了吗？”陈恪的声音没有一丝温度，“镜子里那个没有实体、但有重力投影的东西，才是真正的超载源！你把眼珠子挖出...
+  第111行 [blocking] [禁用词] 仿佛
+      一股无法形容的剧痛从中枢神经深处逆流而上，仿佛有一把烧红的钢锯顺着脊椎骨一寸寸往上锯。脑海中犹如千万根钢针同时扎入...
+  第115行 [blocking] [禁用词] 一丝
+      陈恪死死咬着牙关，口腔里弥漫着被自己咬破的血腥味。他剧烈干呕，双手青筋暴起，凭借着极其恐怖的意志力，硬生生在15秒...
+  第57行 [blocking] [毒句式] 「不是A，而是B」句式: 不是安全，而是
+      假规则是彻头彻尾的诱饵。闭眼默数换来的不是安全，而是被无形钢缆当场处决的违规极刑。
+
+结果：未通过
+===== 4. humanizer 去味指数（≥90 过）
+index=76
+===== 5. 自制扫描
+汉字 2434
+[FAIL] 禁用词「仿佛」×1
+[FAIL] 禁用词「一丝」×2
+[FAIL] 不是A而是B ×1
+[WARN] Tier2 套词每千字 4.9（上限3）
+[WARN] 句号密度每百字 3.1（目标5–8）
+自制扫描： 未通过
+===== 6. sloptrim-zh detect_zh（Apache-2.0；ai_tell_score ≤20 即 clean 过）
+SLOPTRIM	3_promotional	{"label": "宣传语", "count": 1, "samples": ["无与伦比"]}
+SLOPTRIM	16_tail_inflation	{"label": "句尾补充式拔高（彰显了……）", "count": 1, "samples": ["，折射出"]}
+SLOPTRIM	82_zh_numerals	{"label": "时间、时长、价钱用了中文数字（偏好，仅提示）", "count": 1, "samples": ["一…"]}
+SLOPTRIM	85_opener_sameness	{"label": "段首或连续句首雷同（仅提示）", "count": 4, "samples": ["段首“电梯”×4", "段首“陈恪”×9", "段首“张强”×4"]}
+sloptrim_score=17
+===== 7. 汉字数（新书硬要求 ≥3000）
+han=2442
+[FAIL] 汉字数不足：2442 < 3000（按细纲场景补足事件，不注水）
+===== 汇总: han=2442 patterns=1 degeneration=0 gate=1 index=76 custom=1 sloptrim=17
+总判定：未通过

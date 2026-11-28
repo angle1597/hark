@@ -1,0 +1,69 @@
+layers:
+  - id: L1
+    name: hard_facts
+    precedence: 100
+    scope: global
+  - id: L2
+    name: author_intent
+    precedence: 80
+    scope: book
+  - id: L3
+    name: planning
+    precedence: 60
+    scope: arc
+  - id: L4
+    name: current_task
+    precedence: 70
+    scope: local
+sections:
+  hard:
+    - story_frame
+    - current_state
+    - book_rules
+    - roles
+  soft:
+    - author_intent
+    - current_focus
+    - volume_map
+  diagnostic:
+    - anti_ai_checks
+    - continuity_audit
+    - style_regression_checks
+overrideEdges:
+  - from: L4
+    to: L3
+    allowed: true
+    scope: current_chapter
+  - from: L4
+    to: L2
+    allowed: false
+    scope: current_chapter
+  - from: L4
+    to: L1
+    allowed: false
+    scope: current_chapter
+activeOverrides:
+  - from: L4
+    to: L3
+    target: chapter:2/mustAvoid
+    reason: 禁止出现毫无逻辑的巧合来推进剧情生死转折
+  - from: L4
+    to: L3
+    target: chapter:2/mustAvoid
+    reason: 禁止配角为了衬托主角智商而集体降智
+  - from: L4
+    to: L3
+    target: chapter:2/mustAvoid
+    reason: 禁止在没有前期物理线索铺垫的情况下突然出现机械降神式的破局
+  - from: L4
+    to: L3
+    target: chapter:2/mustAvoid
+    reason: 禁止使用任何带等级、经验值、属性面板的系统流设定
+  - from: L4
+    to: L3
+    target: chapter:2/styleEmphasis
+    reason: 番茄小说男频，纯规则怪谈·副本流，约150章、每章3000–3800汉字，从第1章开始写。
+  - from: L4
+    to: L3
+    target: chapter:2/styleEmphasis
+    reason: '**身份底色**：31岁，前资深车险与人身意外伤害定损员。长年和车祸碎尸、骗保老油条、医院停尸房打交道，患有重度职业倦怠和轻度情绪钝化。'
