@@ -7,13 +7,13 @@ import os, re, sys, json, time, pathlib, urllib.request, urllib.error
 G = os.getenv("GEMINI_API_KEY")
 OUT = pathlib.Path("novel/rules-horror"); OUT.mkdir(parents=True, exist_ok=True)
 REP = pathlib.Path("engine/reports"); REP.mkdir(parents=True, exist_ok=True)
-MODELS = os.getenv("KICKOFF_MODELS", "gemini-3.8-flash,gemini-3.7-flash").split(",")
+MODELS = os.getenv("KICKOFF_MODELS", "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash,gemma-4-31b-it").split(",")
 LOG = REP / "kickoff_calls.jsonl"
 
 def gem(prompt):
     for m in MODELS:
         body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {"thinkingConfig": {"thinkingLevel": "high"}, "maxOutputTokens": 60000}}
+                "generationConfig": ({"maxOutputTokens": 32000} if "gemma" in m else {"thinkingConfig": {"thinkingLevel": "high"}, "maxOutputTokens": 60000})}
         req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
                                      data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": G})
         t0 = time.time()

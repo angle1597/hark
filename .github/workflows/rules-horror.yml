@@ -27,6 +27,7 @@ jobs:
       COUNT: ${{ inputs.count || '1' }}
       ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
       WRITER: gemma
+      GEMMA_TPM: '250000'
     steps:
       - uses: actions/checkout@v4
         with: {ref: rules-horror}
@@ -83,6 +84,7 @@ jobs:
             echo "http_200=$(grep 'POST /v1/chat/completions' /tmp/litellm.log | grep -c ' 200')"
             echo "rate_limit_lines=$(grep -ci 'ratelimit\|429\|RESOURCE_EXHAUSTED' /tmp/litellm.log)"
             echo "fallback_lines=$(grep -ci 'fallback' /tmp/litellm.log)"
+            echo "== 实际调用的模型（litellm 日志计数）"; grep -o 'gemini/[a-z0-9.-]*\|groq/[a-z0-9./-]*' /tmp/litellm.log | sort | uniq -c | sort -rn | head
             grep -io 'quota[^"]\{0,160\}' /tmp/litellm.log | sort | uniq -c | sort -rn | head -15
           } > engine/reports/08-ratelimit.txt
           cat engine/reports/08-ratelimit.txt
