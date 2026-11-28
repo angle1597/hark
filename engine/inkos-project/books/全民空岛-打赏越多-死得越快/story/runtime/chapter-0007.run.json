@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "kind": "long-fiction",
+  "id": "全民空岛-打赏越多-死得越快:chapter-0007",
+  "stage": "chapter-7",
+  "model": "novel",
+  "skillIds": [
+    "inkos-long-writing"
+  ],
+  "resumeCursor": "7",
+  "status": "needs-review",
+  "artifacts": [
+    "chapters/0007_第7章.md",
+    "chapters/index.json",
+    "story/current_state.md",
+    "story/pending_hooks.md",
+    "story/snapshots/7",
+    "story/runtime/chapter-0007.trace.json"
+  ],
+  "observations": [
+    {
+      "metric": "chapter-length",
+      "expected": {
+        "target": 3300,
+        "min": 2400,
+        "max": 4200,
+        "unit": "zh_chars"
+      },
+      "actual": {
+        "value": 5457,
+        "unit": "zh_chars"
+      },
+      "severity": "blocking",
+      "evidence": "chapters/0007_第7章.md",
+      "repairable": true
+    }
+  ],
+  "updatedAt": "2026-11-28T09:28:55.780Z"
+}

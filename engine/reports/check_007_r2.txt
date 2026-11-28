@@ -1,0 +1,32 @@
+===== 1. oh-story 句式扫描
+/home/runner/work/hark/hark/novel/engine-trial/第007章.md:24:1: [advisory] metaphor-density-tic: 比喻密度过高：像/好像/仿佛/如同等比喻标记 19 处（5.3/千字）；保留最有叙事功能的少数比喻，其余回到直白情绪、角色判断、对话或具体后果，不要换成新比喻或小动作。 (原本死寂的云层里像被扔进了一把生石灰，正咕嘟嘟翻着极细密的沫子 | 一下接着一下，像个上了发条的铁皮猴子 | 冷风裹着倒翻的雨汽，像无数根钢针狠狠扎进他脊...)
+/home/runner/work/hark/hark/novel/engine-trial/第007章.md:24:1: [advisory] dramatic-cliche-tic: 戏剧套词刷屏：「死寂」重复 3 次；保留最有冲击力的一处，其余改写为具体环境声响、人物失态动作或利害反应，避免强行拉满惊愕感。 (死寂 猛地)
+/home/runner/work/hark/hark/novel/engine-trial/第007章.md:24:62: [review_required] not-is-comparison: 高频 AI 对比句式；删掉否定铺垫，直接写后项（直白情绪、判断、对话或具体细节皆可）。 (不是从天上砸下来的，是云海底下蒸腾上来的冷气凝成了珠)
+/home/runner/work/hark/hark/novel/engine-trial/第007章.md:122:3: [review_required] not-is-comparison: 高频 AI 对比句式；删掉否定铺垫，直接写后项（直白情绪、判断、对话或具体细节皆可）。 (不是叫“小程子”，是连名带姓地吼)
+/home/runner/work/hark/hark/novel/engine-trial/第007章.md:240:2: [review_required] not-is-comparison: 高频 AI 对比句式；删掉否定铺垫，直接写后项（直白情绪、判断、对话或具体细节皆可）。 (不是饼干，也不是罐头，是仓库角落里翻出来的老旧存货)
+===== 2. oh-story 退化扫描
+/home/runner/work/hark/hark/novel/engine-trial/第007章.md:6:3: [advisory] meta-leak: 元信息泄漏：「读者」疑似工程/章节结构词混入正文；改成角色当下可感知的事件锚点或相对时间。例外：角色在故事内真实阅读/讨论「第X章」、真身为作者/读者、穿书/快穿或故事内系统/界面用语。 (| 读者在等什么 | 期待演戏机制如何升)
+===== 3. general-novel 7Gate 闸口
+字数：5320（正文非空白字符，不含标题行）/ 4635（汉字）
+[FAIL] 字数超限：5320 > 上限 4200
+
+命中 1 处（blocking 1 / advisory 0，需人工改写）：
+  第56行 [blocking] [禁用词] 一丝
+      程蛋舌尖顶了顶后槽牙。他眼里闪过一丝狠劲。他把脚上的破旅游鞋脱了。湿透的外套一把扯下。光着膀子，只留一条湿漉漉的单裤。
+
+结果：未通过
+===== 4. humanizer 去味指数（≥90 过）
+index=94
+===== 5. 自制扫描
+汉字 4635
+[FAIL] 禁用词「一丝」×1
+[WARN] 句号密度每百字 4.0（目标5–8）
+自制扫描： 未通过
+===== 6. sloptrim-zh detect_zh（Apache-2.0；ai_tell_score ≤20 即 clean 过）
+SLOPTRIM	79_overclaim	{"label": "结论强度词（需证据，仅提示）", "count": 2, "samples": ["唯一"]}
+SLOPTRIM	82_zh_numerals	{"label": "时间、时长、价钱用了中文数字（偏好，仅提示）", "count": 9, "samples": ["两…", "五…", "一…"]}
+SLOPTRIM	83_subject_drop	{"label": "句首缺主语（仅提示，需通读判断）", "count": 1, "samples": ["到了这空岛上，他还是"]}
+SLOPTRIM	85_opener_sameness	{"label": "段首或连续句首雷同（仅提示）", "count": 2, "samples": ["段首“程蛋”×23", "段首“周桂”×5"]}
+sloptrim_score=0
+===== 汇总: patterns=1 degeneration=0 gate=1 index=94 custom=1 sloptrim=0
+总判定：未通过

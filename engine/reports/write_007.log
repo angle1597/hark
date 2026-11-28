@@ -1,0 +1,57 @@
+(node:2635) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/1] 为「全民空岛-打赏越多-死得越快」撰写章节...
+INFO  [inkos] 阶段：准备章节输入
+WARN  [planner] [planner] memo parse failed (attempt 1/3): missing sections: ## 关键抉择过三连问, ## 章尾必须发生的改变, ## 本章 hook 账, ## 不要做
+WARN  [planner] [planner] memo parse failed (attempt 2/3): missing sections: ## 章尾必须发生的改变, ## 本章 hook 账, ## 不要做
+INFO  [inkos] 阶段：撰写章节草稿
+INFO  [writer] 阶段 1：创作正文（第7章）
+INFO  [inkos] streaming 30s, 2456 chars (1868 CJK)
+INFO  [inkos] streaming 60s, 4722 chars (3767 CJK)
+WARN  [writer] 第7章 PRE_WRITE_CHECK 为空，无法对齐 chapter_memo
+INFO  [writer] 阶段 2：状态结算（第7章，5459字）
+INFO  [writer] 阶段 2a：提取第7章事实
+INFO  [writer] 阶段 2b：把观察结果回写到真相文件
+WARN  [writer] 后写校验：第7章 0 个错误，9 个警告
+WARN  [writer] [warning] 转折词密度: 转折/惊讶标记词共7次（上限1次/5801字），明细："仿佛"×1、"猛地"×6
+WARN  [writer] [warning] 高疲劳词: 高疲劳词"猛地"出现6次（上限1次/章）
+WARN  [writer] [warning] 高疲劳词: 高疲劳词"似的"出现3次（上限1次/章）
+WARN  [writer] [warning] 高疲劳词: 高疲劳词"一阵"出现3次（上限1次/章）
+WARN  [writer] [warning] 高疲劳词: 高疲劳词"下意识"出现2次（上限1次/章）
+WARN  [writer] [warning] 高疲劳词: 高疲劳词"死寂"出现3次（上限1次/章）
+WARN  [writer] [warning] 作者说教: 出现说教词："显然"
+WARN  [writer] [warning] 连续了字: 检测到14句连续包含"了"字，节奏拖沓
+WARN  [writer] [warning] 连续短段: 连续出现7个不足35字的短段，容易形成短句堆砌。
+WARN  [writer] AI 味检查：第7章发现 1 个问题
+WARN  [writer] [info] 列表式结构: 检测到18句连续以相同开头的句子，呈现列表式AI生成结构
+WARN  [writer] 伏笔健康：第7章发现 2 条警告
+WARN  [writer] [warning] 伏笔债务: 这些伏笔已经进入回收/推进压力，但本章没有真正处理：F12（中程，可回收）、F03（中程，可回收）。
+WARN  [writer] [warning] 伏笔债务: 本章新开了 2 个伏笔，但没有回收任何旧债。
+INFO  [inkos] 阶段：审计草稿
+INFO  [inkos] 阶段：修复轮次 1/1（当前 92 分）
+WARN  [inkos] 修复轮次 1 未净提升（92 → 92），退出循环
+INFO  [inkos] 阶段：落盘最终章节
+INFO  [inkos] 阶段：生成最终真相文件
+INFO  [inkos] [promotion] 3 hook(s) promoted after chapter 7
+WARN  [inkos] 第7章未达到篇幅预算（2400-4200，实际 5457）。
+INFO  [inkos] 阶段：校验真相文件变更
+WARN  [inkos] 状态校验：第7章发现 1 条警告
+WARN  [inkos]   [missing_state_update] State card lists previous location/goals/conflicts, but chapter 7 shows a distinct sequence of events with high fever, true confession, and hot dumplings. The state card added block has captured the updated state, so this is just a timing/flow alignment check.
+WARN  [inkos] [paragraph] 连续出现7个不足35字的短段，容易形成短句堆砌。
+INFO  [inkos] 阶段：同步记忆索引
+INFO  [inkos] 阶段：更新章节索引与快照
+  第7章：第7章
+  字数：5457字
+  审计：需复核
+  状态：audit-failed
+  问题：
+    [info] 词汇疲劳: 全章出现“似乎”1次、“仿佛”1次、“微微”1次、“缓缓”2次、“忽然”2次，略带有轻微AI润色痕迹。
+    [info] 视角一致性: 部分场景中程蛋在极度高烧昏迷的意识模糊状态下，对周桂芬讲故事的心理感知描写略显清晰，带有一点上帝视角的旁观感。
+    [info] 列表式结构: 检测到18句连续以相同开头的句子，呈现列表式AI生成结构
+    [critical] length-budget: Chapter length 5457 is outside the required range 2400-4200.
+    [warning] 情绪单调: 最近4章持续高压（压抑、惊悚、荒诞 -> 压抑、清冷、温情交织 -> 压抑、荒诞、憋屈 -> 压抑、惊恐、温情与悚然交织），缺少明显的情绪释放。
+    [warning] 伏笔债务: 这些伏笔已经进入回收/推进压力，但本章没有真正处理：F12（中程，可回收）、F03（中程，可回收）。
+    [warning] 伏笔债务: 本章新开了 2 个伏笔，但没有回收任何旧债。
+    [warning] paragraph-shape: 连续出现7个不足35字的短段，容易形成短句堆砌。
+
+完成。
