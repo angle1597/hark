@@ -92,7 +92,15 @@ def add(group, model, key_env, rpm, tpm=None, extra=None):
 # 2026-11-28 rules-horror：写手由 WRITER 环境变量选（gemma=Gemma 4 31B 每天 14400 次；flash=3.x Flash 每模型 20 次/天）
 WRITER = os.getenv("WRITER", "flash")
 if WRITER == "gemma" and "gemma-4-31b-it" in ids:
-    add("novel-writer", "gemini/gemma-4-31b-it", "GEMINI_API_KEY", 20, int(os.getenv("GEMMA_TPM", "15000")))
+    # 直连探一次 Gemma（带/不带 systemInstruction），记录状态，不打印密钥
+    gp = {}
+    for tag, body in {"with_system": {"systemInstruction": {"parts": [{"text": "只回答一个字"}]}, "contents": [{"role": "user", "parts": [{"text": "1+1=?"}]}]},
+                      "no_system": {"contents": [{"role": "user", "parts": [{"text": "1+1=? 只回答数字"}]}]}}.items():
+        s_, h_, b_ = get("https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent", {"x-goog-api-key": G, "Content-Type": "application/json"}, json.dumps(body).encode())
+        gp[tag] = {"status": s_, "body": b_[:300]}
+    rep["gemma_probe"] = gp
+    add("novel-writer", "gemini/gemma-4-31b-it", "GEMINI_API_KEY", 20, int(os.getenv("GEMMA_TPM", "15000")),
+        {"supports_system_message": gp["with_system"]["status"] == 200})
     rep["writer_model"] = "gemma-4-31b-it"
 else:
     for m in gem_flash: add("novel-writer", f"gemini/{m}", "GEMINI_API_KEY", 4, 200000)
@@ -103,7 +111,12 @@ for m in gem_lite: add("novel", f"gemini/{m}", "GEMINI_API_KEY", 12, 200000)
 for m in gem_gemma: add("novel-gemma", f"gemini/{m}", "GEMINI_API_KEY", 24, 15000)
 for m in or_pick: add("novel-or", f"openrouter/{m}", "OPENROUTER_API_KEY", 16)
 # 审稿：Groq（每分钟按其限额头的八成；每天八成由 groq_guard/groq_ledger 守）
-for m in groq_pick: add("novel-review", f"groq/{m}", "GROQ_API_KEY", 24, groq_tpm.get(m, 6400))
+if os.getenv("ZAI_API_KEY"):
+    add("novel-review", "openai/glm-4.7-flash", "ZAI_API_KEY", 8, None,
+        {"api_base": "https://api.z.ai/api/paas/v4/", "max_parallel_requests": 1, "extra_body": {"thinking": {"type": "disabled"}}})
+    rep["review_model"] = "glm-4.7-flash"
+else:
+    for m in groq_pick: add("novel-review", f"groq/{m}", "GROQ_API_KEY", 24, groq_tpm.get(m, 6400))
 # 细纲：最强的免费 Flash（单独一组，只用于一次性生成细纲）
 if gem_flash: add("novel-outline", f"gemini/{gem_flash[0]}", "GEMINI_API_KEY", 4, 200000)
 order = ["novel", "novel-or", "novel-gemma"]
@@ -115,11 +128,11 @@ primary = groups[0]
 fall = [{primary: [g for g in groups if g != primary]}]
 if any(d["model_name"] == "novel-writer" for d in dep):
     fall.append({"novel-writer": groups})
-if groq_pick:
+if groq_pick or os.getenv("ZAI_API_KEY"):
     fall.append({"novel-review": groups})
 if gem_flash:
     fall.append({"novel-outline": ["novel-writer"] + groups})
-rep["review_group"] = "novel-review" if groq_pick else primary
+rep["review_group"] = "novel-review" if (groq_pick or os.getenv("ZAI_API_KEY")) else primary
 writer = "novel-writer" if any(d["model_name"] == "novel-writer" for d in dep) else primary
 rep["writer_group"] = writer
 lines = ["model_list:"]
@@ -132,7 +145,7 @@ lines += ["router_settings:",
           "  routing_strategy: usage-based-routing-v2",  # 按 rpm/tpm 记账，满了就不往该部署发
           "  num_retries: 4", "  retry_after: 20",        # 429 至少等 20s，若响应带 retry-after 则按它
           "  allowed_fails: 2", "  cooldown_time: 90",     # 连续失败的部署冷却 90s
-          "  enable_pre_call_checks: true",
+          "  enable_pre_call_checks: false",  # 2026-11-28：LiteLLM 不认识 gemma-4-31b-it 的上下文长度，预检会静默把写手请求全转去 Flash-Lite
           f"  fallbacks: {json.dumps(fall)}",
           f"  context_window_fallbacks: {json.dumps(fall)}",
           "litellm_settings:", "  drop_params: true", "  callbacks: groq_ledger.ledger", "  request_timeout: 900", "  num_retries: 4",

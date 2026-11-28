@@ -66,7 +66,7 @@ jobs:
             (cd ../.. && python3 engine/build_inputs.py 1)
             TITLE=$(python3 -c "import re;t=open('../../novel/rules-horror/00-开书.md',encoding='utf-8').read();m=re.search(r'^# 书名\s*\n+([^\n]+)',t,re.M);print(re.sub(r'[*《》#]','',m.group(1)).split('（')[0].strip()[:40] if m else '规则怪谈副本')")
             timeout 60m inkos book create --title "$TITLE" --genre other --platform tomato \
-              --target-chapters 150 --chapter-words 3400 --lang zh --brief ../inputs/brief.md 2>&1 | tee ../reports/01-create.log
+              --target-chapters 150 --chapter-words 3800 --lang zh --brief ../inputs/brief.md 2>&1 | tee ../reports/01-create.log
             BOOK=$(ls books | head -1); VM=books/$BOOK/story/outline/volume_map.md
             [ -f "$VM" ] && { printf "\n\n### 详细细纲（作者定稿，写作时以本节为本章执行细纲）\n\n" >> $VM; cat ../../novel/rules-horror/03-细纲-*.md >> $VM; }
           fi

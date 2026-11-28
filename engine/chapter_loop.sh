@@ -8,7 +8,7 @@ FROM=$1; TO=$2
 ROOT=$(pwd); PJ=engine/inkos-project; REP=engine/reports; OUT=novel/rules-horror/chapters
 mkdir -p $OUT $REP
 SUM=$REP/loop-summary.tsv
-[ -f $SUM ] || echo -e "章\t字数\t去味指数\t体检\t修改轮数\t耗时秒\t请求数\t备注" > $SUM
+[ -f $SUM ] || echo -e "章\t汉字\t去味指数\t体检\t修改轮数\t耗时秒\t请求数\t实际模型\t备注" > $SUM
 BOOK=$(ls $PJ/books | head -1)
 req() { local c; c=$(grep -c 'POST /v1/chat/completions' /tmp/litellm.log 2>/dev/null); echo ${c:-0}; }
 chfile() { ls $PJ/books/$BOOK/chapters/$(printf %04d $1)_*.md 2>/dev/null | head -1; }
@@ -19,7 +19,7 @@ check() { # $1 章号 → 复制到 OUT 并体检，输出文件 $REP/check_NNN_
   grep -q "总判定：通过" $REP/check_${n}_r$2.txt
 }
 for N in $(seq $FROM $TO); do
-  n=$(printf %03d $N); T0=$(date +%s); R0=$(req); note=""
+  n=$(printf %03d $N); T0=$(date +%s); R0=$(req); note=""; M0=$(wc -l < $REP/model_calls.jsonl 2>/dev/null || echo 0)
   python3 engine/build_inputs.py $N >/dev/null
   if [ -z "$(chfile $N)" ]; then
     LATEST=$(jq '[.[].number]|max' $PJ/books/$BOOK/chapters/index.json)
@@ -34,11 +34,12 @@ for N in $(seq $FROM $TO); do
   until check $N $rounds; do
     [ $rounds -ge 2 ] && break
     rounds=$((rounds+1))
-    if grep -q "汉字数不足" $REP/check_${n}_r$((rounds-1)).txt; then
+    CK=$REP/check_${n}_r$((rounds-1)).txt
+    if grep -q "汉字数不足" $CK; then  # 一轮内先补写，再按补写后的体检做定点修（最多 2 次请求）
       python3 engine/expand.py "$(chfile $N)" $N > $REP/expand_${n}_r$rounds.log 2>&1 || { note="${note}补写第${rounds}轮失败;"; tail -3 $REP/expand_${n}_r$rounds.log; }
-    else
-      python3 engine/spot_fix.py "$(chfile $N)" $REP/check_${n}_r$((rounds-1)).txt > $REP/spotfix_${n}_r$rounds.log 2>&1 || { note="${note}定点修改第${rounds}轮失败;"; cat $REP/spotfix_${n}_r$rounds.log | tail -3; }
+      CK=$REP/check_${n}_r${rounds}a.txt; bash work/check_chapter.sh "$(chfile $N)" > $CK 2>&1
     fi
+    python3 engine/spot_fix.py "$(chfile $N)" $CK > $REP/spotfix_${n}_r$rounds.log 2>&1 || { note="${note}定点修改第${rounds}轮未改;"; tail -3 $REP/spotfix_${n}_r$rounds.log; }
   done
   python3 engine/groq_guard.py || true
   last=$REP/check_${n}_r$rounds.txt
@@ -47,8 +48,10 @@ for N in $(seq $FROM $TO); do
   if grep -q "总判定：通过" $last; then ok=通过; else ok=未通过
     { echo "## 第${N}章（$(date -u +%F)）"; grep -E "\[FAIL\]|\[WARN\]|blocking\]|review_required|index=|汇总" $last | head -20; echo; } >> $OUT/待精修.md
   fi
-  echo -e "$N\t$han\t$idx\t$ok\t$rounds\t$(( $(date +%s)-T0 ))\t$(( $(req)-R0 ))\t$note$(status_of $N)" >> $SUM
+  mods=$(tail -n +$((M0+1)) $REP/model_calls.jsonl 2>/dev/null | jq -r .model | sort | uniq -c | awk '{printf "%s×%s ",$2,$1}')
+  echo -e "$N\t$han\t$idx\t$ok\t$rounds\t$(( $(date +%s)-T0 ))\t$(( $(req)-R0 ))\t$mods\t$note$(status_of $N)" >> $SUM
   tail -1 $SUM
+  if [ $N -eq $FROM ] && ! echo "$mods" | grep -q gemma; then echo "第${N}章没有任何 Gemma 调用（写手回退），停止连写"; git add -A engine novel/rules-horror; git commit -qm "rules-horror: 写手未生效，停止" || true; git pull -q --rebase origin rules-horror || true; git push -q origin HEAD:rules-horror || true; exit 5; fi
   git add -A engine novel/rules-horror; git commit -qm "rules-horror: 第${N}章 $ok（${rounds}轮）" || true
   git pull -q --rebase origin rules-horror || true; git push -q origin HEAD:rules-horror || true
   sleep 30
