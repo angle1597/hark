@@ -28,8 +28,10 @@ def safe_headers(h):
     drop = ("set-cookie", "authorization", "x-goog-api-key")
     return {k: v for k, v in h.items() if k.lower() not in drop}
 
-def gem(contents, gen=None, system=None, tag="", retries=3):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+def gem(contents, gen=None, system=None, tag="", retries=3, model=None):
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model or MODEL}:generateContent"
+    if system and "gemma" in (model or MODEL):  # Gemma 不保证支持 systemInstruction，并入用户消息
+        contents, system = system + "\n\n" + contents, None
     body = {"contents": [{"role": "user", "parts": [{"text": contents}]}]}
     if system: body["systemInstruction"] = {"parts": [{"text": system}]}
     if gen: body["generationConfig"] = gen
@@ -51,7 +53,8 @@ def gem(contents, gen=None, system=None, tag="", retries=3):
             m = re.search(r'"retryDelay":\s*"(\d+)', b)
             time.sleep(min(int(m.group(1)) + 5 if m else 60, 300)); continue
         if s in (500, 502, 503, 504, 0):
-            time.sleep(30); continue
+            if 'hydrogen' in (model or MODEL) and a >= 1: break  # 实测 503 也计入每日 20 次额度，最多重试 1 次
+            time.sleep(60 if 'hydrogen' in (model or MODEL) else 30); continue
         return {"ok": False, "status": s, "error": b, "headers": safe_headers(h)}
     return {"ok": False, "status": s, "error": b, "headers": safe_headers(h)}
 
@@ -71,6 +74,23 @@ def groq(prompt, max_tokens=2500, tag="", effort="low"):
         if s == 403: raise SystemExit("GROQ_403")
         ra = hh.get("retry-after"); time.sleep(min(float(ra) + 2 if ra else 30, 120))
     raise RuntimeError(f"groq failed {s}: {b[:200]}")
+
+def zai(prompt, max_tokens=1200, tag=""):
+    Z = os.getenv("ZAI_API_KEY")
+    body = {"model": "glm-4.7-flash", "messages": [{"role": "user", "content": prompt}], "max_tokens": max_tokens,
+            "temperature": 0.3, "thinking": {"type": "disabled"}}
+    for a in range(3):
+        s, h, b, dt = http("https://api.z.ai/api/paas/v4/chat/completions", body, {"Authorization": f"Bearer {Z}"}, 300)
+        rec = {"tag": tag, "zai": True, "status": s, "secs": round(dt, 1), "rl": {k: v for k, v in h.items() if "ratelimit" in k.lower() or k.lower() == "retry-after"}}
+        if s == 200:
+            d = json.loads(b); rec["usage"] = d.get("usage")
+            with open(LOG, "a") as f: f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            return d["choices"][0]["message"].get("content") or ""
+        rec["error"] = b[:400]
+        with open(LOG, "a") as f: f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        if s in (401, 403): raise SystemExit("ZAI_" + str(s))
+        time.sleep(20 * (a + 1))
+    raise RuntimeError(f"zai failed {s}: {b[:200]}")
 
 # ---------------- 1. 探测 ----------------
 def probe():
@@ -173,37 +193,48 @@ def cards():
 SYS = ("你是番茄小说男频作者，正在写《全民空岛：打赏越多，死得越快》。只输出本章正文，第一行是“# 第N章 标题”，"
        "不写任何章节外的说明、提纲或总结。")
 REQ = """## 写作要求
-- 本章严格按作者细纲和场景卡写，字数3000–3500字，程蛋第一人称近距离视角的口吻（婚庆/主播职业病、口癖、长短句错落、生活细节）。
+- 本章严格按作者细纲和场景卡写，字数3000–3500字，第三人称、紧贴程蛋的视角（称“程蛋/他”，不用“我”叙述）的口吻（婚庆/主播职业病、口癖、长短句错落、生活细节）。
 - 章尾停在一句台词上，或停在事件正在进行的那一刻。
 - 本章至少一次“打赏带来具体代价或收益”，落到具体物件和动作上。
 - 每章至少一个可以直接拍成短剧的强冲突场面：人和人当面对上，靠对白一来一回往前推，有动作、有输赢。
 - 情绪靠动作、物件和对白带出来；句子有长有短；多用短段落，对白单独成段。
 """
+TIERS = {"low": ("gemini-4-hydrogen", {"thinkingConfig": {"thinkingLevel": "low"}}),
+         "high": ("gemini-4-hydrogen", {"thinkingConfig": {"thinkingLevel": "high"}}),
+         "gemma": ("gemma-4-31b-it", {})}
 def write():
-    probe_rep = json.load(open(REP / "probe.json"))
+    """环境变量 TIERS=low,high,gemma  CHAPTERS=1,5  PREV=own|main（前文用本组已写章，或 main 旧稿第1..N-1章，便于只写第5章时各组前文一致）"""
     stats = REP / "write_stats.tsv"
     if not stats.exists(): stats.write_text("档位\t章\t字数\t耗时秒\t请求数\t输入token\t思考token\t输出token\t结束原因\n", encoding="utf-8")
     ctx_fixed = "\n\n".join((NV / p).read_text(encoding="utf-8") for p in ["00-定位.md", "01-设定集.md", "02-总纲.md", "04-伏笔与时间线.md"])
-    for tier in ["low", "high"]:
+    chs = [int(x) for x in os.getenv("CHAPTERS", "1,2,3,4,5").split(",")]
+    prevmode = os.getenv("PREV", "own"); rc = 0
+    for tier in os.getenv("TIERS", "low,high").split(","):
+        model, gen = TIERS[tier]
         out = NV / "hydrogen-ab" / tier; out.mkdir(parents=True, exist_ok=True)
-        for n in range(1, 6):
+        for n in chs:
             f = out / f"第{n:03d}章.md"
             if f.exists(): continue
-            prevs = "\n\n".join((out / f"第{k:03d}章.md").read_text(encoding="utf-8") for k in range(1, n) if (out / f"第{k:03d}章.md").exists())
+            src = out if prevmode == "own" else ROOT / "ab/baseline/main"
+            prevs = "\n\n".join((src / f"第{k:03d}章.md").read_text(encoding="utf-8") for k in range(1, n) if (src / f"第{k:03d}章.md").exists())
             card = (CARD / f"card_{n:03d}.md").read_text(encoding="utf-8")
             user = (f"【作者设定与总纲（已定稿，严格沿用，不另起设定）】\n{ctx_fixed}\n\n【本批排纲笔记】\n{HEAD}\n\n"
                     f"【前文（本书已写章节全文）】\n{prevs or '（无，本章为开篇）'}\n\n【本章细纲】\n{outline(n)}\n\n【本章场景卡】\n{card}\n\n{REQ}\n"
                     f"现在写第{n}章正文。")
-            r = gem(user, {"thinkingConfig": {"thinkingLevel": tier}, "maxOutputTokens": 32000}, system=SYS, tag=f"write-{tier}-{n}")
+            r = gem(user, {**gen, "maxOutputTokens": 32000}, system=SYS, tag=f"write-{tier}-{n}", model=model,
+                    retries=1 if "hydrogen" in model else 3)
             if not r["ok"]:
-                (REP / "write_error.txt").write_text(json.dumps({k: v for k, v in r.items() if k != "headers"}, ensure_ascii=False)[:3000], encoding="utf-8")
-                print("写作失败", tier, n, r.get("status"), (r.get("error") or "")[:500]); sys.exit(3)
-            txt = r["text"].strip()
+                (REP / f"write_error_{tier}.txt").write_text(json.dumps({k: v for k, v in r.items() if k != "headers"}, ensure_ascii=False)[:3000], encoding="utf-8")
+                print("写作失败", tier, n, r.get("status"), (r.get("error") or "")[:300]); rc = 3
+                if r.get("daily") or r.get("status") == 429: break  # 日额度用完：本档停，不重试
+                continue
+            txt = re.sub(r"^<think>.*?</think>", "", r["text"].strip(), flags=re.S).strip()
             f.write_text(txt + "\n", encoding="utf-8")
             u = r["usage"]
             with open(stats, "a", encoding="utf-8") as s:
                 s.write(f"{tier}\t{n}\t{len(re.findall(r'[一-龥]', txt))}\t{r['secs']:.0f}\t{r['attempts']}\t{u.get('promptTokenCount')}\t{u.get('thoughtsTokenCount')}\t{u.get('candidatesTokenCount')}\t{r['finish']}\n")
             print(tier, n, "ok", round(r["secs"]), "s"); time.sleep(15)
+    sys.exit(rc)
 
 if __name__ == "__main__":
     {"probe": probe, "cards": cards, "write": write}[sys.argv[1]]()

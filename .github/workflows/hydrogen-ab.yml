@@ -22,41 +22,37 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - name: 0 读 TRIGGER 参数（probe= tiers= chapters= prev= jev=）
+        run: |
+          for k in probe tiers chapters prev jev; do v=$(grep -o "$k=[^ ]*" ab/TRIGGER | head -1 | cut -d= -f2); echo "T_$k=$v" >> $GITHUB_ENV; done
+          cat ab/TRIGGER
       - name: 1 探测 Hydrogen（模型ID/限额/思考档/温度）
         id: probe
+        if: env.T_probe == '1'
         run: timeout 20m python3 ab/hydro_ab.py probe
       - name: 2a 场景卡 + 读懂校验（Groq gpt-oss-120b，两档共用）
-        if: steps.probe.outcome == 'success' && !contains(github.event.head_commit.message, 'probe-only')
+        if: steps.probe.outcome != 'failure' && env.T_tiers != ''
         run: timeout 30m python3 ab/hydro_ab.py cards
       - name: 2b 低/高两档各写第1–5章
         id: write
-        if: steps.probe.outcome == 'success' && !contains(github.event.head_commit.message, 'probe-only')
+        if: steps.probe.outcome != 'failure' && env.T_tiers != ''
+        env: {TIERS: '${{ env.T_tiers }}', CHAPTERS: '${{ env.T_chapters }}', PREV: '${{ env.T_prev }}'}
         run: timeout 180m python3 ab/hydro_ab.py write
       - name: 3a 体检 + 段落统计（四组）
-        if: always() && steps.probe.outcome == 'success'
+        if: always() && steps.probe.outcome != 'failure'
         run: timeout 20m python3 ab/analyze.py check
-      - name: 3b Groq 评委（正反序各一次）
-        if: always() && steps.write.outcome == 'success'
-        run: timeout 30m python3 ab/analyze.py judge || true
-      - name: 4 JEVnovel 3 CPU 测速打分
-        if: always()
+      - name: 3b 评委（GLM-4.7-Flash 文笔 + Groq gpt-oss-120b 结构，正反序各一次）
+        if: always() && steps.probe.outcome != 'failure'
+        env: {ZAI_API_KEY: '${{ secrets.ZAI_API_KEY }}'}
+        run: timeout 60m python3 ab/analyze.py judge || true
+      - name: 4 JEVnovel 3 CPU 打分（TRIGGER jev= 逗号分隔文件）
+        if: always() && env.T_jev != ''
         run: |
           set +e
-          T0=$(date +%s)
-          timeout 15m pip install -q torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu && \
-          timeout 10m pip install -q transformers==5.12.1 safetensors==0.8.0 einops numpy
-          echo "install_rc=$? install_secs=$(( $(date +%s)-T0 ))" | tee ab/reports/jev_install.txt
+          pip install -q torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers==5.12.1 safetensors==0.8.0 einops numpy
           mkdir -p /tmp/jev; B=https://huggingface.co/aikexue170/jev-novel-3-0.8b-bf16/resolve/main
-          for f in config.json infer.py model.safetensors tokenizer.json tokenizer_config.json chat_template.jinja SHA256SUMS; do curl -sfL $B/$f -o /tmp/jev/$f; done
-          (cd /tmp/jev && sha256sum -c SHA256SUMS 2>&1 | tail -8) | tee -a ab/reports/jev_install.txt
-          timeout 12m python3 ab/jev_score.py /tmp/jev ab/baseline/main/第005章.md 2>&1 | tail -30 | tee ab/reports/jev_first.log
-          S=$(tail -n +2 ab/reports/jev.tsv 2>/dev/null | head -1 | cut -f5)
-          echo "first_chapter_score_secs=${S:-NA}" | tee -a ab/reports/jev_install.txt
-          if [ -n "$S" ] && [ "$S" -le 150 ]; then
-            timeout 60m python3 ab/jev_score.py /tmp/jev novel/engine-trial/第005章.md novel/hydrogen-ab/low/第00*.md novel/hydrogen-ab/high/第00*.md ab/baseline/main/第00[1-4]章.md 2>&1 | tail -60 > ab/reports/jev_rest.log
-          elif [ -n "$S" ] && [ "$S" -le 300 ]; then
-            timeout 15m python3 ab/jev_score.py /tmp/jev novel/hydrogen-ab/low/第001章.md novel/hydrogen-ab/high/第001章.md 2>&1 | tail -30 > ab/reports/jev_rest.log
-          fi
+          for f in config.json infer.py model.safetensors tokenizer.json tokenizer_config.json chat_template.jinja; do curl -sfL $B/$f -o /tmp/jev/$f; done
+          FILES=$(echo "$T_jev" | tr ',' ' '); for f in $FILES; do [ -f "$f" ] && timeout 6m python3 ab/jev_score.py /tmp/jev "$f" 2>&1 | grep -v transformers | tail -8 >> ab/reports/jev_rest.log; done
           exit 0
       - name: commit to hydrogen-ab only
         if: always()
