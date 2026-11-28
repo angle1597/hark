@@ -1,0 +1,34 @@
+name: write-novel
+on:
+  workflow_dispatch:
+    inputs:
+      chapters: {description: "本轮最多写几章", default: "1"}
+      chain: {description: "写完是否自动续跑下一轮(yes/no)", default: "no"}
+      rounds_left: {description: "最多再续跑几轮（防失控）", default: "0"}
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: write-novel, cancel-in-progress: false}
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: cd refs/humanizer-novel && npm ci --omit=dev || npm install --omit=dev
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - name: write
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python3 work/autowrite.py --max ${{ inputs.chapters }} --minutes 300 || echo "exit=$?"
+      - run: git add -A && git commit -qm "进度与日志" && git push -q || true
+      - name: chain
+        if: ${{ inputs.chain == 'yes' && inputs.rounds_left != '0' && hashFiles('STOP') == '' }}
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          n=$(( ${{ inputs.rounds_left }} - 1 ))
+          gh workflow run write.yml -f chapters=${{ inputs.chapters }} -f chain=yes -f rounds_left=$n
