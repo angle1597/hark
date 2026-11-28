@@ -1,0 +1,9 @@
+(node:2577) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+INFO  [inkos] 阶段：修复章节状态结算
+INFO  [writer] 阶段 2a：提取第1章事实
+INFO  [writer] 阶段 2b：把观察结果回写到真相文件
+  第1章：电梯悬赏告示
+  字数：3018字
+  审计：需复核
+  状态：audit-failed

@@ -1,28 +1,10 @@
 model_list:
   - model_name: novel-writer
     litellm_params:
-      model: "gemini/gemini-3.8-flash"
+      model: "gemini/gemma-4-31b-it"
       api_key: "os.environ/GEMINI_API_KEY"
-      rpm: 4
-      tpm: 200000
-  - model_name: novel-writer
-    litellm_params:
-      model: "gemini/gemini-3.7-flash"
-      api_key: "os.environ/GEMINI_API_KEY"
-      rpm: 4
-      tpm: 200000
-  - model_name: novel-writer
-    litellm_params:
-      model: "gemini/gemini-3.6-flash"
-      api_key: "os.environ/GEMINI_API_KEY"
-      rpm: 4
-      tpm: 200000
-  - model_name: novel-writer
-    litellm_params:
-      model: "gemini/gemini-3.5-flash"
-      api_key: "os.environ/GEMINI_API_KEY"
-      rpm: 4
-      tpm: 200000
+      rpm: 20
+      tpm: 250000
   - model_name: novel
     litellm_params:
       model: "gemini/gemini-3.5-flash-lite"

@@ -1,0 +1,50 @@
+(node:2544) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[migration] Book "规则怪谈-免责条款也是规则" uses legacy format (pre-v0.6). The next write will auto-migrate its state files.
+[1/1] 为「规则怪谈-免责条款也是规则」撰写章节...
+INFO  [inkos] 阶段：准备章节输入
+INFO  [inkos] 阶段：撰写章节草稿
+INFO  [writer] 阶段 1：创作正文（第1章）
+INFO  [writer] 阶段 2：状态结算（第1章，1900字）
+INFO  [writer] 阶段 2a：提取第1章事实
+INFO  [writer] 阶段 2b：把观察结果回写到真相文件
+WARN  [writer] 后写校验：第1章 0 个错误，2 个警告
+WARN  [writer] [warning] 转折词密度: 转折/惊讶标记词共6次（上限1次/1983字），明细："仿佛"×2、"猛地"×4
+WARN  [writer] [warning] 连续短段: 连续出现4个不足35字的短段，容易形成短句堆砌。
+WARN  [writer] 伏笔健康：第1章发现 1 条警告
+WARN  [writer] [warning] 伏笔债务: 本章新开了 2 个伏笔，但没有回收任何旧债。
+INFO  [inkos] 阶段：审计草稿
+INFO  [inkos] 阶段：修复轮次 1/1（当前 92 分）
+WARN  [inkos] 修复轮次 1 未净提升（92 → 72），退出循环
+WARN  [inkos] 回退到最高分版本（72 分 vs 当前 92 分）
+INFO  [inkos] 阶段：落盘最终章节
+INFO  [inkos] 阶段：生成最终真相文件
+INFO  [inkos] 阶段：校验真相文件变更
+WARN  [inkos] 状态校验：第1章发现 1 条警告
+WARN  [inkos]   [missing_state_update] Chapter text describes the elevator stopping at the 4th floor, the entrance of the old woman, and the display shifting to 8 and then 9, but the state card's current location and conflict description should fully reflect the current 4th-floor stop and the arrival of the 9th entity.
+WARN  [inkos] 状态校验失败，正在仅重试结算层（第1章）
+INFO  [writer] 阶段 2a：提取第1章事实
+INFO  [writer] 阶段 2b：把观察结果回写到真相文件
+WARN  [inkos] 状态校验重试后，第1章仍有 3 条警告
+WARN  [inkos]   [missing_state_update] 章节中老妇人已进入轿厢，但状态卡中“当前敌我”仅提及西装男张强，未包含老妇人。
+WARN  [inkos]   [missing_state_update] 章节中电梯已停靠在黑暗中（非4楼停靠点），状态卡中的“当前位置”仍显示为“4楼停靠点”。
+WARN  [inkos]   [hook_anomaly] 伏笔池中新增的 mystery 钩子名称包含特殊字符（如“-”和“与”），建议按照系统规范统一命名格式（如 H010）。
+WARN  [inkos] [paragraph] 连续出现4个不足35字的短段，容易形成短句堆砌。
+  第1章：电梯悬赏告示
+  字数：3018字
+  审计：需复核
+  自动修正：已执行（已修复关键问题）
+  状态：state-degraded
+  问题：
+    [critical] 文风检查: 命中全局禁用词“才刚刚开始”，出现在正文末尾段落：“他深吸一口气，他知道，真正的危机，才刚刚开始。”
+    [warning] 文风检查: 命中修饰虚词超标（“微微”）。单章修饰虚词密度偏高。
+    [warning] 文风检查: 命中禁用词“嘴角勾起”，出现在正文倒数第三段：“他低语着，嘴角勾起一抹冷酷的弧度……”
+    [warning] 敏感词: 检测到极端暴力词："碎尸"×1、"挖眼"×2
+    [warning] 伏笔债务: 本章新开了 2 个伏笔，但没有回收任何旧债。
+    [warning] state-validation: 章节中老妇人已进入轿厢，但状态卡中“当前敌我”仅提及西装男张强，未包含老妇人。
+    [warning] state-validation: 章节中电梯已停靠在黑暗中（非4楼停靠点），状态卡中的“当前位置”仍显示为“4楼停靠点”。
+    [warning] state-validation: 伏笔池中新增的 mystery 钩子名称包含特殊字符（如“-”和“与”），建议按照系统规范统一命名格式（如 H010）。
+    [warning] paragraph-shape: 连续出现4个不足35字的短段，容易形成短句堆砌。
+
+需要先修复 state，已停止后续连写。
+完成。
