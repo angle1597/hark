@@ -1,4 +1,4 @@
-chat_requests=22
-http_200=22
+chat_requests=2
+http_200=2
 rate_limit_lines=0
 fallback_lines=0
