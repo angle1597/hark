@@ -1,0 +1,1 @@
+细纲生成完成： novel/engine-trial/细纲-011-040.md 模型 novel-outline 用量 {'completion_tokens': 16680, 'prompt_tokens': 14466, 'total_tokens': 31146, 'completion_tokens_details': {'text_tokens': 16680}, 'prompt_tokens_details': {'text_tokens': 14466}}

@@ -20,7 +20,8 @@
     "maxConcurrentBooks": 3
   },
   "modelOverrides": {
-    "writer": "novel-writer"
+    "writer": "novel-writer",
+    "auditor": "novel"
   },
   "writing": {
     "revisionGate": "lenient"
