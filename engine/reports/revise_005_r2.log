@@ -1,9 +1,0 @@
-(node:2532) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
-Revising "全民空岛-打赏越多-死得越快" chapter 5 [mode: anti-detect]...
-INFO  [inkos] 阶段：加载第5章修订上下文
-INFO  [inkos] 阶段：修订第5章
-INFO  [writer] 阶段 2a：提取第5章事实
-INFO  [writer] 阶段 2b：把观察结果回写到真相文件
-  Chapter 5: kept original draft
-  Reason: Manual revision kept original chapter: before blocking=0, critical=0, aiTell=0; after blocking=2, critical=1, aiTell=0.

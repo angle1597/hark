@@ -28,26 +28,39 @@ if G:
 rep["gemini_models"] = gem
 ids = [m["id"] for m in gem]
 def pick(cands, n): return [c for c in cands if c in ids][:n]
-gem_flash = pick(["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.5-flash"], 4)
-gem_lite = pick(["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"], 2)
-gem_gemma = [i for i in ids if i.startswith("gemma-4") and ("31b" in i or "26b" in i)][:2]
-# Groq：模型列表 + 用一次极小请求读限额头
-groq_pick = []
+# 2026-11-28 用户要求：12-01 前统一只用 3.x Flash / Flash-Lite（不再用 2.5、Gemma、preview 别名）
+gem_flash = pick(["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash"], 4)
+gem_lite = pick(["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"], 2)
+gem_gemma = []
+rep["gemini_picked"] = {"flash": gem_flash, "lite": gem_lite}
+# Groq：Llama 3.3-70B 等已于 8-16 下线。审稿用 openai/gpt-oss-120b，备 qwen/qwen3.8-27b。
+# 免费档每模型每天 1000 次 / 20 万 token，按八成用；当天已到线的模型（groq_ledger 记账）本轮不配。
+groq_pick, groq_tpm = [], {}
 if Q:
     s, h, b = get("https://api.groq.com/openai/v1/models", {"Authorization": f"Bearer {Q}"})
-    gids = [m["id"] for m in json.loads(b).get("data", [])] if s == 200 else []
-    rep["groq_models"] = gids
-    for want in ["moonshotai/kimi-k2-instruct-0905", "moonshotai/kimi-k2-instruct", "openai/gpt-oss-120b", "llama-3.3-70b-versatile"]:
-        if want in gids:
-            groq_pick.append(want)
-    groq_pick = groq_pick[:2]
+    rep["groq_models_status"] = s
+    rep["groq_models"] = [m["id"] for m in json.loads(b).get("data", [])] if s == 200 else []
+    try:
+        import sys; sys.path.insert(0, "engine"); from groq_guard import exhausted
+        ex, _ = exhausted()
+    except Exception:
+        ex = []
     lim = {}
-    for m in groq_pick:
+    for m in ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"]:
         s, h, b = get("https://api.groq.com/openai/v1/chat/completions", {"Authorization": f"Bearer {Q}", "Content-Type": "application/json"},
-                      json.dumps({"model": m, "messages": [{"role": "user", "content": "1"}], "max_tokens": 1}).encode())
-        lim[m] = {k: v for k, v in h.items() if k.lower().startswith("x-ratelimit")}
+                      json.dumps({"model": m, "messages": [{"role": "user", "content": "1"}], "max_tokens": 8}).encode())
+        hh = {k.lower(): v for k, v in h.items()}
+        lim[m] = {k: v for k, v in hh.items() if k.startswith("x-ratelimit")}
         lim[m]["status"] = s
+        if s != 200: lim[m]["error"] = b[:160]
+        if s in (200, 429) and m not in ex:
+            groq_pick.append(m)
+            try: groq_tpm[m] = int(int(hh.get("x-ratelimit-limit-tokens", "8000")) * 0.8)
+            except ValueError: groq_tpm[m] = 6400
     rep["groq_limits"] = lim
+    rep["groq_exhausted_today"] = ex
+else:
+    rep["groq_models_status"] = "no GROQ_API_KEY"
 
 # OpenRouter：账户限额 + 免费模型
 or_pick = []
@@ -80,8 +93,11 @@ for m in gem_lite: add("novel", f"gemini/{m}", "GEMINI_API_KEY", 12, 200000)
 # 大额度兜底：Gemma 4（14400 次/天，TPM 未公开，按 15K 保守估）
 for m in gem_gemma: add("novel-gemma", f"gemini/{m}", "GEMINI_API_KEY", 24, 15000)
 for m in or_pick: add("novel-or", f"openrouter/{m}", "OPENROUTER_API_KEY", 16)
-for m in groq_pick: add("novel-groq", f"groq/{m}", "GROQ_API_KEY", 25, 8000)
-order = ["novel", "novel-or", "novel-gemma", "novel-groq"]
+# 审稿：Groq（每分钟按其限额头的八成；每天八成由 groq_guard/groq_ledger 守）
+for m in groq_pick: add("novel-review", f"groq/{m}", "GROQ_API_KEY", 24, groq_tpm.get(m, 6400))
+# 细纲：最强的免费 Flash（单独一组，只用于一次性生成细纲）
+if gem_flash: add("novel-outline", f"gemini/{gem_flash[0]}", "GEMINI_API_KEY", 4, 200000)
+order = ["novel", "novel-or", "novel-gemma"]
 groups = [g for g in order if any(d["model_name"] == g for d in dep)]
 if not groups:
     json.dump(rep, open('engine/reports/probe.json','w'), ensure_ascii=False, indent=1) if os.path.isdir('engine/reports') else None
@@ -90,6 +106,11 @@ primary = groups[0]
 fall = [{primary: [g for g in groups if g != primary]}]
 if any(d["model_name"] == "novel-writer" for d in dep):
     fall.append({"novel-writer": groups})
+if groq_pick:
+    fall.append({"novel-review": groups})
+if gem_flash:
+    fall.append({"novel-outline": ["novel-writer"] + groups})
+rep["review_group"] = "novel-review" if groq_pick else primary
 writer = "novel-writer" if any(d["model_name"] == "novel-writer" for d in dep) else primary
 rep["writer_group"] = writer
 lines = ["model_list:"]
@@ -105,9 +126,10 @@ lines += ["router_settings:",
           "  enable_pre_call_checks: true",
           f"  fallbacks: {json.dumps(fall)}",
           f"  context_window_fallbacks: {json.dumps(fall)}",
-          "litellm_settings:", "  drop_params: true", "  request_timeout: 900", "  num_retries: 4",
+          "litellm_settings:", "  drop_params: true", "  callbacks: groq_ledger.ledger", "  request_timeout: 900", "  num_retries: 4",
           "general_settings:", "  master_key: sk-local-only"]
 open("engine/litellm.yaml", "w").write("\n".join(lines) + "\n")
+open("engine/litellm-nocb.yaml", "w").write("\n".join(l for l in lines if "groq_ledger" not in l) + "\n")
 rep["primary_group"] = primary
 rep["deployments"] = [d["litellm_params"]["model"] for d in dep]
 os.makedirs("engine/reports", exist_ok=True)

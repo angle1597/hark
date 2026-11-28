@@ -11,6 +11,8 @@ for p in parts:
     brief.append(f"\n\n<!-- {p} -->\n" + (nv / p).read_text(encoding="utf-8"))
 (out / "brief.md").write_text("\n".join(brief), encoding="utf-8")
 xg = (nv / "03-细纲.md").read_text(encoding="utf-8")
+for extra in sorted((nv / "engine-trial").glob("细纲-*.md")):  # 生成的后续细纲（engine-trial 试用）
+    xg += "\n" + extra.read_text(encoding="utf-8")
 m = re.search(rf"### 第 {N} 章.*?(?=\n### 第 |\Z)", xg, re.S)
 guide = (m.group(0) if m else f"按总纲推进第{N}章")
 anti = (nv / "05-反AI味手册.md").read_text(encoding="utf-8")
