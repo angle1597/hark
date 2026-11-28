@@ -15,22 +15,22 @@ def get(url, headers=None, data=None):
     except Exception as e:
         return 0, {}, str(e)[:200]
 
-# Gemini：列出支持 generateContent 的 flash 模型
+# Gemini：列出可用模型（免费层 2026-11：Flash 系列每个模型 5 RPM/20 RPD；Flash-Lite 15 RPM/500 RPD；Gemma 4 30 RPM/14400 RPD）
 gem = []
 if G:
-    s, h, b = get("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", {"x-goog-api-key": G})
-    if s == 200:
+    s_, h, b = get("https://generativelanguage.googleapis.com/v1beta/models?pageSize=300", {"x-goog-api-key": G})
+    if s_ == 200:
         for m in json.loads(b).get("models", []):
             n = m["name"].split("/")[-1]
-            if "generateContent" in m.get("supportedGenerationMethods", []) and "flash" in n and not any(x in n for x in ["image", "tts", "audio", "live", "embedding", "exp"]):
+            if "generateContent" in m.get("supportedGenerationMethods", []) and not any(x in n for x in ["image", "tts", "audio", "live", "embedding", "robotics", "omni"]):
                 gem.append({"id": n, "in": m.get("inputTokenLimit"), "out": m.get("outputTokenLimit")})
-    rep["gemini_status"] = s
+    rep["gemini_status"] = s_
 rep["gemini_models"] = gem
-pref = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-3-flash", "gemini-2.5-flash", "gemini-flash-latest"]
 ids = [m["id"] for m in gem]
-gem_pick = [p for p in pref if p in ids][:2] or [i for i in ids if "lite" not in i][:2]
-gem_lite = [i for i in ids if "lite" in i][:1]
-
+def pick(cands, n): return [c for c in cands if c in ids][:n]
+gem_flash = pick(["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.5-flash", "gemini-3-flash", "gemini-2.5-flash"], 4)
+gem_lite = pick(["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"], 2)
+gem_gemma = [i for i in ids if i.startswith("gemma-4") and ("31b" in i or "26b" in i)][:2]
 # Groq：模型列表 + 用一次极小请求读限额头
 groq_pick = []
 if Q:
@@ -66,20 +66,32 @@ if O:
         or_pick = [i for i in fids if any(x in i for x in ["deepseek", "qwen3", "kimi", "glm"])][:2]
     or_pick = or_pick[:2]
 
-# —— 生成 LiteLLM 配置：rpm/tpm 取各家免费档的保守值（低于公开上限，避免被封）
+# —— 生成 LiteLLM 配置：rpm/tpm 取各家免费档公开值的 80% 左右（宁慢勿封）
 dep = []
 def add(group, model, key_env, rpm, tpm=None, extra=None):
     p = {"model": model, "api_key": f"os.environ/{key_env}", "rpm": rpm}
     if tpm: p["tpm"] = tpm
     if extra: p.update(extra)
     dep.append({"model_name": group, "litellm_params": p})
-for m in gem_pick: add("novel", f"gemini/{m}", "GEMINI_API_KEY", 8, 200000)
-for m in gem_lite: add("novel-lite", f"gemini/{m}", "GEMINI_API_KEY", 12, 200000)
-for m in groq_pick: add("novel-groq", f"groq/{m}", "GROQ_API_KEY", 20, 8000)
-for m in or_pick: add("novel-or", f"openrouter/{m}", "OPENROUTER_API_KEY", 12)
-groups = [g for g in ["novel", "novel-or", "novel-groq", "novel-lite"] if any(d["model_name"] == g for d in dep)]
+# 写手专用：Flash（质量最好但每模型只有 20 次/天），多个 Flash 模型各自计额
+for m in gem_flash: add("novel-writer", f"gemini/{m}", "GEMINI_API_KEY", 4, 200000)
+# 主力：Flash-Lite（500 次/天/模型）
+for m in gem_lite: add("novel", f"gemini/{m}", "GEMINI_API_KEY", 12, 200000)
+# 大额度兜底：Gemma 4（14400 次/天，TPM 未公开，按 15K 保守估）
+for m in gem_gemma: add("novel-gemma", f"gemini/{m}", "GEMINI_API_KEY", 24, 15000)
+for m in or_pick: add("novel-or", f"openrouter/{m}", "OPENROUTER_API_KEY", 16)
+for m in groq_pick: add("novel-groq", f"groq/{m}", "GROQ_API_KEY", 25, 8000)
+order = ["novel", "novel-or", "novel-gemma", "novel-groq"]
+groups = [g for g in order if any(d["model_name"] == g for d in dep)]
+if not groups:
+    json.dump(rep, open('engine/reports/probe.json','w'), ensure_ascii=False, indent=1) if os.path.isdir('engine/reports') else None
+    raise SystemExit('没有可用的免费模型部署')
 primary = groups[0]
 fall = [{primary: [g for g in groups if g != primary]}]
+if any(d["model_name"] == "novel-writer" for d in dep):
+    fall.append({"novel-writer": groups})
+writer = "novel-writer" if any(d["model_name"] == "novel-writer" for d in dep) else primary
+rep["writer_group"] = writer
 lines = ["model_list:"]
 for d in dep:
     lines.append(f"  - model_name: {d['model_name']}")
@@ -100,4 +112,4 @@ rep["primary_group"] = primary
 rep["deployments"] = [d["litellm_params"]["model"] for d in dep]
 os.makedirs("engine/reports", exist_ok=True)
 json.dump(rep, open("engine/reports/probe.json", "w"), ensure_ascii=False, indent=1)
-print(json.dumps({"primary": primary, "deployments": rep["deployments"]}, ensure_ascii=False))
+print(json.dumps({"primary": primary, "writer": writer, "deployments": rep["deployments"]}, ensure_ascii=False))
