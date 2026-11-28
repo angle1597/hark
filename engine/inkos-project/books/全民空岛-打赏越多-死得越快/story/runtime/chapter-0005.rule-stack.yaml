@@ -45,6 +45,30 @@ overrideEdges:
 activeOverrides:
   - from: L4
     to: L3
+    target: chapter:5/mustAvoid
+    reason: 仿佛
+  - from: L4
+    to: L3
+    target: chapter:5/mustAvoid
+    reason: 似乎
+  - from: L4
+    to: L3
+    target: chapter:5/mustAvoid
+    reason: 不禁
+  - from: L4
+    to: L3
+    target: chapter:5/mustAvoid
+    reason: 不由得
+  - from: L4
+    to: L3
+    target: chapter:5/mustAvoid
+    reason: 一丝
+  - from: L4
+    to: L3
+    target: chapter:5/mustAvoid
+    reason: 一抹
+  - from: L4
+    to: L3
     target: chapter:5/styleEmphasis
     reason: 书名《全民空岛：打赏越多，死得越快》，番茄小说，男频科幻末世·全民求生，无系统面板。
   - from: L4

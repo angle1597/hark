@@ -1,0 +1,2 @@
+engine/chapter_loop.sh: line 50: 0
+0: arithmetic syntax error in expression (error token is "0")

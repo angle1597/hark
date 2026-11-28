@@ -1,0 +1,15 @@
+(node:2380) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Revising "全民空岛-打赏越多-死得越快" chapter 5 [mode: anti-detect]...
+INFO  [inkos] 阶段：加载第5章修订上下文
+INFO  [inkos] 阶段：修订第5章
+INFO  [writer] 阶段 2a：提取第5章事实
+INFO  [writer] 阶段 2b：把观察结果回写到真相文件
+INFO  [writer] 阶段 2a：提取第5章事实
+INFO  [writer] 阶段 2b：把观察结果回写到真相文件
+WARN  [inkos]   [missing_state_update] 章节中程蛋已通过尝试获得了火腿肠、奶糖、火柴和霉饼干，状态卡中的“物资稀缺”描述应更新，且需体现程蛋已掌握“赏赐机制”的初步规律。
+WARN  [inkos]   [missing_state_update] 章节中出现了新角色“小谢”，且其受伤、获得创可贴的过程应在状态卡或敌我关系中有所体现。
+WARN  [inkos]   [hook_management] 章节中程蛋通过实验总结了“赏赐规律”，建议在Hooks Pool中新增或更新关于“赏赐机制”的机制类Hook。
+WARN  [inkos]   [minor] 章节中程蛋已成功开启罐头并食用，状态卡中“罐头难以开启”的限制条件已失效，建议移除或更新。
+  Chapter 5: kept original draft
+  Reason: Revision kept the original chapter because state settlement did not validate after retry.
