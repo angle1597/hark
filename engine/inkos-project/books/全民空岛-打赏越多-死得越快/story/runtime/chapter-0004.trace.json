@@ -1,0 +1,173 @@
+{
+  "chapter": 4,
+  "plannerInputs": [
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/author_intent.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/current_focus.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/outline/story_frame.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/outline/volume_map.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/chapter_summaries.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/book_rules.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/current_state.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/pending_hooks.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/memory.db"
+  ],
+  "composerInputs": [
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/runtime/chapter-0004.intent.md"
+  ],
+  "selectedSources": [
+    "runtime/chapter_memo",
+    "story/current_focus.md",
+    "story/author_intent.md",
+    "story/current_state.md",
+    "story/outline/story_frame.md#2-世界观底色",
+    "story/outline/volume_map.md#已有章节回顾-第1-4章",
+    "story/chapter_summaries.md#recent_titles",
+    "story/chapter_summaries.md#recent_mood_type_trail",
+    "story/chapters#recent_endings",
+    "runtime/hook_debt#F02",
+    "runtime/hook_debt#F12",
+    "runtime/hook_debt#F16",
+    "story/current_state.md#当前冲突",
+    "story/current_state.md#当前目标",
+    "story/current_state.md#主角状态",
+    "story/current_state.md#当前限制",
+    "story/chapter_summaries.md#1",
+    "story/chapter_summaries.md#2",
+    "story/chapter_summaries.md#3",
+    "story/pending_hooks.md#F01",
+    "story/pending_hooks.md#F02",
+    "story/pending_hooks.md#F07",
+    "story/pending_hooks.md#F08",
+    "story/pending_hooks.md#F12",
+    "story/pending_hooks.md#F16"
+  ],
+  "promptPacks": [],
+  "contextTiers": {
+    "protectedSources": [
+      "runtime/chapter_memo",
+      "story/current_focus.md",
+      "story/author_intent.md",
+      "story/current_state.md",
+      "story/outline/story_frame.md#2-世界观底色",
+      "story/outline/volume_map.md#已有章节回顾-第1-4章",
+      "runtime/hook_debt#F02",
+      "runtime/hook_debt#F12",
+      "runtime/hook_debt#F16",
+      "story/current_state.md#当前冲突",
+      "story/current_state.md#当前目标",
+      "story/current_state.md#主角状态",
+      "story/current_state.md#当前限制",
+      "story/pending_hooks.md#F01",
+      "story/pending_hooks.md#F02",
+      "story/pending_hooks.md#F07",
+      "story/pending_hooks.md#F08",
+      "story/pending_hooks.md#F12",
+      "story/pending_hooks.md#F16"
+    ],
+    "compressibleSources": [
+      "story/chapter_summaries.md#recent_titles",
+      "story/chapter_summaries.md#recent_mood_type_trail",
+      "story/chapters#recent_endings",
+      "story/chapter_summaries.md#1",
+      "story/chapter_summaries.md#2",
+      "story/chapter_summaries.md#3"
+    ]
+  },
+  "tokenBudget": {
+    "protectedTokens": 17916,
+    "compressibleTokens": 551,
+    "totalSelectedTokens": 18467
+  },
+  "retrieval": {
+    "engine": "sqlite-fts5-bm25",
+    "query": "通过第一夜的极限温差和跨岛对话，建立程蛋与周桂芬的盟友基础，并抛出世界观残忍性的一角\n第一夜**。漫长寒冷的夜晚，程蛋用头纱御寒，与隔壁三百米外的豆腐脑摊主“周姐”隔空对话，听她讲了“养猪与杀猪”的冷酷寓言。深夜北边传来绝望的求救声，最终悄无声息。天亮前，程蛋决定将仅有的一半午餐肉分给周姐，黑夜沉淀下生存的重压。\n通过第一夜的极限温差和跨岛对话，建立程蛋与周桂芬的盟友基础，并抛出世界观残忍性的一角\n第一夜**。漫长寒冷的夜晚，程蛋用头纱御寒，与隔壁三百米外的豆腐脑摊主“周姐”隔空对话，听她讲了“养猪与杀猪”的冷酷寓言。深夜北边传来绝望的求救声，最终悄无声息。天亮前，程蛋决定将仅有的一半午餐肉分给周姐，黑夜沉淀下生存的重压。\nF02\nF03\nF12\nF16",
+    "candidates": [
+      {
+        "id": "summary:3",
+        "kind": "chapter-summary",
+        "source": "story/chapter_summaries.md#3",
+        "score": 10.261442284162568
+      },
+      {
+        "id": "summary:2",
+        "kind": "chapter-summary",
+        "source": "story/chapter_summaries.md#2",
+        "score": 8.737619795142859
+      },
+      {
+        "id": "fact:1",
+        "kind": "fact",
+        "source": "story/current_state.md#主角状态",
+        "score": 8.059071190290668
+      },
+      {
+        "id": "summary:1",
+        "kind": "chapter-summary",
+        "source": "story/chapter_summaries.md#1",
+        "score": 6.899124129877174
+      },
+      {
+        "id": "fact:4",
+        "kind": "fact",
+        "source": "story/current_state.md#当前敌我",
+        "score": 4.946130690869315
+      },
+      {
+        "id": "hook:F12",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#F12",
+        "score": 4.14768556919625
+      },
+      {
+        "id": "fact:0",
+        "kind": "fact",
+        "source": "story/current_state.md#当前位置",
+        "score": 3.4529297635599807
+      },
+      {
+        "id": "hook:F16",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#F16",
+        "score": 3.2772718503879474
+      },
+      {
+        "id": "fact:5",
+        "kind": "fact",
+        "source": "story/current_state.md#当前冲突",
+        "score": 2.1537748788770243
+      },
+      {
+        "id": "fact:2",
+        "kind": "fact",
+        "source": "story/current_state.md#当前目标",
+        "score": 1.953709033030543
+      },
+      {
+        "id": "hook:F08",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#F08",
+        "score": 1.9321431524533454
+      },
+      {
+        "id": "hook:F07",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#F07",
+        "score": 0.4926646927262935
+      },
+      {
+        "id": "hook:F01",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#F01",
+        "score": 0.45891768206174405
+      },
+      {
+        "id": "hook:F02",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#F02",
+        "score": 0.45373759116890666
+      }
+    ],
+    "semanticSelectedIds": []
+  },
+  "notes": []
+}

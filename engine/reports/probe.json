@@ -1,0 +1,201 @@
+{
+ "gemini_status": 200,
+ "gemini_models": [
+  {
+   "id": "gemini-2.5-flash",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemini-2.5-pro",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemma-4-26b-a4b-it",
+   "in": 262144,
+   "out": 32768
+  },
+  {
+   "id": "gemma-4-31b-it",
+   "in": 262144,
+   "out": 32768
+  },
+  {
+   "id": "gemini-flash-latest",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemini-flash-lite-latest",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemini-pro-latest",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemini-2.5-flash-lite",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemini-3-flash-preview",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemini-3.1-pro-preview",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemini-3.1-pro-preview-customtools",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemini-3.1-flash-lite-preview",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemini-3.1-flash-lite",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "nano-banana-pro-preview",
+   "in": 131072,
+   "out": 32768
+  },
+  {
+   "id": "gemini-nano-banana-2.1",
+   "in": 65536,
+   "out": 65536
+  },
+  {
+   "id": "gemini-3.5-flash",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemini-3.5-flash-lite",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemini-3.5-transcribe",
+   "in": 98304,
+   "out": 32768
+  },
+  {
+   "id": "gemini-3.6-flash",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemini-3.7-flash",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemini-3.8-flash",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemini-4-argon",
+   "in": 1048576,
+   "out": 32768
+  },
+  {
+   "id": "gemini-4-carbon",
+   "in": 1048576,
+   "out": 32768
+  },
+  {
+   "id": "gemini-4-hydrogen",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemini-4-neon",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "lyria-3-clip-preview",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "lyria-3-pro-preview",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "lyria-3.5",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "gemini-2.5-computer-use-preview-10-2025",
+   "in": 131072,
+   "out": 65536
+  },
+  {
+   "id": "antigravity-preview-05-2026",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "antigravity-preview-09-2026",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "antigravity-preview-latest",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "deep-research-max-preview-04-2026",
+   "in": 1048576,
+   "out": 65536
+  },
+  {
+   "id": "deep-research-preview-04-2026",
+   "in": 1048576,
+   "out": 65536
+  }
+ ],
+ "groq_models": [],
+ "groq_limits": {},
+ "openrouter_free_models": [
+  "baidu/ernie-5.5-flash-preview:free",
+  "liquid/lfm-3-1.7b:free",
+  "particle-ai/particle-1:free",
+  "recursive/flint-v1.0:free",
+  "nvidia/nemotron-3.5-super-vl:free",
+  "nvidia/nemotron-3.5-lightning:free",
+  "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "google/gemma-4-26b-a4b-it:free",
+  "google/gemma-4-31b-it:free"
+ ],
+ "writer_group": "novel-writer",
+ "primary_group": "novel",
+ "deployments": [
+  "gemini/gemini-3.8-flash",
+  "gemini/gemini-3.6-flash",
+  "gemini/gemini-3.7-flash",
+  "gemini/gemini-3.5-flash",
+  "gemini/gemini-3.5-flash-lite",
+  "gemini/gemini-3.1-flash-lite",
+  "gemini/gemma-4-26b-a4b-it",
+  "gemini/gemma-4-31b-it"
+ ]
+}

@@ -1,0 +1,190 @@
+{
+  "chapter": 5,
+  "plannerInputs": [
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/author_intent.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/current_focus.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/outline/story_frame.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/outline/volume_map.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/chapter_summaries.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/book_rules.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/current_state.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/pending_hooks.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/memory.db"
+  ],
+  "composerInputs": [
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/runtime/chapter-0005.intent.md"
+  ],
+  "selectedSources": [
+    "runtime/chapter_memo",
+    "story/current_focus.md",
+    "story/author_intent.md",
+    "story/current_state.md",
+    "story/outline/story_frame.md#2-世界观底色",
+    "story/outline/volume_map.md#已有章节回顾-第1-4章",
+    "story/outline/volume_map.md#续写规划-第5-150章路线图",
+    "story/chapter_summaries.md#recent_titles",
+    "story/chapter_summaries.md#recent_mood_type_trail",
+    "story/chapters#recent_endings",
+    "runtime/hook_debt#F03",
+    "runtime/hook_debt#F16",
+    "story/current_state.md#当前目标",
+    "story/current_state.md#主角状态",
+    "story/current_state.md#当前冲突",
+    "story/current_state.md#当前限制",
+    "story/chapter_summaries.md#1",
+    "story/chapter_summaries.md#2",
+    "story/chapter_summaries.md#3",
+    "story/chapter_summaries.md#4",
+    "story/pending_hooks.md#F01",
+    "story/pending_hooks.md#F02",
+    "story/pending_hooks.md#F03",
+    "story/pending_hooks.md#F07",
+    "story/pending_hooks.md#F08",
+    "story/pending_hooks.md#F12",
+    "story/pending_hooks.md#F16"
+  ],
+  "promptPacks": [],
+  "contextTiers": {
+    "protectedSources": [
+      "runtime/chapter_memo",
+      "story/current_focus.md",
+      "story/author_intent.md",
+      "story/current_state.md",
+      "story/outline/story_frame.md#2-世界观底色",
+      "story/outline/volume_map.md#已有章节回顾-第1-4章",
+      "story/outline/volume_map.md#续写规划-第5-150章路线图",
+      "runtime/hook_debt#F03",
+      "runtime/hook_debt#F16",
+      "story/current_state.md#当前目标",
+      "story/current_state.md#主角状态",
+      "story/current_state.md#当前冲突",
+      "story/current_state.md#当前限制",
+      "story/pending_hooks.md#F01",
+      "story/pending_hooks.md#F02",
+      "story/pending_hooks.md#F03",
+      "story/pending_hooks.md#F07",
+      "story/pending_hooks.md#F08",
+      "story/pending_hooks.md#F12",
+      "story/pending_hooks.md#F16"
+    ],
+    "compressibleSources": [
+      "story/chapter_summaries.md#recent_titles",
+      "story/chapter_summaries.md#recent_mood_type_trail",
+      "story/chapters#recent_endings",
+      "story/chapter_summaries.md#1",
+      "story/chapter_summaries.md#2",
+      "story/chapter_summaries.md#3",
+      "story/chapter_summaries.md#4"
+    ]
+  },
+  "tokenBudget": {
+    "protectedTokens": 18356,
+    "compressibleTokens": 708,
+    "totalSelectedTokens": 19064
+  },
+  "retrieval": {
+    "engine": "sqlite-fts5-bm25",
+    "query": "天亮磨开午餐肉，通过三次试探摸清打赏规律的上限与失效机制\n破冰与规则试探**\n天亮磨开午餐肉，通过三次试探摸清打赏规律的上限与失效机制\n破冰与规则试探**\nF03\nF16",
+    "candidates": [
+      {
+        "id": "summary:1",
+        "kind": "chapter-summary",
+        "source": "story/chapter_summaries.md#1",
+        "score": 12.499873774253913
+      },
+      {
+        "id": "hook:F03",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#F03",
+        "score": 5.757951559052179
+      },
+      {
+        "id": "summary:4",
+        "kind": "chapter-summary",
+        "source": "story/chapter_summaries.md#4",
+        "score": 5.4331052442587975
+      },
+      {
+        "id": "fact:2",
+        "kind": "fact",
+        "source": "story/current_state.md#当前目标",
+        "score": 5.133487761519336
+      },
+      {
+        "id": "summary:3",
+        "kind": "chapter-summary",
+        "source": "story/chapter_summaries.md#3",
+        "score": 4.139677935858835
+      },
+      {
+        "id": "hook:F16",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#F16",
+        "score": 3.6435731322364395
+      },
+      {
+        "id": "summary:2",
+        "kind": "chapter-summary",
+        "source": "story/chapter_summaries.md#2",
+        "score": 2.610736922641318
+      },
+      {
+        "id": "fact:1",
+        "kind": "fact",
+        "source": "story/current_state.md#主角状态",
+        "score": 2.531983850340739
+      },
+      {
+        "id": "hook:F02",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#F02",
+        "score": 2.267528807669209
+      },
+      {
+        "id": "fact:5",
+        "kind": "fact",
+        "source": "story/current_state.md#当前冲突",
+        "score": 2.1250229949935147
+      },
+      {
+        "id": "hook:F01",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#F01",
+        "score": 1.5135534084928268
+      },
+      {
+        "id": "hook:F07",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#F07",
+        "score": 1.0979776356886501
+      },
+      {
+        "id": "hook:F08",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#F08",
+        "score": 0.4097906862972133
+      },
+      {
+        "id": "fact:0",
+        "kind": "fact",
+        "source": "story/current_state.md#当前位置",
+        "score": 0.39025495531837817
+      },
+      {
+        "id": "fact:4",
+        "kind": "fact",
+        "source": "story/current_state.md#当前敌我",
+        "score": 0.3829524410196304
+      }
+    ],
+    "semanticSelectedIds": [
+      "summary:1",
+      "summary:4",
+      "summary:3",
+      "summary:2",
+      "fact:2",
+      "fact:1"
+    ]
+  },
+  "notes": []
+}

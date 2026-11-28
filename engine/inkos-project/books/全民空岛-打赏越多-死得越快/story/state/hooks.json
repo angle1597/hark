@@ -1,0 +1,74 @@
+{
+  "hooks": [
+    {
+      "hookId": "F01",
+      "startChapter": 0,
+      "type": "机制设定",
+      "status": "open",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "第58-61章",
+      "payoffTiming": "mid-arc",
+      "notes": "赏包裹落点精准，挑落哪"
+    },
+    {
+      "hookId": "F02",
+      "startChapter": 0,
+      "type": "环境设定",
+      "status": "open",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "第110-115章",
+      "payoffTiming": "mid-arc",
+      "notes": "影子朝上，棚顶打光"
+    },
+    {
+      "hookId": "F03",
+      "startChapter": 4,
+      "type": "机制设定",
+      "status": "progressing",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "第37-41章",
+      "payoffTiming": "mid-arc",
+      "notes": "养猪越喂越肥，暗喻赏魁与养膘"
+    },
+    {
+      "hookId": "F07",
+      "startChapter": 3,
+      "type": "机制设定",
+      "status": "open",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "第87-92章",
+      "payoffTiming": "mid-arc",
+      "notes": "广播念数字口音，暗示司仪身份"
+    },
+    {
+      "hookId": "F08",
+      "startChapter": 3,
+      "type": "道具伏笔",
+      "status": "open",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "卷二/第87章",
+      "payoffTiming": "mid-arc",
+      "notes": "怪赏婚纱头纱（白先生相关）"
+    },
+    {
+      "hookId": "F12",
+      "startChapter": 3,
+      "type": "人物伏笔",
+      "status": "progressing",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "第54-57/75-80章",
+      "payoffTiming": "mid-arc",
+      "notes": "周姐儿子大连海员李海"
+    },
+    {
+      "hookId": "F16",
+      "startChapter": 0,
+      "type": "机制设定",
+      "status": "open",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "第58-61章",
+      "payoffTiming": "mid-arc",
+      "notes": "赏不只是奖励，更是标记和引诱，可撤回"
+    }
+  ]
+}

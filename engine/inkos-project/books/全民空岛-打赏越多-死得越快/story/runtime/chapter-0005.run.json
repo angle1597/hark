@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "kind": "long-fiction",
+  "id": "全民空岛-打赏越多-死得越快:chapter-0005",
+  "stage": "chapter-5",
+  "model": "novel",
+  "skillIds": [
+    "inkos-long-writing"
+  ],
+  "resumeCursor": "5",
+  "status": "needs-review",
+  "artifacts": [
+    "chapters/0005_第二天，饿.md",
+    "chapters/index.json",
+    "story/current_state.md",
+    "story/pending_hooks.md",
+    "story/snapshots/5",
+    "story/runtime/chapter-0005.trace.json"
+  ],
+  "observations": [
+    {
+      "metric": "chapter-length",
+      "expected": {
+        "target": 3300,
+        "min": 2400,
+        "max": 4200,
+        "unit": "zh_chars"
+      },
+      "actual": {
+        "value": 3958,
+        "unit": "zh_chars"
+      },
+      "severity": "info",
+      "evidence": "chapters/0005_第二天，饿.md",
+      "repairable": false
+    }
+  ],
+  "updatedAt": "2026-11-28T08:47:13.093Z"
+}

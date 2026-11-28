@@ -1,0 +1,22 @@
+{
+  "hooks": [
+    {
+      "hookId": "F02",
+      "startChapter": 0,
+      "type": "环境设定",
+      "status": "open",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "第110-115章",
+      "notes": "为卷四云下棚架埋伏"
+    },
+    {
+      "hookId": "F16",
+      "startChapter": 0,
+      "type": "机制设定",
+      "status": "open",
+      "lastAdvancedChapter": 0,
+      "expectedPayoff": "第58-61章",
+      "notes": "暗示赏不只是奖励，更是标记和引诱"
+    }
+  ]
+}

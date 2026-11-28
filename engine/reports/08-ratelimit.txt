@@ -1,0 +1,4 @@
+chat_requests=36
+http_200=36
+rate_limit_lines=0
+fallback_lines=0

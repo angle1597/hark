@@ -1,0 +1,41 @@
+(node:2414) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/1] 为「全民空岛-打赏越多-死得越快」撰写章节...
+INFO  [inkos] 阶段：准备章节输入
+INFO  [inkos] 阶段：撰写章节草稿
+INFO  [writer] 阶段 1：创作正文（第5章）
+INFO  [inkos] streaming 30s, 4072 chars (3123 CJK)
+INFO  [writer] 阶段 2：状态结算（第5章，3971字）
+INFO  [writer] 阶段 2a：提取第5章事实
+INFO  [writer] 阶段 2b：把观察结果回写到真相文件
+WARN  [writer] 后写校验：第5章 0 个错误，3 个警告
+WARN  [writer] [warning] 转折词密度: 转折/惊讶标记词共4次（上限1次/4173字），明细："忽然"×3、"猛地"×1
+WARN  [writer] [warning] 连续了字: 检测到6句连续包含"了"字，节奏拖沓
+WARN  [writer] [warning] 连续短段: 连续出现5个不足35字的短段，容易形成短句堆砌。
+INFO  [inkos] 阶段：审计草稿
+INFO  [inkos] 阶段：落盘最终章节
+INFO  [inkos] 阶段：生成最终真相文件
+INFO  [inkos] 阶段：校验真相文件变更
+WARN  [inkos] 状态校验：第5章发现 3 条警告
+WARN  [inkos]   [missing_state_update] 状态卡未更新：程蛋已获得火腿肠（两根）、大白兔奶糖（一颗）、红头火柴（半盒）及发霉的压缩饼干（一包），且已确认“看客”对表演的反馈机制（真痛给药，假演给砖，重复表演递减）。
+WARN  [inkos]   [missing_hook_update] 伏笔池未更新：需新增关于“看客”反馈逻辑的总结性伏笔，以及小谢（东岛幸存者）作为新变量的互动伏笔。
+WARN  [inkos]   [minor] 章节中程蛋已获得物资，建议在状态卡“当前限制”中补充物资管理压力（如发霉饼干的处置）。
+WARN  [inkos] 状态校验失败，正在仅重试结算层（第5章）
+INFO  [writer] 阶段 2a：提取第5章事实
+INFO  [writer] 阶段 2b：把观察结果回写到真相文件
+WARN  [inkos] 状态校验重试后，第5章仍有 1 条警告
+WARN  [inkos]   [missing_state_update] State card lists F01 and F02 in hooks changes as removed, but they are not actually removed in the hooks pool (they are present in the added list). State card also misses the new hooks added in the hooks pool (mystery-1998 and relationship-东岛小谢).
+WARN  [inkos] [paragraph] 连续出现5个不足35字的短段，容易形成短句堆砌。
+  第5章：第二天，饿
+  字数：3958字
+  审计：通过
+  状态：state-degraded
+  问题：
+    [info] 词汇疲劳: 短语「下意识」在文中出现了3次（例如：下意识先往西边看了一眼 / 下意识摸了摸裤兜），略显频繁。
+    [warning] hook 账需语义复核: memo 在 advance/resolve 里声明要处理 F16，但确定性关键词检查没有找到对应落点
+    [warning] 情绪单调: 最近3章持续高压（压抑、荒诞、惊悚 -> 压抑、惊悚、荒诞 -> 压抑、清冷、温情交织），缺少明显的情绪释放。
+    [warning] state-validation: State card lists F01 and F02 in hooks changes as removed, but they are not actually removed in the hooks pool (they are present in the added list). State card also misses the new hooks added in the hooks pool (mystery-1998 and relationship-东岛小谢).
+    [warning] paragraph-shape: 连续出现5个不足35字的短段，容易形成短句堆砌。
+
+需要先修复 state，已停止后续连写。
+完成。

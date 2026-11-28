@@ -1,0 +1,139 @@
+{
+  "chapter": 3,
+  "plannerInputs": [
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/author_intent.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/current_focus.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/outline/story_frame.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/outline/volume_map.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/chapter_summaries.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/book_rules.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/current_state.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/pending_hooks.md",
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/memory.db"
+  ],
+  "composerInputs": [
+    "/home/runner/work/hark/hark/engine/inkos-project/books/全民空岛-打赏越多-死得越快/story/runtime/chapter-0003.intent.md"
+  ],
+  "selectedSources": [
+    "runtime/chapter_memo",
+    "story/current_focus.md",
+    "story/author_intent.md",
+    "story/current_state.md",
+    "story/outline/story_frame.md#1-核心钩子",
+    "story/outline/story_frame.md#2-世界观底色",
+    "story/outline/volume_map.md#已有章节回顾-第1-4章",
+    "story/outline/volume_map.md#续写规划-第5-150章路线图",
+    "story/chapter_summaries.md#recent_titles",
+    "story/chapter_summaries.md#recent_mood_type_trail",
+    "story/chapters#recent_endings",
+    "runtime/hook_debt#F16",
+    "story/current_state.md#当前冲突",
+    "story/current_state.md#当前目标",
+    "story/current_state.md#主角状态",
+    "story/current_state.md#当前限制",
+    "story/chapter_summaries.md#1",
+    "story/chapter_summaries.md#2",
+    "story/pending_hooks.md#F16",
+    "story/pending_hooks.md#F02"
+  ],
+  "promptPacks": [],
+  "contextTiers": {
+    "protectedSources": [
+      "runtime/chapter_memo",
+      "story/current_focus.md",
+      "story/author_intent.md",
+      "story/current_state.md",
+      "story/outline/story_frame.md#1-核心钩子",
+      "story/outline/story_frame.md#2-世界观底色",
+      "story/outline/volume_map.md#已有章节回顾-第1-4章",
+      "story/outline/volume_map.md#续写规划-第5-150章路线图",
+      "runtime/hook_debt#F16",
+      "story/current_state.md#当前冲突",
+      "story/current_state.md#当前目标",
+      "story/current_state.md#主角状态",
+      "story/current_state.md#当前限制",
+      "story/pending_hooks.md#F16",
+      "story/pending_hooks.md#F02"
+    ],
+    "compressibleSources": [
+      "story/chapter_summaries.md#recent_titles",
+      "story/chapter_summaries.md#recent_mood_type_trail",
+      "story/chapters#recent_endings",
+      "story/chapter_summaries.md#1",
+      "story/chapter_summaries.md#2"
+    ]
+  },
+  "tokenBudget": {
+    "protectedTokens": 18057,
+    "compressibleTokens": 382,
+    "totalSelectedTokens": 18439
+  },
+  "retrieval": {
+    "engine": "sqlite-fts5-bm25",
+    "query": "通过“半米落点”与“头纱”事件，将看客的存在从“怀疑”钉死为“监视”，完成开篇三章的期待爆炸\n脚边半米**。程蛋在生死边缘真正恐惧时掉落面饼和打火机；因下意识的“职业本能”对天鞠躬，又掉落了一件沾染尘世婚礼气息的头纱。深夜，天上传来女人冷冰冰的声音通报全球落岛总人数（四千一百一十七万余人），让恐怖感达到顶点。\n通过“半米落点”与“头纱”事件，将看客的存在从“怀疑”钉死为“监视”，完成开篇三章的期待爆炸\n脚边半米**。程蛋在生死边缘真正恐惧时掉落面饼和打火机；因下意识的“职业本能”对天鞠躬，又掉落了一件沾染尘世婚礼气息的头纱。深夜，天上传来女人冷冰冰的声音通报全球落岛总人数（四千一百一十七万余人），让恐怖感达到顶点。\nF01\nF08\nF16",
+    "candidates": [
+      {
+        "id": "summary:1",
+        "kind": "chapter-summary",
+        "source": "story/chapter_summaries.md#1",
+        "score": 7.9998759904328605
+      },
+      {
+        "id": "summary:2",
+        "kind": "chapter-summary",
+        "source": "story/chapter_summaries.md#2",
+        "score": 6.497385922498327
+      },
+      {
+        "id": "fact:2",
+        "kind": "fact",
+        "source": "story/current_state.md#当前目标",
+        "score": 4.74953896277028
+      },
+      {
+        "id": "fact:1",
+        "kind": "fact",
+        "source": "story/current_state.md#主角状态",
+        "score": 3.9452900289325328
+      },
+      {
+        "id": "hook:F02",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#F02",
+        "score": 3.6203443132121
+      },
+      {
+        "id": "fact:4",
+        "kind": "fact",
+        "source": "story/current_state.md#当前敌我",
+        "score": 2.6172829288926014
+      },
+      {
+        "id": "hook:F16",
+        "kind": "hook",
+        "source": "story/pending_hooks.md#F16",
+        "score": 2.2591638946048906
+      },
+      {
+        "id": "fact:0",
+        "kind": "fact",
+        "source": "story/current_state.md#当前位置",
+        "score": 2.1699713218727235
+      },
+      {
+        "id": "fact:5",
+        "kind": "fact",
+        "source": "story/current_state.md#当前冲突",
+        "score": 2.1531853821355416
+      },
+      {
+        "id": "fact:3",
+        "kind": "fact",
+        "source": "story/current_state.md#当前限制",
+        "score": 2.1509272368915866
+      }
+    ],
+    "semanticSelectedIds": []
+  },
+  "notes": []
+}
