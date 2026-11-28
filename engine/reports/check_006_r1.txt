@@ -1,0 +1,27 @@
+===== 1. oh-story 句式扫描
+/home/runner/work/hark/hark/novel/engine-trial/第006章.md:9:1: [advisory] metaphor-density-tic: 比喻密度过高：像/好像/仿佛/如同等比喻标记 19 处（6.1/千字）；保留最有叙事功能的少数比喻，其余回到直白情绪、角色判断、对话或具体后果，不要换成新比喻或小动作。 (程蛋离得远，看不清眼泪，但能看到小谢那双小腿在灰土里胡乱抽抽，像条搁浅在岸上的干鱼 | 小谢扯着嗓子大喊，嗓子发干发破，像两块砂纸在蹭， | 就像一块石头...)
+/home/runner/work/hark/hark/novel/engine-trial/第006章.md:72:17: [advisory] voice-contrast: 音量反差腔：「声音不大/不高…却/但…」是 AI 高频反差模板；删掉音量铺垫，直接写台词分量、利害后果或在场者的立场反应。 (声音不大、却)
+===== 2. oh-story 退化扫描
+===== 3. general-novel 7Gate 闸口
+字数：4640（正文非空白字符，不含标题行）/ 4049（汉字）
+[FAIL] 字数超限：4640 > 上限 4200
+
+命中 1 处（blocking 1 / advisory 0，需人工改写）：
+  第72行 [blocking] [毒句式] 音量反差腔（声音不大…却…）: 声音不大、却
+      “那不一样。”周姐一把扯断胶带，声音不大、却透着一股石头般的硬气，“在摊子上，我卖豆腐脑，人给铜板，那叫买卖，我不...
+
+结果：未通过
+===== 4. humanizer 去味指数（≥90 过）
+index=91
+===== 5. 自制扫描
+汉字 4049
+[WARN] Tier2 套词每千字 3.2（上限3）
+[WARN] 句号密度每百字 3.6（目标5–8）
+自制扫描： 通过
+===== 6. sloptrim-zh detect_zh（Apache-2.0；ai_tell_score ≤20 即 clean 过）
+SLOPTRIM	79_overclaim	{"label": "结论强度词（需证据，仅提示）", "count": 1, "samples": ["唯一"]}
+SLOPTRIM	82_zh_numerals	{"label": "时间、时长、价钱用了中文数字（偏好，仅提示）", "count": 4, "samples": ["两…", "一…", "三…"]}
+SLOPTRIM	85_opener_sameness	{"label": "段首或连续句首雷同（仅提示）", "count": 3, "samples": ["段首“程蛋”×19", "段首“周姐”×8", "段首“他没”×3"]}
+sloptrim_score=0
+===== 汇总: patterns=1 degeneration=0 gate=1 index=91 custom=0 sloptrim=0
+总判定：未通过

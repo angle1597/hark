@@ -1,53 +1,53 @@
 {
-  "chapter": 4,
+  "chapter": 6,
   "facts": [
     {
       "subject": "protagonist",
       "predicate": "当前位置",
-      "object": "七十三片浮岛群·程蛋的浮岛（四十平米长条形土台，号牌暂未知）",
-      "validFromChapter": 4,
+      "object": "七十三片浮岛群·程蛋的浮岛（四十平米长条形土台，号牌73-0412）",
+      "validFromChapter": 6,
       "validUntilChapter": null,
-      "sourceChapter": 4
+      "sourceChapter": 6
     },
     {
       "subject": "protagonist",
       "predicate": "主角状态",
-      "object": "经历第一夜的严寒与心理敲打，与邻岛周桂芬建立起初步的口头信任与底层同盟，内心的恐惧与孤立感有所缓解，但对残酷的生存机制有了更深的体悟",
-      "validFromChapter": 4,
+      "object": "掌握“赏只认主演”的残酷真相，对看客的操控感感到极度憋屈，与周姐建立起微妙的同盟关系，对北岛神秘人产生警觉",
+      "validFromChapter": 6,
       "validUntilChapter": null,
-      "sourceChapter": 4
+      "sourceChapter": 6
     },
     {
       "subject": "protagonist",
       "predicate": "当前目标",
-      "object": "存活下去，兑现将半罐午餐肉分给周姐的承诺，迎接白天的到来与新的物资/铁索挑战",
-      "validFromChapter": 4,
+      "object": "存活，应对赏魁带来的全区敌意，摸索北岛鞠躬人的规律",
+      "validFromChapter": 6,
       "validUntilChapter": null,
-      "sourceChapter": 4
+      "sourceChapter": 6
     },
     {
       "subject": "protagonist",
       "predicate": "当前限制",
-      "object": "岛屿面积狭小；物资稀缺（罐头难以开启，食物需分配）；无法跨越三百米云海物理距离",
-      "validFromChapter": 4,
+      "object": "岛屿面积狭小；物资虽有增加但无法跨岛分享；赏具有强烈的“主演”绑定属性",
+      "validFromChapter": 6,
       "validUntilChapter": null,
-      "sourceChapter": 4
+      "sourceChapter": 6
     },
     {
       "subject": "protagonist",
       "predicate": "当前敌我",
-      "object": "孤立无援，周围有周桂芬（盟友）、光膀子等邻岛幸存者，云上有未知的全知观察者",
-      "validFromChapter": 4,
+      "object": "孤立无援，周围有周桂芬（盟友）、小谢（受教者）、马家帮（潜在威胁）、北岛神秘人（未知）",
+      "validFromChapter": 6,
       "validUntilChapter": null,
-      "sourceChapter": 4
+      "sourceChapter": 6
     },
     {
       "subject": "protagonist",
       "predicate": "当前冲突",
       "object": "幸存者在极寒黑夜中面对绝望求救声的无能为力，以及人际温情与高维冷酷机制的拉扯",
-      "validFromChapter": 4,
+      "validFromChapter": 6,
       "validUntilChapter": null,
-      "sourceChapter": 4
+      "sourceChapter": 6
     }
   ]
 }

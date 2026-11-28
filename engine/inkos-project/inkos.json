@@ -21,7 +21,7 @@
   },
   "modelOverrides": {
     "writer": "novel-writer",
-    "auditor": "novel"
+    "auditor": "novel-review"
   },
   "writing": {
     "revisionGate": "lenient"

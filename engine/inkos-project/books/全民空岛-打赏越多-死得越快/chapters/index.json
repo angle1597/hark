@@ -70,5 +70,44 @@
       "completionTokens": 9909,
       "totalTokens": 105783
     }
+  },
+  {
+    "number": 6,
+    "title": "不演的人",
+    "status": "audit-failed",
+    "wordCount": 4653,
+    "createdAt": "2026-11-28T09:18:30.562Z",
+    "updatedAt": "2026-11-28T09:18:30.562Z",
+    "auditIssues": [
+      "[info] 本章中“缓缓”、“猛地”、“忽然”等AI高频词汇密度略高，虽未超标，但建议精简以增强叙事力度。",
+      "[info] 场景三中程蛋扔火腿肠的动作描写略显冗长，与前文紧凑的节奏稍有脱节。",
+      "[warning] 转折词重复使用：\"然而\"×3。同一转折模式≥3次暴露AI生成痕迹",
+      "[warning] 检测到极端暴力词：\"剥皮\"×1",
+      "[critical] Chapter length 4653 is outside the required range 2400-4200.",
+      "[warning] 最近3章持续高压（压抑、荒诞、惊悚 -> 压抑、惊悚、荒诞 -> 压抑、清冷、温情交织），缺少明显的情绪释放。",
+      "[warning] 本章新开了 2 个伏笔，但没有回收任何旧债。",
+      "[warning] 连续出现7个不足35字的短段，容易形成短句堆砌。"
+    ],
+    "lengthWarnings": [
+      "第6章未达到篇幅预算（2400-4200，实际 4653）。"
+    ],
+    "lengthTelemetry": {
+      "target": 3300,
+      "softMin": 2850,
+      "softMax": 3750,
+      "hardMin": 2400,
+      "hardMax": 4200,
+      "countingMode": "zh_chars",
+      "writerCount": 4704,
+      "postReviseCount": 4653,
+      "finalCount": 4653,
+      "repairApplied": true,
+      "lengthWarning": true
+    },
+    "tokenUsage": {
+      "promptTokens": 138356,
+      "completionTokens": 15282,
+      "totalTokens": 153638
+    }
   }
 ]

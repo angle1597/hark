@@ -39,6 +39,16 @@
       "hookActivity": "推进F03、F12",
       "mood": "压抑、清冷、温情交织",
       "chapterType": "生存过渡/关系建立章"
+    },
+    {
+      "chapter": 6,
+      "title": "不演的人",
+      "characters": "程蛋、小谢、周姐",
+      "events": "程蛋教小谢演戏换苹果；劝周姐演戏被拒；程蛋替周姐演戏却赏落自己脚边；北岛神秘人磕头打卡",
+      "stateChanges": "掌握“赏只认主演”的残酷真相",
+      "hookActivity": "推进F03；新增H01、H02",
+      "mood": "压抑、荒诞、憋屈",
+      "chapterType": "规则探索/关系建立章"
     }
   ]
 }

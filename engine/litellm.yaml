@@ -35,6 +35,18 @@ model_list:
       api_key: "os.environ/GEMINI_API_KEY"
       rpm: 12
       tpm: 200000
+  - model_name: novel-review
+    litellm_params:
+      model: "groq/openai/gpt-oss-120b"
+      api_key: "os.environ/GROQ_API_KEY"
+      rpm: 24
+      tpm: 6400
+  - model_name: novel-review
+    litellm_params:
+      model: "groq/qwen/qwen3.8-27b"
+      api_key: "os.environ/GROQ_API_KEY"
+      rpm: 24
+      tpm: 6400
   - model_name: novel-outline
     litellm_params:
       model: "gemini/gemini-3.8-flash"
@@ -48,8 +60,8 @@ router_settings:
   allowed_fails: 2
   cooldown_time: 90
   enable_pre_call_checks: true
-  fallbacks: [{"novel": []}, {"novel-writer": ["novel"]}, {"novel-outline": ["novel-writer", "novel"]}]
-  context_window_fallbacks: [{"novel": []}, {"novel-writer": ["novel"]}, {"novel-outline": ["novel-writer", "novel"]}]
+  fallbacks: [{"novel": []}, {"novel-writer": ["novel"]}, {"novel-review": ["novel"]}, {"novel-outline": ["novel-writer", "novel"]}]
+  context_window_fallbacks: [{"novel": []}, {"novel-writer": ["novel"]}, {"novel-review": ["novel"]}, {"novel-outline": ["novel-writer", "novel"]}]
 litellm_settings:
   drop_params: true
   callbacks: groq_ledger.ledger

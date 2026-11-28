@@ -1,0 +1,38 @@
+===== 1. oh-story 句式扫描
+/home/runner/work/hark/hark/novel/engine-trial/第006章.md:9:1: [advisory] metaphor-density-tic: 比喻密度过高：像/好像/仿佛/如同等比喻标记 19 处（6.1/千字）；保留最有叙事功能的少数比喻，其余回到直白情绪、角色判断、对话或具体后果，不要换成新比喻或小动作。 (程蛋离得远，看不清眼泪，但能看到小谢那双小腿在灰土里胡乱抽抽，像条搁浅在岸上的干鱼 | 小谢扯着嗓子大喊，嗓子发干发破，像两块砂纸在蹭， | 苹果飞到大约...)
+/home/runner/work/hark/hark/novel/engine-trial/第006章.md:72:17: [advisory] voice-contrast: 音量反差腔：「声音不大/不高…却/但…」是 AI 高频反差模板；删掉音量铺垫，直接写台词分量、利害后果或在场者的立场反应。 (声音不大，却)
+/home/runner/work/hark/hark/novel/engine-trial/第006章.md:152:1: [advisory] negation-pair-tic: 否定对偶偏多：「没A，也没B」式叙述 3 处；写人物没做什么是英文式节奏，改成他做了什么（留一两处真正要强调的）。 (不在乎你台词里求的是谁，也不 | 没有喊，也没有 | 不像是求救，也不)
+/home/runner/work/hark/hark/novel/engine-trial/第006章.md:202:2: [advisory] negation-parade: 否定排比：「没有X，没有Y…」/「没X，没有Y，只是Z」是 AI 高频排比模板；删掉否定清单，直接写现场实际有什么，最多留一个最有信息量的否定。 (没有哭，没有喊，)
+===== 2. oh-story 退化扫描
+===== 3. general-novel 7Gate 闸口
+字数：4653（正文非空白字符，不含标题行）/ 4061（汉字）
+[FAIL] 字数超限：4653 > 上限 4200
+
+命中 4 处（blocking 4 / advisory 0，需人工改写）：
+  第198行 [blocking] [禁用词] 似乎
+      此刻，天空的光线微微暗了一下，似乎到了某种固定的时间刻度。
+  第210行 [blocking] [禁用词] 一丝
+      天上啪嗒掉下一个小包，刚好落在他脚边。那人熟练地捡起包塞进怀里，没有一丝情绪波动。
+  第72行 [blocking] [毒句式] 音量反差腔（声音不大…却…）: 声音不大，却
+      “那不一样。”周姐一把扯断胶带，声音不大，却透着一股石头般的硬气，“在摊子上，我卖豆腐脑，人给铜板，那叫买卖，我不...
+  第202行 [blocking] [毒句式] 否定排比（没有X，没有Y连排）: 没有哭，没有喊，也没有像程蛋这样上蹦下跳
+      他没有哭，没有喊，也没有像程蛋这样上蹦下跳。
+
+结果：未通过
+===== 4. humanizer 去味指数（≥90 过）
+index=92
+===== 5. 自制扫描
+汉字 4061
+[FAIL] 禁用词「一丝」×1
+[FAIL] 禁用词「一抹」×2
+[FAIL] 禁用词「缓缓开口」×1
+[WARN] Tier2 套词每千字 3.4（上限3）
+[WARN] 句号密度每百字 2.7（目标5–8）
+自制扫描： 未通过
+===== 6. sloptrim-zh detect_zh（Apache-2.0；ai_tell_score ≤20 即 clean 过）
+SLOPTRIM	79_overclaim	{"label": "结论强度词（需证据，仅提示）", "count": 1, "samples": ["唯一"]}
+SLOPTRIM	82_zh_numerals	{"label": "时间、时长、价钱用了中文数字（偏好，仅提示）", "count": 4, "samples": ["两…", "一…", "三…"]}
+SLOPTRIM	85_opener_sameness	{"label": "段首或连续句首雷同（仅提示）", "count": 3, "samples": ["段首“程蛋”×19", "段首“周姐”×8", "段首“他没”×3"]}
+sloptrim_score=0
+===== 汇总: patterns=1 degeneration=0 gate=1 index=92 custom=1 sloptrim=0
+总判定：未通过
