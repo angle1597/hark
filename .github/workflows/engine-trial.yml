@@ -14,7 +14,7 @@ concurrency: {group: engine-trial, cancel-in-progress: false}
 jobs:
   trial:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 350
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -45,36 +45,25 @@ jobs:
           nohup litellm --config engine/litellm.yaml --host 127.0.0.1 --port 4000 > /tmp/litellm.log 2>&1 &
           for i in $(seq 1 60); do curl -sf -H "Authorization: Bearer sk-local-only" http://127.0.0.1:4000/health/liveliness && break; sleep 3; done
           echo "INKOS_LLM_MODEL=$(jq -r .primary_group engine/reports/probe.json)" >> $GITHUB_ENV
-      - name: inkos create / import / write
+      - name: inkos create / import (once) + chapter loop (write → repair-state → anti-detect revise ≤3 → check)
         run: |
           set -x
-          python3 engine/build_inputs.py 5
           mkdir -p engine/inkos-project && cd engine/inkos-project
           [ -f inkos.json ] || inkos init --lang zh
           inkos config set-model writer "$(jq -r .writer_group ../reports/probe.json)" || true
-          inkos config show-models || true
           if [ -z "$(ls books 2>/dev/null)" ]; then
+            (cd ../.. && python3 engine/build_inputs.py 5)
             timeout 60m inkos book create --title "全民空岛：打赏越多，死得越快" --genre other --platform tomato \
               --target-chapters 150 --chapter-words 3300 --lang zh --brief ../inputs/brief.md 2>&1 | tee ../reports/01-create.log
           fi
-          BOOK=$(ls books | head -1); echo "BOOK=$BOOK" >> $GITHUB_ENV
+          BOOK=$(ls books | head -1)
           if [ "$(ls books/$BOOK/chapters 2>/dev/null | grep -c '\.md$')" -lt 4 ]; then
             timeout 90m inkos import chapters "$BOOK" --from ../../novel/chapters 2>&1 | tee ../reports/02-import.log
           fi
-          timeout 150m inkos write next "$BOOK" --count "$COUNT" --context-file ../inputs/context-005.md 2>&1 | tee ../reports/03-write.log
-          inkos audit "$BOOK" 2>&1 | tee ../reports/04-audit.log || true
-          inkos analytics "$BOOK" --json > ../reports/05-analytics.json 2>&1 || true
-          inkos status "$BOOK" 2>&1 | tee ../reports/06-status.log || true
-      - name: quality check with existing pipeline
-        if: always()
-        run: |
-          mkdir -p novel/engine-trial
-          C=$(ls engine/inkos-project/books/*/chapters/*.md 2>/dev/null | sort | tail -1)
-          if [ -n "$C" ]; then
-            cp "$C" novel/engine-trial/第005章.md
-            bash work/check_chapter.sh novel/engine-trial/第005章.md > engine/reports/07-check_005.txt 2>&1 || true
-            tail -3 engine/reports/07-check_005.txt
-          fi
+          cd ../..
+          RANGE=$(grep -o 'range=[0-9]*-[0-9]*' engine/TRIGGER | cut -d= -f2); RANGE=${RANGE:-5-5}
+          timeout 300m bash engine/chapter_loop.sh ${RANGE%-*} ${RANGE#*-} 2>&1 | tee engine/reports/09-loop.log
+          cat engine/reports/loop-summary.tsv
       - name: rate-limit stats (no keys)
         if: always()
         run: |
@@ -91,5 +80,6 @@ jobs:
         run: |
           rm -f engine/inkos-project/.env engine/inkos-project/.inkos/secrets.json
           git add -A engine novel/engine-trial
-          git commit -qm "engine-trial: InkOS 试写第5章与报告" || true
+          git commit -qm "engine-trial: 连写循环报告" || true
+          git pull -q --rebase origin engine-trial || true
           git push -q origin HEAD:engine-trial || true
