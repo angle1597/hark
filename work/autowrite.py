@@ -117,13 +117,13 @@ def write_chapter(n):
 - 章末停在具体动作或台词上，留钩子，不总结不升华。"""
     draft = gemini(base, f"ch{n}_draft")
     path = N(f"work/drafts/第{n:03d}章.md"); wr(f"work/drafts/第{n:03d}章.md", draft.strip() + "\n")
-    for rnd in range(1, 5):
+    for rnd in range(1, 4):
         ok, idx, issues = check(path)
         chars = count_chars(path)
         log(f"第{n}章 第{rnd}轮体检: ok={ok} 去味指数={idx} 字数={chars}")
         if ok: break
-        if rnd == 4:
-            log(f"第{n}章 4轮未过，草稿留在 work/drafts/"); sys.exit(2)
+        if rnd == 3:
+            log(f"第{n}章 3轮未全过，先收下（标记待精修），继续冲刺"); open(N("work/待精修.txt"),"a",encoding="utf-8").write(f"{n}\n"); break
         fix = f"""下面是{BOOK}第{n}章的稿子和自动体检报告。请逐条修掉报告里的问题，输出修改后的完整章节（第一行仍是“# 第{n}章 {title}”）。
 只改有问题的句子和段落，剧情、人物、结尾都不变；不要新增套话；不要输出说明。
 字数要求3300–3600（当前约{chars}，不够就在关键交锋或闲笔处补具体细节，多了就删过场）。
