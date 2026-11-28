@@ -1,0 +1,93 @@
+name: engine-trial
+# 试用 InkOS（Narcooo/inkos，npm @actalk/inkos@1.8.0）续写本书；只在 engine-trial 分支提交。
+# 免费模型统一经本地 LiteLLM 代理（BerriAI/litellm）：按每家 RPM/TPM 节流、429 按 retry-after 退避、冷却后切下一家。
+on:
+  workflow_dispatch:
+    inputs:
+      count: {description: "本轮写几章", default: "1"}
+  push:
+    branches: [engine-trial]
+    paths: ['engine/TRIGGER']
+permissions:
+  contents: write
+concurrency: {group: engine-trial, cancel-in-progress: false}
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      INKOS_LLM_PROVIDER: custom
+      INKOS_LLM_BASE_URL: http://127.0.0.1:4000/v1
+      INKOS_LLM_API_KEY: sk-local-only
+      INKOS_LLM_TEMPERATURE: "0.9"
+      INKOS_DEFAULT_LANGUAGE: zh
+      COUNT: ${{ inputs.count || '1' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: engine-trial}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - name: install inkos + litellm
+        run: |
+          npm i -g @actalk/inkos@1.8.0 >/dev/null 2>&1
+          pip install -q 'litellm[proxy]'
+          inkos --version || true
+      - name: probe free endpoints & build throttled proxy config
+        run: python3 engine/probe_and_config.py
+      - name: start LiteLLM proxy
+        run: |
+          nohup litellm --config engine/litellm.yaml --host 127.0.0.1 --port 4000 > /tmp/litellm.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -H "Authorization: Bearer sk-local-only" http://127.0.0.1:4000/health/liveliness && break; sleep 3; done
+          echo "INKOS_LLM_MODEL=$(jq -r .primary_group engine/reports/probe.json)" >> $GITHUB_ENV
+      - name: inkos create / import / write
+        run: |
+          set -x
+          python3 engine/build_inputs.py 5
+          mkdir -p engine/inkos-project && cd engine/inkos-project
+          [ -f inkos.json ] || inkos init --lang zh
+          if [ -z "$(ls books 2>/dev/null)" ]; then
+            timeout 60m inkos book create --title "全民空岛：打赏越多，死得越快" --genre other --platform tomato \
+              --target-chapters 150 --chapter-words 3300 --lang zh --brief ../inputs/brief.md 2>&1 | tee ../reports/01-create.log
+          fi
+          BOOK=$(ls books | head -1); echo "BOOK=$BOOK" >> $GITHUB_ENV
+          if [ "$(ls books/$BOOK/chapters 2>/dev/null | grep -c '\.md$')" -lt 4 ]; then
+            timeout 90m inkos import chapters "$BOOK" --from ../../novel/chapters 2>&1 | tee ../reports/02-import.log
+          fi
+          timeout 150m inkos write next "$BOOK" --count "$COUNT" --context-file ../inputs/context-005.md 2>&1 | tee ../reports/03-write.log
+          inkos audit "$BOOK" 2>&1 | tee ../reports/04-audit.log || true
+          inkos analytics "$BOOK" --json > ../reports/05-analytics.json 2>&1 || true
+          inkos status "$BOOK" 2>&1 | tee ../reports/06-status.log || true
+      - name: quality check with existing pipeline
+        if: always()
+        run: |
+          mkdir -p novel/engine-trial
+          C=$(ls engine/inkos-project/books/*/chapters/*.md 2>/dev/null | sort | tail -1)
+          if [ -n "$C" ]; then
+            cp "$C" novel/engine-trial/第005章.md
+            bash work/check_chapter.sh novel/engine-trial/第005章.md > engine/reports/07-check_005.txt 2>&1 || true
+            tail -3 engine/reports/07-check_005.txt
+          fi
+      - name: rate-limit stats (no keys)
+        if: always()
+        run: |
+          {
+            echo "chat_requests=$(grep -c 'POST /v1/chat/completions' /tmp/litellm.log)"
+            echo "http_200=$(grep 'POST /v1/chat/completions' /tmp/litellm.log | grep -c ' 200')"
+            echo "rate_limit_lines=$(grep -ci 'ratelimit\|429\|RESOURCE_EXHAUSTED' /tmp/litellm.log)"
+            echo "fallback_lines=$(grep -ci 'fallback' /tmp/litellm.log)"
+            grep -io 'quota[^"]\{0,160\}' /tmp/litellm.log | sort | uniq -c | sort -rn | head -15
+          } > engine/reports/08-ratelimit.txt
+          cat engine/reports/08-ratelimit.txt
+      - name: commit to engine-trial only
+        if: always()
+        run: |
+          rm -f engine/inkos-project/.env engine/inkos-project/.inkos/secrets.json
+          git add -A engine novel/engine-trial
+          git commit -qm "engine-trial: InkOS 试写第5章与报告" || true
+          git push -q origin HEAD:engine-trial || true

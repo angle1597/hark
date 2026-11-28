@@ -1,2 +1,4 @@
 node_modules/
 work/tmp/
+engine/inkos-project/.env
+engine/inkos-project/.inkos/secrets.json
