@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """定点去味：只把体检不通过的段落发给模型改写，其余原文一字不动。一轮只发 1 次请求。
 用法：python3 engine/spot_fix.py <章节文件> <体检输出> [模型组，默认 novel-writer]
-改写后段落长度须在原段 60%–150% 之间，否则保留原段。"""
+改写后段落长度须在原段 60%–125% 之间（shuorenhua/sloptrim 的 1.25 倍上限），否则保留原段。"""
 import json, re, subprocess, sys, urllib.request, pathlib
 chap, chk = pathlib.Path(sys.argv[1]), open(sys.argv[2], encoding='utf-8').read()
 group = sys.argv[3] if len(sys.argv) > 3 else 'novel-writer'
@@ -26,6 +26,15 @@ for i, l in enumerate(lines):
         if w in l: add(i, f'删掉禁用词「{w}」')
     if '旁白破折号' in chk and '——' in narr: add(i, '旁白里的破折号改成逗号或句号')
     if '心理总结句' in chk and re.search(r'(他|她|程蛋)(知道|意识到|看出|明白了)[^，。]*(是|不是|在)', narr): add(i, '删心理总结句，改成动作或对白')
+# 3b) sloptrim-zh detect_zh.py：命中样例定位到段落（跳过“仅提示”类）
+for pid, v in re.findall(r'^SLOPTRIM\t(\S+)\t(.*)$', chk, re.M):
+    try: info = json.loads(v)
+    except Exception: continue
+    if '仅提示' in info.get('label', ''): continue
+    for smp in info.get('samples', []):
+        key = smp.strip('…. ')[:10]
+        for i, l in enumerate(lines):
+            if key and key in l: add(i, f"sloptrim {pid}「{info.get('label','')}」：{smp[:24]}")
 # 4) 去味指数 <90：humanizer 命中的片段 + 修饰虚词
 idx = re.search(r'index=(\d+)', chk)
 if idx and int(idx.group(1)) < 90:
@@ -47,17 +56,13 @@ if m and float(m.group(1)) < 5:
     for i, l in enumerate(lines):
         narr = re.sub(r'“[^”]*”', '', l)
         if len(narr) >= 60: cand.append((narr.count('，') - 2 * narr.count('。'), i))
-    for _, i in sorted(cand, reverse=True)[:14]: add(i, '逗号长串断成短句，多用句号（目标每百字5–8个句号）')
+    for _, i in sorted(cand, reverse=True)[:8]: add(i, '逗号长串断成短句，多用句号（目标每百字5–8个句号）')
 if not issues:
     print('没有可定位的问题段落'); sys.exit(2)
-sev = lambda i: 0 if any(k in ''.join(issues[i]) for k in ('毒句式','禁用词','negation','not-is','破折号','心理总结','AI味')) else 1
+sev = lambda i: 0 if any(k in ''.join(issues[i]) for k in ('毒句式','禁用词','negation','not-is','破折号','心理总结','AI味','sloptrim')) else 1
 sel = sorted(issues, key=lambda i: (sev(i), i))[:30]
 payload = {str(i): {'原文': lines[i], '问题': issues[i]} for i in sel}
-prompt = ('你是网文编辑，只做定点修改。下面是一章小说中体检不通过的若干段落（键是段落编号）。'
-          '逐段按“问题”改：剧情、人物、对白内容、事实一律不变；对白里的话尽量原样保留；'
-          '不写“没有X，没有Y，只有Z”否定排比，不写“不是A而是B”“是A，不是B”，旁白不用破折号，不用“仿佛 似乎 一丝 一抹 几分 隐隐 莫名 缓缓 微微”等虚词；'
-          '口语化，句子长短错落，多用句号。每段改后长度与原段相近。'
-          '只输出一个 JSON 对象：{"段落编号": "改后段落", ...}，不要解释。\n\n' + json.dumps(payload, ensure_ascii=False, indent=1))
+prompt = (ROOT / 'engine/prompts/spot_fix.md').read_text(encoding='utf-8').split('-->', 1)[1].strip() + '\n\n' + json.dumps(payload, ensure_ascii=False, indent=1)
 import os
 if os.getenv('DRY'): print(json.dumps(payload, ensure_ascii=False)[:2500]); print(len(sel)); sys.exit(0)
 body = json.dumps({'model': group, 'temperature': 0.7, 'messages': [{'role': 'user', 'content': prompt}],
@@ -71,7 +76,7 @@ changed = 0
 for k, v in out.items():
     if not k.isdigit() or int(k) not in issues or not isinstance(v, str): continue
     i, v = int(k), v.strip()
-    if 0.6 * len(lines[i]) <= len(v) <= 1.5 * len(lines[i]) + 20 and '\n' not in v:
+    if 0.6 * len(lines[i]) <= len(v) <= 1.25 * len(lines[i]) + 10 and '\n' not in v:
         lines[i] = v; changed += 1
 chap.write_text('\n'.join(lines), encoding='utf-8')
 print(f'定点修改：{len(sel)} 段送改，{changed} 段替换')

@@ -6,7 +6,9 @@ G, Q, O = os.getenv("GEMINI_API_KEY"), os.getenv("GROQ_API_KEY"), os.getenv("OPE
 rep = {}
 
 def get(url, headers=None, data=None):
-    req = urllib.request.Request(url, headers=headers or {}, data=data)
+    # Groq 走 Cloudflare，默认 Python-urllib UA 会被 1010 拦截（不是密钥问题），带一个常规 UA
+    h = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) hark-engine-probe/1.0", **(headers or {})}
+    req = urllib.request.Request(url, headers=h, data=data)
     try:
         r = urllib.request.urlopen(req, timeout=60)
         return r.status, dict(r.headers), r.read().decode()
