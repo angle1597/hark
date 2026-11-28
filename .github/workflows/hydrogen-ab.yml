@@ -1,0 +1,67 @@
+name: hydrogen-ab
+# Gemini 4 Hydrogen 低/高思考档 A/B（第1–5章原稿，不定点修改）+ 体检统计 + Groq 去偏评委 + JEVnovel 3 CPU 测速。只在 hydrogen-ab 分支提交。
+on:
+  push:
+    branches: [hydrogen-ab]
+    paths: ['ab/TRIGGER']
+permissions:
+  contents: write
+concurrency: {group: hydrogen-ab, cancel-in-progress: false}
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: hydrogen-ab}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - name: 1 探测 Hydrogen（模型ID/限额/思考档/温度）
+        id: probe
+        run: timeout 20m python3 ab/hydro_ab.py probe
+      - name: 2a 场景卡 + 读懂校验（Groq gpt-oss-120b，两档共用）
+        if: steps.probe.outcome == 'success' && !contains(github.event.head_commit.message, 'probe-only')
+        run: timeout 30m python3 ab/hydro_ab.py cards
+      - name: 2b 低/高两档各写第1–5章
+        id: write
+        if: steps.probe.outcome == 'success' && !contains(github.event.head_commit.message, 'probe-only')
+        run: timeout 180m python3 ab/hydro_ab.py write
+      - name: 3a 体检 + 段落统计（四组）
+        if: always() && steps.probe.outcome == 'success'
+        run: timeout 20m python3 ab/analyze.py check
+      - name: 3b Groq 评委（正反序各一次）
+        if: always() && steps.write.outcome == 'success'
+        run: timeout 30m python3 ab/analyze.py judge || true
+      - name: 4 JEVnovel 3 CPU 测速打分
+        if: always()
+        run: |
+          set +e
+          T0=$(date +%s)
+          timeout 15m pip install -q torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu && \
+          timeout 10m pip install -q transformers==5.12.1 safetensors==0.8.0 einops numpy
+          echo "install_rc=$? install_secs=$(( $(date +%s)-T0 ))" | tee ab/reports/jev_install.txt
+          mkdir -p /tmp/jev; B=https://huggingface.co/aikexue170/jev-novel-3-0.8b-bf16/resolve/main
+          for f in config.json infer.py model.safetensors tokenizer.json tokenizer_config.json chat_template.jinja SHA256SUMS; do curl -sfL $B/$f -o /tmp/jev/$f; done
+          (cd /tmp/jev && sha256sum -c SHA256SUMS 2>&1 | tail -8) | tee -a ab/reports/jev_install.txt
+          timeout 12m python3 ab/jev_score.py /tmp/jev ab/baseline/main/第005章.md 2>&1 | tail -30 | tee ab/reports/jev_first.log
+          S=$(tail -n +2 ab/reports/jev.tsv 2>/dev/null | head -1 | cut -f5)
+          echo "first_chapter_score_secs=${S:-NA}" | tee -a ab/reports/jev_install.txt
+          if [ -n "$S" ] && [ "$S" -le 150 ]; then
+            timeout 60m python3 ab/jev_score.py /tmp/jev novel/engine-trial/第005章.md novel/hydrogen-ab/low/第00*.md novel/hydrogen-ab/high/第00*.md ab/baseline/main/第00[1-4]章.md 2>&1 | tail -60 > ab/reports/jev_rest.log
+          elif [ -n "$S" ] && [ "$S" -le 300 ]; then
+            timeout 15m python3 ab/jev_score.py /tmp/jev novel/hydrogen-ab/low/第001章.md novel/hydrogen-ab/high/第001章.md 2>&1 | tail -30 > ab/reports/jev_rest.log
+          fi
+          exit 0
+      - name: commit to hydrogen-ab only
+        if: always()
+        run: |
+          git add -A ab novel/hydrogen-ab
+          git commit -qm "hydrogen-ab: 结果" || true
+          git pull -q --rebase origin hydrogen-ab || true
+          git push -q origin HEAD:hydrogen-ab || true
