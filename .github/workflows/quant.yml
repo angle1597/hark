@@ -29,4 +29,4 @@ jobs:
         run: |
           git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
           git add quant && git commit -qm "quant: 每日信号 $(TZ=Asia/Shanghai date +%F_%H%M)" || exit 0
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 5; done

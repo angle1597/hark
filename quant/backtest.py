@@ -97,6 +97,7 @@ class Acct:
         s.fuse = {}
         s.div_checks = []
         s.inflow_noup = 0
+        s.expo = []
 
 
 def run(start, end, cap=100000, threads=16):
@@ -222,6 +223,7 @@ def run(start, end, cap=100000, threads=16):
             settle(a, d)
             nav, mv = mtm(a, d)
             a.nav.append((d, nav, hsmap.get(d)))
+            a.expo.append(mv > 0)
         dprev = d
         if k == len(days) - 1:
             break
@@ -331,7 +333,7 @@ def run(start, end, cap=100000, threads=16):
             "avg_round_return": round(float(np.mean([x["ret"] for x in a.rounds])), 4) if a.rounds else None,
             "fills": len(fills), "unfilled": sum(1 for t in a.trades if t["status"] == "unfilled"),
             "excess_vs_hs300": round(tot - hs_ret, 4),
-            "exposure_days_pct": None,
+            "exposure_days_pct": round(sum(1 for x in a.expo if x) / max(len(a.expo), 1), 4),
         }
         pd.DataFrame(a.nav, columns=["date", "nav", "hs300"]).to_csv(os.path.join(OUT, f"nav_{aid}.csv"), index=False)
         pd.DataFrame(a.trades).to_csv(os.path.join(OUT, f"trades_{aid}.csv"), index=False)
@@ -347,6 +349,14 @@ def run(start, end, cap=100000, threads=16):
     with open(os.path.join(OUT, "result.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=2, default=str)
     print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
+    for aid, a in accts.items():
+        print(f"===== {aid} 成交明细")
+        for t in a.trades:
+            print(t)
+        print(f"===== {aid} 回合")
+        for r in a.rounds:
+            print(r)
+        print("期末持仓", a.pos)
 
 
 if __name__ == "__main__":
