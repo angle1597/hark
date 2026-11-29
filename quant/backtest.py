@@ -275,7 +275,7 @@ def run(start, end, cap=100000, threads=16):
                     extra = {}
                 if a.fuse.get("month_over") and a.fuse.get("cut_month") == ym:
                     a.fuse["month_cut_done"] = True
-                if why and abs(tgt - cur_w) > 0.02:
+                if why and (tgt < cur_w or abs(tgt - cur_w) > 0.02):  # 离场/减仓信号一律执行；加仓差<2%不动
                     if "强制降仓" in why:
                         a.fuse["cut_month"] = ym
                     make_orders(a, d_next, c, tgt, cur_w, nav, why, extra)

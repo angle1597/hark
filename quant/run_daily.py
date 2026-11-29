@@ -261,7 +261,7 @@ def main():
         tgt, why, v = S.ta36_target(ev, cur_w, fuse)
         veto36 += v
         sig36 = ev
-        if why and abs(tgt - cur_w) > 0.02:
+        if why and (tgt < cur_w or abs(tgt - cur_w) > 0.02):
             orders36.append(("adj", pos["code"], tgt, why, ev))
     else:
         if mv36["regime"] == "down":
@@ -365,7 +365,7 @@ def main():
         tgt, why, v = S.ta23_target(ev, cur_w, top, fuse23, pos.get("breakout_level"))
         veto23 += v
         sig23 = ev
-        if why and abs(tgt - cur_w) > 0.02:
+        if why and (tgt < cur_w or abs(tgt - cur_w) > 0.02):
             orders23.append(("adj", c, tgt, why, ev))
     else:
         for strength, c, ev in sorted(cands23, reverse=True):
