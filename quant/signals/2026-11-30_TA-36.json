@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-30",
+  "agent_id": "TA-36",
+  "school": "MACD / 趋势指标派",
+  "market_view": {
+    "regime": "down",
+    "confidence": 0.6,
+    "note": "沪深300 DIF=-58.5、DEA=-68.9 均在零轴下方，只做减仓"
+  },
+  "signal": {
+    "dif": 0.4996,
+    "dea": 0.3742,
+    "hist": 0.2508,
+    "divergence": "无顶背离",
+    "above_zero": true
+  },
+  "orders": [
+    {
+      "code": "002422",
+      "name": "科伦药业",
+      "side": "buy",
+      "type": "limit",
+      "price": 45.95,
+      "qty": 1000,
+      "target_weight": 0.5,
+      "reason": "零轴上方二次金叉且收盘在MA20之上→建仓50%",
+      "invalid_if": "开盘价>45.95且全天未触及则撤单；DIF跌破零轴即清仓；收盘跌破MA20(42.97)视为信号失效"
+    }
+  ],
+  "positions_after": [
+    {
+      "code": "002422",
+      "weight": 0.4505,
+      "stop": 42.97
+    }
+  ],
+  "cash_weight": 0.5495,
+  "data_degraded": false,
+  "veto_log": [],
+  "self_check": {
+    "data_date": "2026-11-27",
+    "no_future_data": true,
+    "within_universe": true,
+    "lot_size_ok": true
+  },
+  "confidence": 0.5,
+  "one_line": "买入 002422 科伦药业 1000股，目标仓位50%",
+  "disclaimer": "研究观察，不构成投资建议",
+  "precheck": {
+    "EMA参数12/26/9": true,
+    "背离设10%最小差距": true,
+    "未在零轴下方开仓": true
+  }
+}

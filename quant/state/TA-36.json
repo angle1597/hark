@@ -1,0 +1,39 @@
+{
+  "agent_id": "TA-36",
+  "initial_capital": 100000,
+  "cash": 100000,
+  "position": null,
+  "pending": [
+    {
+      "code": "002422",
+      "name": "科伦药业",
+      "side": "buy",
+      "type": "limit",
+      "price": 45.95,
+      "qty": 1000,
+      "target_weight": 0.5,
+      "reason": "零轴上方二次金叉且收盘在MA20之上→建仓50%",
+      "invalid_if": "开盘价>45.95且全天未触及则撤单；DIF跌破零轴即清仓；收盘跌破MA20(42.97)视为信号失效",
+      "breakout_level": null,
+      "exec_date": "2026-11-30",
+      "agent_id": "TA-36"
+    }
+  ],
+  "nav_history": [
+    {
+      "date": "2026-11-27",
+      "nav": 100000.0,
+      "nav_ratio": 1.0,
+      "hs300": 4063.06,
+      "hs300_ratio": 1.0
+    }
+  ],
+  "trades": [],
+  "violations": 0,
+  "fuse": {
+    "month_over": false
+  },
+  "div_checks": [],
+  "inflow_noup": 0,
+  "hs300_base": 4063.06
+}

@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-30",
+  "agent_id": "TA-23",
+  "school": "资金流向派",
+  "market_view": {
+    "regime": "up",
+    "confidence": 0.5,
+    "note": "主板(成交额≥1亿)主力净流入：T-1 574亿、5日 441亿；沪深300 站上MA20"
+  },
+  "signal": {
+    "net_inflow_5d": 342299600.0,
+    "flow_strength": 0.06332,
+    "consecutive_days": 4,
+    "dragon_tiger": "T-1 未上龙虎榜"
+  },
+  "orders": [
+    {
+      "code": "002651",
+      "name": "利君股份",
+      "side": "buy",
+      "type": "limit",
+      "price": 9.75,
+      "qty": 4000,
+      "target_weight": 0.4,
+      "reason": "连续4日主力净流入、资金强度6.33%>0.5%、突破20日高点→建仓40%",
+      "invalid_if": "开盘价>9.75且全天未触及则撤单；资金强度转负且跌破MA20(7.54)即清仓；次日主力即流出视为脉冲失效"
+    }
+  ],
+  "positions_after": [
+    {
+      "code": "002651",
+      "weight": 0.3824,
+      "stop": 7.54
+    }
+  ],
+  "cash_weight": 0.6176,
+  "data_degraded": true,
+  "veto_log": [
+    "002642荣联科技：单日脉冲式流入(次日即流出)→不交易",
+    "002144宏达高科：单日脉冲式流入(次日即流出)→不交易"
+  ],
+  "self_check": {
+    "data_date": "2026-11-27",
+    "no_future_data": true,
+    "within_universe": true,
+    "lot_size_ok": true
+  },
+  "confidence": 0.5,
+  "one_line": "买入 002651 利君股份 4000股，目标仓位40%",
+  "disclaimer": "研究观察，不构成投资建议",
+  "precheck": {
+    "多日数据而非单日": true,
+    "资金强度除以流通市值": true,
+    "未用北向实时数据": true
+  }
+}

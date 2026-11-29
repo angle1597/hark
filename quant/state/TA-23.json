@@ -1,0 +1,39 @@
+{
+  "agent_id": "TA-23",
+  "initial_capital": 100000,
+  "cash": 100000,
+  "position": null,
+  "pending": [
+    {
+      "code": "002651",
+      "name": "利君股份",
+      "side": "buy",
+      "type": "limit",
+      "price": 9.75,
+      "qty": 4000,
+      "target_weight": 0.4,
+      "reason": "连续4日主力净流入、资金强度6.33%>0.5%、突破20日高点→建仓40%",
+      "invalid_if": "开盘价>9.75且全天未触及则撤单；资金强度转负且跌破MA20(7.54)即清仓；次日主力即流出视为脉冲失效",
+      "breakout_level": 8.69,
+      "exec_date": "2026-11-30",
+      "agent_id": "TA-23"
+    }
+  ],
+  "nav_history": [
+    {
+      "date": "2026-11-27",
+      "nav": 100000.0,
+      "nav_ratio": 1.0,
+      "hs300": 4063.06,
+      "hs300_ratio": 1.0
+    }
+  ],
+  "trades": [],
+  "violations": 0,
+  "fuse": {
+    "month_over": false
+  },
+  "div_checks": [],
+  "inflow_noup": 0,
+  "hs300_base": 4063.06
+}
