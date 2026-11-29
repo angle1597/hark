@@ -1,97 +1,97 @@
   0/3063 2s
-  500/3063 46s
-  1000/3063 93s
-  1500/3063 142s
-  2000/3063 189s
-  2500/3063 236s
-  3000/3063 282s
-日线 3063/3063 只，用时 310s
-预计算完成 340s
+  500/3063 52s
+  1000/3063 106s
+  1500/3063 161s
+  2000/3063 214s
+  2500/3063 267s
+  3000/3063 320s
+日线 3063/3063 只，用时 352s
+预计算完成 373s
   2023-01-03 TA-23:100000 TA-36:100000
-  2023-03-21 TA-23:78849 TA-36:96097
-  2023-06-05 TA-23:81098 TA-36:83056
-  2023-08-16 TA-23:80592 TA-36:81804
-  2023-11-02 TA-23:80538 TA-36:64762
-  2024-01-12 TA-23:80495 TA-36:65056
-  2024-04-01 TA-23:80421 TA-36:48415
-  2024-06-18 TA-23:80283 TA-36:52429
-  2024-08-27 TA-23:80203 TA-36:48167
-  2024-11-14 TA-23:80392 TA-36:67475
-  2025-01-24 TA-23:80215 TA-36:65021
-  2025-04-15 TA-23:80256 TA-36:65127
-  2025-06-30 TA-23:80184 TA-36:68986
-  2025-09-08 TA-23:80234 TA-36:90318
-  2025-11-25 TA-23:80426 TA-36:101078
-  2026-02-05 TA-23:80385 TA-36:107139
-  2026-04-27 TA-23:80367 TA-36:84994
-  2026-07-10 TA-23:80439 TA-36:71819
-  2026-09-18 TA-23:80916 TA-36:60204
+  2023-03-21 TA-23:79201 TA-36:96098
+  2023-06-05 TA-23:87923 TA-36:83237
+  2023-08-16 TA-23:76089 TA-36:82049
+  2023-11-02 TA-23:84047 TA-36:64601
+  2024-01-12 TA-23:83709 TA-36:65343
+  2024-04-01 TA-23:72348 TA-36:48702
+  2024-06-18 TA-23:54783 TA-36:52716
+  2024-08-27 TA-23:80792 TA-36:48454
+  2024-11-14 TA-23:143897 TA-36:68037
+  2025-01-24 TA-23:130933 TA-36:65587
+  2025-04-15 TA-23:112150 TA-36:66235
+  2025-06-30 TA-23:107065 TA-36:70875
+  2025-09-08 TA-23:103649 TA-36:93553
+  2025-11-25 TA-23:93911 TA-36:105212
+  2026-02-05 TA-23:93492 TA-36:111166
+  2026-04-27 TA-23:89142 TA-36:88211
+  2026-07-10 TA-23:76661 TA-36:73272
+  2026-09-18 TA-23:68412 TA-36:60564
 {
  "period": "2023-01-03~2026-11-27",
  "initial_capital": 100000,
  "universe_size": 3063,
- "runtime_seconds": 343,
+ "runtime_seconds": 377,
  "strategies": {
   "TA-23": {
-   "final_nav": 80616.46,
-   "total_return": -0.1938,
-   "annualized": -0.0541,
-   "max_drawdown": -0.2408,
-   "sharpe": -0.45,
-   "round_trips": 4,
-   "win_rate": 0.0,
-   "avg_round_return": -0.1167,
-   "fills": 21,
-   "unfilled": 0,
-   "excess_vs_hs300": -0.2389,
-   "exposure_days_pct": 0.9947,
+   "final_nav": 56574.48,
+   "total_return": -0.4343,
+   "annualized": -0.1368,
+   "max_drawdown": -0.6412,
+   "sharpe": -0.31,
+   "round_trips": 68,
+   "win_rate": 0.25,
+   "avg_round_return": -0.0127,
+   "fills": 304,
+   "unfilled": 12,
+   "excess_vs_hs300": -0.4793,
+   "exposure_days_pct": 0.9153,
    "by_year": {
     "2023": {
-     "strategy": -0.1946,
+     "strategy": -0.0881,
      "hs300": -0.1175
     },
     "2024": {
-     "strategy": -0.0021,
+     "strategy": 0.4695,
      "hs300": 0.162
     },
     "2025": {
-     "strategy": -0.0007,
+     "strategy": -0.2749,
      "hs300": 0.2119
     },
     "2026": {
-     "strategy": 0.0036,
+     "strategy": -0.402,
      "hs300": -0.1388
     }
    }
   },
   "TA-36": {
-   "final_nav": 50717.09,
-   "total_return": -0.4928,
-   "annualized": -0.1608,
-   "max_drawdown": -0.6231,
-   "sharpe": -0.22,
+   "final_nav": 50986.58,
+   "total_return": -0.4901,
+   "annualized": -0.1596,
+   "max_drawdown": -0.6203,
+   "sharpe": -0.21,
    "round_trips": 29,
    "win_rate": 0.2759,
-   "avg_round_return": -0.0444,
-   "fills": 99,
+   "avg_round_return": -0.0431,
+   "fills": 101,
    "unfilled": 2,
-   "excess_vs_hs300": -0.5379,
+   "excess_vs_hs300": -0.5352,
    "exposure_days_pct": 0.964,
    "by_year": {
     "2023": {
-     "strategy": -0.2434,
+     "strategy": -0.2579,
      "hs300": -0.1175
     },
     "2024": {
-     "strategy": -0.2192,
+     "strategy": -0.1963,
      "hs300": 0.162
     },
     "2025": {
-     "strategy": 0.7229,
+     "strategy": 0.772,
      "hs300": 0.2119
     },
     "2026": {
-     "strategy": -0.5114,
+     "strategy": -0.5269,
      "hs300": -0.1388
     }
    }
@@ -120,28 +120,387 @@
 {'date': '2023-01-18', 'code': '002762', 'side': 'buy', 'qty': 2700, 'px': np.float64(13.2532), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
 {'date': '2023-01-19', 'code': '002762', 'side': 'buy', 'qty': 2500, 'px': np.float64(14.1642), 'reason': '回踩不破突破位且资金仍净流入→加至80%', 'status': 'filled'}
 {'date': '2023-01-30', 'code': '002762', 'side': 'buy', 'qty': 200, 'px': np.float64(14.6146), 'reason': '回踩不破突破位且资金仍净流入→加至80%', 'status': 'filled'}
+{'date': '2023-02-02', 'code': '002762', 'side': 'sell', 'qty': 100, 'px': np.float64(15.1848), 'reason': '熔断：连续3次资金流入但价格不涨→仓位上限降至30%', 'status': 'filled'}
 {'date': '2023-02-06', 'code': '002762', 'side': 'sell', 'qty': 2700, 'px': np.float64(11.9181), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
-{'date': '2023-02-07', 'code': '002762', 'side': 'sell', 'qty': 2700, 'px': np.float64(11.7882), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
-{'date': '2023-02-08', 'code': '002167', 'side': 'buy', 'qty': 3300, 'px': np.float64(9.3593), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
-{'date': '2023-02-23', 'code': '002167', 'side': 'sell', 'qty': 1700, 'px': np.float64(8.991), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-02-07', 'code': '002762', 'side': 'sell', 'qty': 2600, 'px': np.float64(11.7882), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2023-02-08', 'code': '002167', 'side': 'buy', 'qty': 3400, 'px': np.float64(9.3593), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2023-02-23', 'code': '002167', 'side': 'sell', 'qty': 1800, 'px': np.float64(8.991), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
 {'date': '2023-03-01', 'code': '002167', 'side': 'sell', 'qty': 800, 'px': np.float64(8.9011), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
-{'date': '2023-03-02', 'code': '002167', 'side': 'sell', 'qty': 500, 'px': np.float64(8.971), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
-{'date': '2023-03-03', 'code': '002167', 'side': 'sell', 'qty': 300, 'px': np.float64(8.7413), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2023-03-02', 'code': '002167', 'side': 'sell', 'qty': 400, 'px': np.float64(8.971), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-03-03', 'code': '002167', 'side': 'sell', 'qty': 400, 'px': np.float64(8.7413), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
 {'date': '2023-03-06', 'code': '603042', 'side': 'buy', 'qty': 2400, 'px': np.float64(12.062), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
-{'date': '2023-03-08', 'code': '603042', 'side': 'sell', 'qty': 1200, 'px': np.float64(10.8192), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-03-08', 'code': '603042', 'side': 'sell', 'qty': 1300, 'px': np.float64(10.8192), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
 {'date': '2023-03-16', 'code': '603042', 'side': 'sell', 'qty': 600, 'px': np.float64(10.2597), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
-{'date': '2023-03-21', 'code': '603042', 'side': 'sell', 'qty': 600, 'px': np.float64(10.04), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2023-03-21', 'code': '603042', 'side': 'sell', 'qty': 500, 'px': np.float64(10.04), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
 {'date': '2023-03-22', 'code': '600228', 'side': 'buy', 'qty': 2600, 'px': np.float64(11.6216), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
-{'date': '2023-03-30', 'code': '600228', 'side': 'sell', 'qty': 1300, 'px': np.float64(12.6374), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
-{'date': '2023-03-31', 'code': '600228', 'side': 'sell', 'qty': 700, 'px': np.float64(12.1878), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
-{'date': '2023-04-10', 'code': '600228', 'side': 'sell', 'qty': 300, 'px': np.float64(12.5075), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-03-30', 'code': '600228', 'side': 'sell', 'qty': 1400, 'px': np.float64(12.6374), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-03-31', 'code': '600228', 'side': 'sell', 'qty': 600, 'px': np.float64(12.1878), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-04-10', 'code': '600228', 'side': 'sell', 'qty': 400, 'px': np.float64(12.5075), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
 {'date': '2023-04-11', 'code': '600228', 'side': 'sell', 'qty': 200, 'px': np.float64(12.2877), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-04-12', 'code': '603163', 'side': 'buy', 'qty': 1000, 'px': 32.2022, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2023-04-26', 'code': '603163', 'side': 'sell', 'qty': 500, 'px': np.float64(33.4565), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-04-27', 'code': '603163', 'side': 'sell', 'qty': 300, 'px': np.float64(33.1069), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-04-28', 'code': '603163', 'side': 'sell', 'qty': 200, 'px': np.float64(33.8561), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-05-04', 'code': '600072', 'side': 'buy', 'qty': 1500, 'px': np.float64(20.9109), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2023-05-12', 'code': '600072', 'side': 'sell', 'qty': 800, 'px': np.float64(24.3656), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-05-15', 'code': '600072', 'side': 'sell', 'qty': 400, 'px': np.float64(22.7672), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-05-24', 'code': '600072', 'side': 'sell', 'qty': 300, 'px': np.float64(21.6683), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'code': '605011', 'side': 'buy', 'type': 'limit', 'price': 33.99, 'qty': 1000, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'target_weight': 0.4, 'brk': 30.23, 'status': 'unfilled', 'note': '全天未触及限价，收盘撤销(unfilled)'}
+{'date': '2023-05-26', 'code': '605011', 'side': 'buy', 'qty': 900, 'px': 37.4874, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2023-06-02', 'code': '605011', 'side': 'sell', 'qty': 500, 'px': np.float64(37.2927), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-06-08', 'code': '605011', 'side': 'sell', 'qty': 300, 'px': np.float64(35.2347), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-06-09', 'code': '605011', 'side': 'sell', 'qty': 100, 'px': np.float64(34.915), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-06-12', 'code': '600822', 'side': 'buy', 'qty': 2200, 'px': 15.0751, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2023-06-19', 'code': '600822', 'side': 'sell', 'qty': 1100, 'px': np.float64(14.6154), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-06-20', 'code': '600822', 'side': 'sell', 'qty': 600, 'px': np.float64(14.4356), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-06-21', 'code': '600822', 'side': 'sell', 'qty': 300, 'px': np.float64(14.1358), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-06-26', 'code': '600822', 'side': 'sell', 'qty': 200, 'px': np.float64(13.986), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-06-27', 'code': '002527', 'side': 'buy', 'qty': 2300, 'px': np.float64(13.1131), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2023-07-13', 'code': '002527', 'side': 'sell', 'qty': 1200, 'px': np.float64(11.8881), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-07-14', 'code': '002527', 'side': 'sell', 'qty': 1100, 'px': np.float64(10.8991), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2023-07-17', 'code': '002877', 'side': 'buy', 'qty': 2500, 'px': np.float64(10.9409), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2023-07-24', 'code': '002877', 'side': 'sell', 'qty': 1300, 'px': np.float64(11.7183), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-07-25', 'code': '002877', 'side': 'sell', 'qty': 600, 'px': np.float64(11.1688), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-07-26', 'code': '002877', 'side': 'sell', 'qty': 300, 'px': np.float64(11.1588), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-07-27', 'code': '002877', 'side': 'sell', 'qty': 200, 'px': np.float64(10.7792), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-07-28', 'code': '002877', 'side': 'sell', 'qty': 100, 'px': np.float64(10.7892), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2023-07-31', 'code': '000656', 'side': 'buy', 'qty': 13700, 'px': np.float64(2.2723), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2023-08-01', 'code': '000656', 'side': 'buy', 'qty': 12600, 'px': np.float64(2.5425), 'reason': '回踩不破突破位且资金仍净流入→加至80%', 'status': 'filled'}
+{'date': '2023-08-08', 'code': '000656', 'side': 'sell', 'qty': 13200, 'px': np.float64(2.2577), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-08-09', 'code': '000656', 'side': 'sell', 'qty': 6600, 'px': np.float64(2.1379), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-08-21', 'code': '000656', 'side': 'sell', 'qty': 6500, 'px': np.float64(1.948), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2023-08-22', 'code': '601022', 'side': 'buy', 'qty': 2400, 'px': np.float64(11.3513), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2023-08-24', 'code': '601022', 'side': 'sell', 'qty': 1300, 'px': np.float64(10.8791), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-08-25', 'code': '601022', 'side': 'sell', 'qty': 600, 'px': np.float64(10.0599), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-08-28', 'code': '601022', 'side': 'sell', 'qty': 500, 'px': np.float64(9.6304), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2023-08-29', 'code': '600257', 'side': 'buy', 'qty': 2700, 'px': 10.3403, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2023-08-31', 'code': '600257', 'side': 'sell', 'qty': 1400, 'px': np.float64(8.6613), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-09-07', 'code': '600257', 'side': 'sell', 'qty': 700, 'px': np.float64(8.0919), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-09-11', 'code': '600257', 'side': 'sell', 'qty': 600, 'px': np.float64(7.6523), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2023-09-12', 'code': '002855', 'side': 'buy', 'qty': 1100, 'px': np.float64(23.013), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2023-10-17', 'code': '002855', 'side': 'sell', 'qty': 600, 'px': np.float64(41.8381), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-10-23', 'code': '002855', 'side': 'sell', 'qty': 300, 'px': np.float64(39.6603), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-10-24', 'code': '002855', 'side': 'sell', 'qty': 200, 'px': np.float64(38.6613), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2023-10-25', 'code': '600520', 'side': 'buy', 'qty': 1400, 'px': np.float64(20.8608), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2023-10-27', 'code': '600520', 'side': 'sell', 'qty': 700, 'px': np.float64(18.6513), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-10-30', 'code': '600520', 'side': 'sell', 'qty': 400, 'px': np.float64(19.2807), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-11-30', 'code': '600520', 'side': 'sell', 'qty': 300, 'px': np.float64(32.967), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2023-12-01', 'code': '603536', 'side': 'buy', 'qty': 2400, 'px': 14.0841, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2023-12-12', 'code': '603536', 'side': 'sell', 'qty': 1300, 'px': np.float64(16.9231), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2023-12-21', 'code': '603536', 'side': 'sell', 'qty': 1100, 'px': np.float64(14.2657), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2023-12-22', 'code': '002888', 'side': 'buy', 'qty': 1400, 'px': np.float64(24.6146), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2024-01-09', 'code': '002888', 'side': 'sell', 'qty': 700, 'px': np.float64(22.0479), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-01-10', 'code': '002888', 'side': 'sell', 'qty': 400, 'px': np.float64(23.5364), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-01-11', 'code': '002888', 'side': 'sell', 'qty': 300, 'px': np.float64(19.8102), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2024-01-12', 'code': '603333', 'side': 'buy', 'qty': 4600, 'px': np.float64(7.3874), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2024-01-16', 'code': '603333', 'side': 'sell', 'qty': 2300, 'px': np.float64(5.8841), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-01-22', 'code': '603333', 'side': 'sell', 'qty': 2300, 'px': np.float64(5.5145), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2024-01-23', 'code': '000017', 'side': 'buy', 'qty': 2600, 'px': 11.8518, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2024-01-30', 'code': '000017', 'side': 'sell', 'qty': 1400, 'px': np.float64(12.5874), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-02-02', 'code': '000017', 'side': 'sell', 'qty': 700, 'px': np.float64(11.4885), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-02-05', 'code': '000017', 'side': 'sell', 'qty': 300, 'px': np.float64(10.4895), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-02-08', 'code': '000017', 'side': 'sell', 'qty': 100, 'px': np.float64(10.1898), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-02-19', 'code': '000017', 'side': 'sell', 'qty': 100, 'px': np.float64(9.3406), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2024-02-20', 'code': '000988', 'side': 'buy', 'qty': 1000, 'px': np.float64(29.2392), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2024-02-22', 'code': '000988', 'side': 'sell', 'qty': 600, 'px': np.float64(29.4705), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-03-07', 'code': '000988', 'side': 'sell', 'qty': 200, 'px': np.float64(33.5164), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-03-08', 'code': '000988', 'side': 'sell', 'qty': 200, 'px': np.float64(32.967), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-03-11', 'code': '001209', 'side': 'buy', 'qty': 1800, 'px': np.float64(16.8368), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2024-03-13', 'code': '001209', 'side': 'sell', 'qty': 900, 'px': np.float64(14.8851), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-03-14', 'code': '001209', 'side': 'sell', 'qty': 500, 'px': np.float64(14.6753), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-03-28', 'code': '001209', 'side': 'sell', 'qty': 400, 'px': np.float64(14.1558), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2024-03-29', 'code': '603389', 'side': 'buy', 'qty': 3600, 'px': np.float64(8.048), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2024-04-02', 'code': '603389', 'side': 'sell', 'qty': 1900, 'px': np.float64(6.014), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-04-03', 'code': '603389', 'side': 'sell', 'qty': 900, 'px': np.float64(5.7542), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-04-08', 'code': '603389', 'side': 'sell', 'qty': 800, 'px': np.float64(5.5045), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2024-04-09', 'code': '000737', 'side': 'buy', 'qty': 2400, 'px': np.float64(10.971), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2024-04-15', 'code': '000737', 'side': 'sell', 'qty': 1200, 'px': np.float64(9.6304), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-04-16', 'code': '000737', 'side': 'sell', 'qty': 600, 'px': np.float64(8.7812), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-04-17', 'code': '000737', 'side': 'sell', 'qty': 300, 'px': np.float64(8.5514), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-04-24', 'code': '000737', 'side': 'sell', 'qty': 200, 'px': np.float64(8.7313), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-05-06', 'code': '000737', 'side': 'sell', 'qty': 100, 'px': np.float64(9.5005), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-05-07', 'code': '600727', 'side': 'buy', 'qty': 3000, 'px': np.float64(7.9479), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2024-05-10', 'code': '600727', 'side': 'sell', 'qty': 1500, 'px': np.float64(7.8322), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-05-16', 'code': '600727', 'side': 'sell', 'qty': 800, 'px': np.float64(7.5325), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-05-23', 'code': '600727', 'side': 'sell', 'qty': 400, 'px': np.float64(7.4426), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-05-24', 'code': '600727', 'side': 'sell', 'qty': 300, 'px': np.float64(7.1229), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2024-05-27', 'code': '000702', 'side': 'buy', 'qty': 3300, 'px': np.float64(7.5075), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2024-05-29', 'code': '000702', 'side': 'sell', 'qty': 1700, 'px': np.float64(5.984), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-05-30', 'code': '000702', 'side': 'sell', 'qty': 800, 'px': np.float64(5.8242), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-05-31', 'code': '000702', 'side': 'sell', 'qty': 800, 'px': np.float64(5.2747), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2024-06-03', 'code': '600501', 'side': 'buy', 'qty': 1300, 'px': 17.4274, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2024-06-12', 'code': '600501', 'side': 'sell', 'qty': 700, 'px': np.float64(14.7053), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-06-17', 'code': '600501', 'side': 'sell', 'qty': 400, 'px': np.float64(14.7352), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-06-21', 'code': '600501', 'side': 'sell', 'qty': 200, 'px': np.float64(13.3267), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2024-06-24', 'code': '002869', 'side': 'buy', 'qty': 500, 'px': np.float64(36.8268), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2024-06-26', 'code': '002869', 'side': 'sell', 'qty': 300, 'px': np.float64(33.7862), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-06-27', 'code': '002869', 'side': 'sell', 'qty': 100, 'px': np.float64(33.1768), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-07-05', 'code': '002869', 'side': 'sell', 'qty': 100, 'px': np.float64(28.6813), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2024-07-08', 'code': '000679', 'side': 'buy', 'qty': 6500, 'px': np.float64(2.8328), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2024-07-10', 'code': '000679', 'side': 'sell', 'qty': 3300, 'px': np.float64(2.5674), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-07-11', 'code': '000679', 'side': 'sell', 'qty': 1700, 'px': np.float64(2.4675), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-07-16', 'code': '000679', 'side': 'sell', 'qty': 1500, 'px': np.float64(2.5974), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2024-07-17', 'code': '600611', 'side': 'buy', 'qty': 4100, 'px': np.float64(4.6747), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2024-07-19', 'code': '600611', 'side': 'buy', 'qty': 3800, 'px': np.float64(5.1852), 'reason': '回踩不破突破位且资金仍净流入→加至80%', 'status': 'filled'}
+{'date': '2024-07-23', 'code': '600611', 'side': 'sell', 'qty': 100, 'px': np.float64(6.3237), 'reason': '熔断：连续3次资金流入但价格不涨→仓位上限降至30%', 'status': 'filled'}
+{'date': '2024-07-24', 'code': '600611', 'side': 'sell', 'qty': 100, 'px': np.float64(6.8531), 'reason': '熔断：连续3次资金流入但价格不涨→仓位上限降至30%', 'status': 'filled'}
+{'date': '2024-07-25', 'code': '600611', 'side': 'sell', 'qty': 100, 'px': np.float64(6.9231), 'reason': '熔断：连续3次资金流入但价格不涨→仓位上限降至30%', 'status': 'filled'}
+{'date': '2024-07-26', 'code': '600611', 'side': 'sell', 'qty': 200, 'px': np.float64(8.0719), 'reason': '熔断：连续3次资金流入但价格不涨→仓位上限降至30%', 'status': 'filled'}
+{'date': '2024-07-29', 'code': '600611', 'side': 'sell', 'qty': 3800, 'px': np.float64(8.8312), 'reason': '单月交易>10次→强制降仓', 'status': 'filled'}
+{'date': '2024-08-19', 'code': '600611', 'side': 'sell', 'qty': 3600, 'px': np.float64(8.9211), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2024-08-20', 'code': '001298', 'side': 'buy', 'qty': 2500, 'px': np.float64(11.6116), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2024-08-28', 'code': '001298', 'side': 'sell', 'qty': 1300, 'px': np.float64(11.0889), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-08-29', 'code': '001298', 'side': 'sell', 'qty': 600, 'px': np.float64(10.979), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-08-30', 'code': '001298', 'side': 'sell', 'qty': 300, 'px': np.float64(11.0789), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-09-05', 'code': '001298', 'side': 'sell', 'qty': 200, 'px': np.float64(11.7083), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-09-12', 'code': '001298', 'side': 'sell', 'qty': 100, 'px': np.float64(10.8891), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-09-13', 'code': '000158', 'side': 'buy', 'qty': 3600, 'px': np.float64(8.2182), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2024-10-24', 'code': '000158', 'side': 'sell', 'qty': 1900, 'px': np.float64(21.958), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-11-07', 'code': '000158', 'side': 'sell', 'qty': 900, 'px': np.float64(31.5984), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-11-08', 'code': '000158', 'side': 'sell', 'qty': 500, 'px': np.float64(29.94), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-11-15', 'code': '000158', 'side': 'sell', 'qty': 200, 'px': np.float64(29.3406), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-11-18', 'code': '000158', 'side': 'sell', 'qty': 100, 'px': np.float64(26.6833), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2024-11-19', 'code': '002402', 'side': 'buy', 'qty': 2600, 'px': np.float64(18.9389), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2024-11-26', 'code': '002402', 'side': 'sell', 'qty': 1400, 'px': np.float64(19.2308), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-11-27', 'code': '002402', 'side': 'sell', 'qty': 700, 'px': np.float64(17.8821), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-12-12', 'code': '002402', 'side': 'sell', 'qty': 500, 'px': np.float64(19.2108), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2024-12-13', 'code': '002593', 'side': 'buy', 'qty': 6200, 'px': 9.1692, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'code': '002593', 'side': 'sell', 'type': 'market', 'price': 7.25, 'qty': 3100, 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'target_weight': np.float64(0.1713), 'status': 'unfilled', 'note': '一字跌停，未成交'}
+{'date': '2024-12-18', 'code': '002593', 'side': 'sell', 'qty': 3200, 'px': np.float64(6.2737), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-12-19', 'code': '002593', 'side': 'sell', 'qty': 1500, 'px': np.float64(5.9041), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-12-20', 'code': '002593', 'side': 'sell', 'qty': 800, 'px': np.float64(5.7143), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2024-12-23', 'code': '002593', 'side': 'sell', 'qty': 700, 'px': np.float64(5.6843), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'code': '002137', 'side': 'buy', 'type': 'limit', 'price': 9.39, 'qty': 5200, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'target_weight': 0.4, 'brk': 9.0, 'status': 'unfilled', 'note': '一字涨停，未成交(排队模型缺封单数据，保守处理)'}
+{'date': '2024-12-25', 'code': '000880', 'side': 'buy', 'qty': 4600, 'px': np.float64(10.5105), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-01-02', 'code': '000880', 'side': 'sell', 'qty': 2300, 'px': np.float64(11.8781), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-01-07', 'code': '000880', 'side': 'sell', 'qty': 1200, 'px': np.float64(11.3386), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-01-17', 'code': '000880', 'side': 'sell', 'qty': 600, 'px': np.float64(12.2278), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-01-24', 'code': '000880', 'side': 'sell', 'qty': 300, 'px': np.float64(14.4156), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-02-06', 'code': '000880', 'side': 'sell', 'qty': 200, 'px': np.float64(13.1868), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2025-02-07', 'code': '002896', 'side': 'buy', 'qty': 1000, 'px': np.float64(47.4174), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-02-11', 'code': '002896', 'side': 'sell', 'qty': 600, 'px': np.float64(47.7122), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-02-14', 'code': '002896', 'side': 'sell', 'qty': 300, 'px': np.float64(47.912), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-03-04', 'code': '002896', 'side': 'sell', 'qty': 100, 'px': np.float64(68.8011), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-03-05', 'code': '605066', 'side': 'buy', 'qty': 5500, 'px': 9.6096, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-03-10', 'code': '605066', 'side': 'sell', 'qty': 2800, 'px': np.float64(8.4016), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-03-11', 'code': '605066', 'side': 'sell', 'qty': 1400, 'px': np.float64(7.7422), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-03-21', 'code': '605066', 'side': 'sell', 'qty': 700, 'px': np.float64(7.6923), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-03-24', 'code': '605066', 'side': 'sell', 'qty': 600, 'px': np.float64(7.5824), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2025-03-25', 'code': '002724', 'side': 'buy', 'qty': 5300, 'px': np.float64(8.6286), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-03-27', 'code': '002724', 'side': 'sell', 'qty': 2700, 'px': np.float64(7.2927), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-03-28', 'code': '002724', 'side': 'sell', 'qty': 1300, 'px': np.float64(6.4136), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-03-31', 'code': '002724', 'side': 'sell', 'qty': 1300, 'px': np.float64(6.1439), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2025-04-01', 'code': '603690', 'side': 'buy', 'qty': 1400, 'px': np.float64(29.9799), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-04-07', 'code': '603690', 'side': 'sell', 'qty': 800, 'px': np.float64(27.4226), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-04-08', 'code': '603690', 'side': 'sell', 'qty': 300, 'px': np.float64(29.0409), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-04-16', 'code': '603690', 'side': 'sell', 'qty': 200, 'px': np.float64(29.4106), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-04-17', 'code': '603690', 'side': 'sell', 'qty': 100, 'px': np.float64(28.5814), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'code': '002165', 'side': 'buy', 'type': 'limit', 'price': 10.99, 'qty': 4000, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'target_weight': 0.4, 'brk': 9.78, 'status': 'unfilled', 'note': '全天未触及限价，收盘撤销(unfilled)'}
+{'date': '2025-04-21', 'code': '002165', 'side': 'buy', 'qty': 3600, 'px': np.float64(11.8618), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-05-12', 'code': '002165', 'side': 'sell', 'qty': 1800, 'px': np.float64(10.949), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-05-13', 'code': '002165', 'side': 'sell', 'qty': 1800, 'px': np.float64(10.969), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2025-05-14', 'code': '002809', 'side': 'buy', 'qty': 2600, 'px': 16.6166, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-05-21', 'code': '002809', 'side': 'sell', 'qty': 1400, 'px': np.float64(14.5554), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-05-26', 'code': '002809', 'side': 'sell', 'qty': 600, 'px': np.float64(13.5764), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-05-29', 'code': '002809', 'side': 'sell', 'qty': 600, 'px': np.float64(13.2667), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2025-05-30', 'code': '002735', 'side': 'buy', 'qty': 1800, 'px': np.float64(19.6797), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-06-04', 'code': '002735', 'side': 'sell', 'qty': 900, 'px': np.float64(17.4425), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-06-05', 'code': '002735', 'side': 'sell', 'qty': 500, 'px': np.float64(16.5335), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-06-06', 'code': '002735', 'side': 'sell', 'qty': 300, 'px': np.float64(16.4735), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-06-12', 'code': '002735', 'side': 'sell', 'qty': 100, 'px': np.float64(16.0739), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2025-06-13', 'code': '002940', 'side': 'buy', 'qty': 1400, 'px': np.float64(25.9259), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-06-27', 'code': '002940', 'side': 'sell', 'qty': 800, 'px': np.float64(30.5095), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-07-10', 'code': '002940', 'side': 'sell', 'qty': 300, 'px': np.float64(39.4905), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-07-11', 'code': '002940', 'side': 'sell', 'qty': 200, 'px': np.float64(37.7122), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-07-31', 'code': '002940', 'side': 'sell', 'qty': 100, 'px': np.float64(52.2477), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-08-01', 'code': '603280', 'side': 'buy', 'qty': 700, 'px': np.float64(51.9719), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-08-07', 'code': '603280', 'side': 'sell', 'qty': 400, 'px': np.float64(52.8771), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-08-13', 'code': '603280', 'side': 'sell', 'qty': 200, 'px': np.float64(51.3586), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-08-19', 'code': '603280', 'side': 'sell', 'qty': 100, 'px': np.float64(55.5044), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-08-20', 'code': '002298', 'side': 'buy', 'qty': 3400, 'px': 12.7027, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-08-22', 'code': '002298', 'side': 'sell', 'qty': 1700, 'px': np.float64(10.4395), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-09-02', 'code': '002298', 'side': 'sell', 'qty': 900, 'px': np.float64(10.8292), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-09-03', 'code': '002298', 'side': 'sell', 'qty': 400, 'px': np.float64(10.4196), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-09-04', 'code': '002298', 'side': 'sell', 'qty': 400, 'px': np.float64(9.7902), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2025-09-05', 'code': '002269', 'side': 'buy', 'qty': 15100, 'px': np.float64(2.6026), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-09-10', 'code': '002269', 'side': 'sell', 'qty': 7600, 'px': np.float64(2.5874), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-09-23', 'code': '002269', 'side': 'sell', 'qty': 3800, 'px': np.float64(2.5674), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-09-24', 'code': '002269', 'side': 'sell', 'qty': 3700, 'px': np.float64(2.4975), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2025-09-25', 'code': '002549', 'side': 'buy', 'qty': 1500, 'px': np.float64(25.1251), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-09-30', 'code': '002549', 'side': 'sell', 'qty': 800, 'px': np.float64(23.6164), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-10-17', 'code': '002549', 'side': 'sell', 'qty': 400, 'px': np.float64(25.6343), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-10-20', 'code': '002549', 'side': 'sell', 'qty': 200, 'px': np.float64(25.1049), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-10-24', 'code': '002549', 'side': 'sell', 'qty': 100, 'px': np.float64(23.936), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2025-10-27', 'code': '002278', 'side': 'buy', 'qty': 2700, 'px': np.float64(12.9529), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-10-30', 'code': '002278', 'side': 'sell', 'qty': 1400, 'px': np.float64(12.9171), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-10-31', 'code': '002278', 'side': 'sell', 'qty': 700, 'px': np.float64(12.1878), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-11-10', 'code': '002278', 'side': 'sell', 'qty': 400, 'px': np.float64(12.1978), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-11-11', 'code': '002278', 'side': 'sell', 'qty': 200, 'px': np.float64(12.0479), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2025-11-12', 'code': '002451', 'side': 'buy', 'qty': 3100, 'px': np.float64(12.6026), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-11-20', 'code': '002451', 'side': 'sell', 'qty': 1600, 'px': np.float64(11.029), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-11-21', 'code': '002451', 'side': 'sell', 'qty': 800, 'px': np.float64(10.7892), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-11-24', 'code': '002451', 'side': 'sell', 'qty': 400, 'px': np.float64(10.4595), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-11-25', 'code': '002451', 'side': 'sell', 'qty': 300, 'px': np.float64(10.1598), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2025-11-26', 'code': '002474', 'side': 'buy', 'qty': 2600, 'px': np.float64(13.053), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-11-28', 'code': '002474', 'side': 'sell', 'qty': 1300, 'px': np.float64(10.5894), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-12-01', 'code': '002474', 'side': 'sell', 'qty': 700, 'px': np.float64(11.4386), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2025-12-05', 'code': '002474', 'side': 'sell', 'qty': 600, 'px': np.float64(10.04), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'code': '000547', 'side': 'buy', 'type': 'limit', 'price': 20.98, 'qty': 1600, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'target_weight': 0.4, 'brk': 18.92, 'status': 'unfilled', 'note': '全天未触及限价，收盘撤销(unfilled)'}
+{'date': '2025-12-09', 'code': '000547', 'side': 'buy', 'qty': 1500, 'px': np.float64(21.5215), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2025-12-12', 'code': '000547', 'side': 'sell', 'qty': 800, 'px': np.float64(20.03), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-01-15', 'code': '000547', 'side': 'sell', 'qty': 400, 'px': np.float64(31.6683), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-01-16', 'code': '000547', 'side': 'sell', 'qty': 200, 'px': np.float64(30.4695), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-01-19', 'code': '000547', 'side': 'sell', 'qty': 100, 'px': np.float64(29.5704), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2026-01-20', 'code': '002119', 'side': 'buy', 'qty': 1500, 'px': np.float64(23.053), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-01-26', 'code': '002119', 'side': 'sell', 'qty': 800, 'px': np.float64(23.027), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-01-27', 'code': '002119', 'side': 'sell', 'qty': 400, 'px': np.float64(22.1079), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-02-11', 'code': '002119', 'side': 'sell', 'qty': 300, 'px': np.float64(22.8871), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2026-02-12', 'code': '603629', 'side': 'buy', 'qty': 800, 'px': 41.2812, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-02-25', 'code': '603629', 'side': 'sell', 'qty': 500, 'px': np.float64(39.5804), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-02-26', 'code': '603629', 'side': 'sell', 'qty': 200, 'px': np.float64(38.6513), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-02-27', 'code': '603629', 'side': 'sell', 'qty': 100, 'px': np.float64(36.2337), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-03-02', 'code': '600410', 'side': 'buy', 'qty': 1200, 'px': np.float64(28.3583), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-03-16', 'code': '600410', 'side': 'sell', 'qty': 600, 'px': np.float64(27.962), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-03-17', 'code': '600410', 'side': 'sell', 'qty': 400, 'px': np.float64(28.7013), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-03-18', 'code': '600410', 'side': 'sell', 'qty': 200, 'px': np.float64(26.4835), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2026-03-19', 'code': '000890', 'side': 'buy', 'qty': 2500, 'px': np.float64(13.4134), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-04-10', 'code': '000890', 'side': 'sell', 'qty': 1300, 'px': np.float64(15.3746), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-04-13', 'code': '000890', 'side': 'sell', 'qty': 600, 'px': np.float64(13.0869), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-04-14', 'code': '000890', 'side': 'sell', 'qty': 600, 'px': np.float64(12.4875), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'code': '002580', 'side': 'buy', 'type': 'limit', 'price': 23.39, 'qty': 1500, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'target_weight': 0.4, 'brk': 20.84, 'status': 'unfilled', 'note': '全天未触及限价，收盘撤销(unfilled)'}
+{'code': '002580', 'side': 'buy', 'type': 'limit', 'price': 25.73, 'qty': 1400, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'target_weight': 0.4, 'brk': 22.93, 'status': 'unfilled', 'note': '全天未触及限价，收盘撤销(unfilled)'}
+{'code': '002580', 'side': 'buy', 'type': 'limit', 'price': 28.32, 'qty': 1200, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'target_weight': 0.4, 'brk': 25.23, 'status': 'unfilled', 'note': '全天未触及限价，收盘撤销(unfilled)'}
+{'code': '002580', 'side': 'buy', 'type': 'limit', 'price': 31.15, 'qty': 1100, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'target_weight': 0.4, 'brk': 27.76, 'status': 'unfilled', 'note': '全天未触及限价，收盘撤销(unfilled)'}
+{'date': '2026-04-21', 'code': '002580', 'side': 'buy', 'qty': 1000, 'px': np.float64(29.8899), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-04-23', 'code': '002580', 'side': 'sell', 'qty': 600, 'px': np.float64(25.944), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-05-06', 'code': '002580', 'side': 'sell', 'qty': 300, 'px': np.float64(27.8821), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-05-18', 'code': '002580', 'side': 'sell', 'qty': 100, 'px': np.float64(27.952), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'code': '603082', 'side': 'buy', 'type': 'limit', 'price': 46.86, 'qty': 700, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'target_weight': 0.4, 'brk': 41.71, 'status': 'unfilled', 'note': '全天未触及限价，收盘撤销(unfilled)'}
+{'date': '2026-05-20', 'code': '603082', 'side': 'buy', 'qty': 600, 'px': np.float64(45.5155), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-05-22', 'code': '603082', 'side': 'sell', 'qty': 400, 'px': np.float64(41.0689), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-05-25', 'code': '603082', 'side': 'sell', 'qty': 200, 'px': np.float64(40.969), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-05-26', 'code': '000518', 'side': 'buy', 'qty': 7400, 'px': np.float64(4.3844), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-05-28', 'code': '000518', 'side': 'sell', 'qty': 3700, 'px': np.float64(3.6663), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-05-29', 'code': '000518', 'side': 'sell', 'qty': 1900, 'px': np.float64(3.4366), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-06-01', 'code': '000518', 'side': 'sell', 'qty': 900, 'px': np.float64(3.4066), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-06-08', 'code': '000518', 'side': 'sell', 'qty': 500, 'px': np.float64(3.3466), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-06-09', 'code': '000518', 'side': 'sell', 'qty': 400, 'px': np.float64(3.2567), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2026-06-10', 'code': '600367', 'side': 'buy', 'qty': 500, 'px': np.float64(55.1251), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-06-15', 'code': '600367', 'side': 'sell', 'qty': 300, 'px': np.float64(53.1568), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-06-25', 'code': '600367', 'side': 'sell', 'qty': 200, 'px': np.float64(51.6982), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-06-26', 'code': '002167', 'side': 'buy', 'qty': 1300, 'px': np.float64(21.8018), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-06-30', 'code': '002167', 'side': 'sell', 'qty': 700, 'px': np.float64(19.4905), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-07-07', 'code': '002167', 'side': 'sell', 'qty': 400, 'px': np.float64(23.9161), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-07-08', 'code': '002167', 'side': 'sell', 'qty': 200, 'px': np.float64(22.1978), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-07-09', 'code': '600288', 'side': 'buy', 'qty': 1700, 'px': np.float64(17.1071), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-07-13', 'code': '600288', 'side': 'sell', 'qty': 900, 'px': np.float64(16.4735), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-07-17', 'code': '600288', 'side': 'sell', 'qty': 400, 'px': np.float64(12.4875), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-07-20', 'code': '600288', 'side': 'sell', 'qty': 400, 'px': np.float64(11.6084), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2026-07-21', 'code': '000722', 'side': 'buy', 'qty': 1800, 'px': np.float64(14.6446), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-07-27', 'code': '000722', 'side': 'sell', 'qty': 900, 'px': np.float64(12.2877), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-07-31', 'code': '000722', 'side': 'sell', 'qty': 900, 'px': np.float64(11.938), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'code': '003032', 'side': 'buy', 'type': 'limit', 'price': 8.99, 'qty': 3000, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'target_weight': 0.4, 'brk': 8.01, 'status': 'unfilled', 'note': '一字涨停，未成交(排队模型缺封单数据，保守处理)'}
+{'code': '002131', 'side': 'buy', 'type': 'limit', 'price': 5.23, 'qty': 5200, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'target_weight': 0.4, 'brk': 4.79, 'status': 'unfilled', 'note': '全天未触及限价，收盘撤销(unfilled)'}
+{'date': '2026-08-05', 'code': '002131', 'side': 'buy', 'qty': 4900, 'px': np.float64(5.2853), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-08-10', 'code': '002131', 'side': 'sell', 'qty': 2500, 'px': np.float64(5.4645), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-08-11', 'code': '002131', 'side': 'sell', 'qty': 1300, 'px': np.float64(5.4046), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-08-12', 'code': '002131', 'side': 'sell', 'qty': 600, 'px': np.float64(5.3147), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-08-18', 'code': '002131', 'side': 'sell', 'qty': 300, 'px': np.float64(5.2647), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-08-19', 'code': '002131', 'side': 'sell', 'qty': 200, 'px': np.float64(4.955), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-08-20', 'code': '603395', 'side': 'buy', 'qty': 900, 'px': np.float64(27.2272), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-08-25', 'code': '603395', 'side': 'sell', 'qty': 500, 'px': np.float64(25.7442), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-09-11', 'code': '603395', 'side': 'sell', 'qty': 200, 'px': np.float64(28.5414), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-09-14', 'code': '603395', 'side': 'sell', 'qty': 100, 'px': np.float64(25.6643), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-09-15', 'code': '603395', 'side': 'sell', 'qty': 100, 'px': np.float64(25.1248), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2026-09-16', 'code': '000823', 'side': 'buy', 'qty': 1100, 'px': np.float64(23.043), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-09-21', 'code': '000823', 'side': 'sell', 'qty': 600, 'px': np.float64(23.2367), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-09-29', 'code': '000823', 'side': 'sell', 'qty': 300, 'px': np.float64(22.2977), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-10-09', 'code': '000823', 'side': 'sell', 'qty': 100, 'px': np.float64(22.6673), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-10-12', 'code': '000823', 'side': 'sell', 'qty': 100, 'px': np.float64(20.4196), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2026-10-13', 'code': '600241', 'side': 'buy', 'qty': 2000, 'px': np.float64(12.9529), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-10-23', 'code': '600241', 'side': 'sell', 'qty': 1100, 'px': np.float64(10.0), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-10-26', 'code': '600241', 'side': 'sell', 'qty': 900, 'px': np.float64(10.1299), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2026-10-27', 'code': '603278', 'side': 'buy', 'qty': 1400, 'px': np.float64(17.007), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-11-04', 'code': '603278', 'side': 'sell', 'qty': 800, 'px': np.float64(15.4845), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-11-05', 'code': '603278', 'side': 'sell', 'qty': 300, 'px': np.float64(14.2457), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-11-09', 'code': '603278', 'side': 'sell', 'qty': 300, 'px': np.float64(13.5664), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2026-11-10', 'code': '002086', 'side': 'buy', 'qty': 5200, 'px': np.float64(4.4044), 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-11-17', 'code': '002086', 'side': 'sell', 'qty': 2700, 'px': np.float64(3.9061), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-11-18', 'code': '002086', 'side': 'sell', 'qty': 1300, 'px': np.float64(3.8861), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-11-19', 'code': '002086', 'side': 'sell', 'qty': 600, 'px': np.float64(3.3566), 'reason': '连续2日主力净流出且价格滞涨(<1%)→减半', 'status': 'filled'}
+{'date': '2026-11-20', 'code': '002086', 'side': 'sell', 'qty': 600, 'px': np.float64(3.5564), 'reason': '资金强度转负且跌破MA20→清仓', 'status': 'filled'}
+{'date': '2026-11-23', 'code': '002148', 'side': 'buy', 'qty': 2100, 'px': 10.2703, 'reason': '连续3日估算净流入+强度>0.5%+突破20日高', 'status': 'filled'}
+{'date': '2026-11-27', 'code': '002148', 'side': 'buy', 'qty': 1900, 'px': np.float64(10.5105), 'reason': '回踩不破突破位且资金仍净流入→加至80%', 'status': 'filled'}
 ===== TA-23 回合
 {'code': '002820', 'entry': '2023-01-04', 'exit': '2023-01-17', 'pnl': np.float64(-5732.15), 'ret': np.float64(-0.1516)}
-{'code': '002762', 'entry': '2023-01-18', 'exit': '2023-02-07', 'pnl': np.float64(-10182.3), 'ret': np.float64(-0.1373)}
-{'code': '002167', 'entry': '2023-02-08', 'exit': '2023-03-03', 'pnl': np.float64(-1415.48), 'ret': np.float64(-0.0458)}
-{'code': '603042', 'entry': '2023-03-06', 'exit': '2023-03-21', 'pnl': np.float64(-3821.47), 'ret': np.float64(-0.132)}
-期末持仓 {'code': '600228', 'shares': 100, 'cost_total': np.float64(30224.04220836), 'buy_date': datetime.date(2023, 3, 22), 'entry': datetime.date(2023, 3, 22), 'brk': 11.0, 'proceeds': np.float64(31133.90240251), 'last': 8.58}
+{'code': '002762', 'entry': '2023-01-18', 'exit': '2023-02-07', 'pnl': np.float64(-9847.52), 'ret': np.float64(-0.1328)}
+{'code': '002167', 'entry': '2023-02-08', 'exit': '2023-03-03', 'pnl': np.float64(-1475.98), 'ret': np.float64(-0.0464)}
+{'code': '603042', 'entry': '2023-03-06', 'exit': '2023-03-21', 'pnl': np.float64(-3743.59), 'ret': np.float64(-0.1293)}
+{'code': '600228', 'entry': '2023-03-22', 'exit': '2023-04-11', 'pnl': np.float64(2204.9), 'ret': np.float64(0.073)}
+{'code': '603163', 'entry': '2023-04-12', 'exit': '2023-04-28', 'pnl': np.float64(1188.94), 'ret': np.float64(0.0369)}
+{'code': '600072', 'entry': '2023-05-04', 'exit': '2023-05-24', 'pnl': np.float64(3692.47), 'ret': np.float64(0.1177)}
+{'code': '605011', 'entry': '2023-05-26', 'exit': '2023-06-09', 'pnl': np.float64(-1070.9), 'ret': np.float64(-0.0317)}
+{'code': '600822', 'entry': '2023-06-12', 'exit': '2023-06-26', 'pnl': np.float64(-1433.77), 'ret': np.float64(-0.0432)}
+{'code': '002527', 'entry': '2023-06-27', 'exit': '2023-07-14', 'pnl': np.float64(-3936.64), 'ret': np.float64(-0.1305)}
+{'code': '002877', 'entry': '2023-07-17', 'exit': '2023-07-28', 'pnl': np.float64(1118.47), 'ret': np.float64(0.0409)}
+{'code': '000656', 'entry': '2023-07-31', 'exit': '2023-08-21', 'pnl': np.float64(-6654.46), 'ret': np.float64(-0.1053)}
+{'code': '601022', 'entry': '2023-08-22', 'exit': '2023-08-28', 'pnl': np.float64(-2284.07), 'ret': np.float64(-0.0838)}
+{'code': '600257', 'entry': '2023-08-29', 'exit': '2023-09-11', 'pnl': np.float64(-5570.97), 'ret': np.float64(-0.1995)}
+{'code': '002855', 'entry': '2023-09-12', 'exit': '2023-10-24', 'pnl': np.float64(19373.26), 'ret': np.float64(0.7651)}
+{'code': '600520', 'entry': '2023-10-25', 'exit': '2023-11-30', 'pnl': np.float64(1414.91), 'ret': np.float64(0.0484)}
+{'code': '603536', 'entry': '2023-12-01', 'exit': '2023-12-21', 'pnl': np.float64(3851.99), 'ret': np.float64(0.1139)}
+{'code': '002888', 'entry': '2023-12-22', 'exit': '2024-01-11', 'pnl': np.float64(-3708.91), 'ret': np.float64(-0.1076)}
+{'code': '603333', 'entry': '2024-01-12', 'exit': '2024-01-22', 'pnl': np.float64(-7797.4), 'ret': np.float64(-0.2294)}
+{'code': '000017', 'entry': '2024-01-23', 'exit': '2024-02-19', 'pnl': np.float64(-99.28), 'ret': np.float64(-0.0032)}
+{'code': '000988', 'entry': '2024-02-20', 'exit': '2024-03-08', 'pnl': np.float64(1701.38), 'ret': np.float64(0.0582)}
+{'code': '001209', 'entry': '2024-03-11', 'exit': '2024-03-28', 'pnl': np.float64(-3946.04), 'ret': np.float64(-0.1302)}
+{'code': '603389', 'entry': '2024-03-29', 'exit': '2024-04-08', 'pnl': np.float64(-7997.22), 'ret': np.float64(-0.276)}
+{'code': '000737', 'entry': '2024-04-09', 'exit': '2024-05-06', 'pnl': np.float64(-4286.52), 'ret': np.float64(-0.1628)}
+{'code': '600727', 'entry': '2024-05-07', 'exit': '2024-05-24', 'pnl': np.float64(-993.6), 'ret': np.float64(-0.0417)}
+{'code': '000702', 'entry': '2024-05-27', 'exit': '2024-05-31', 'pnl': np.float64(-5753.98), 'ret': np.float64(-0.2322)}
+{'code': '600501', 'entry': '2024-06-03', 'exit': '2024-06-21', 'pnl': np.float64(-3833.01), 'ret': np.float64(-0.1691)}
+{'code': '002869', 'entry': '2024-06-24', 'exit': '2024-07-05', 'pnl': np.float64(-2120.24), 'ret': np.float64(-0.1151)}
+{'code': '000679', 'entry': '2024-07-08', 'exit': '2024-07-16', 'pnl': np.float64(-1878.61), 'ret': np.float64(-0.102)}
+{'code': '600611', 'entry': '2024-07-17', 'exit': '2024-08-19', 'pnl': np.float64(30346.65), 'ret': np.float64(0.7805)}
+{'code': '001298', 'entry': '2024-08-20', 'exit': '2024-09-12', 'pnl': np.float64(-1318.49), 'ret': np.float64(-0.0454)}
+{'code': '000158', 'entry': '2024-09-13', 'exit': '2024-11-18', 'pnl': np.float64(63991.68), 'ret': np.float64(2.1624)}
+{'code': '002402', 'entry': '2024-11-19', 'exit': '2024-12-12', 'pnl': np.float64(-249.83), 'ret': np.float64(-0.0051)}
+{'code': '002593', 'entry': '2024-12-13', 'exit': '2024-12-23', 'pnl': np.float64(-19420.23), 'ret': np.float64(-0.3415)}
+{'code': '000880', 'entry': '2024-12-25', 'exit': '2025-02-06', 'pnl': np.float64(6808.85), 'ret': np.float64(0.1408)}
+{'code': '002896', 'entry': '2025-02-07', 'exit': '2025-03-04', 'pnl': np.float64(2408.77), 'ret': np.float64(0.0508)}
+{'code': '605066', 'entry': '2025-03-05', 'exit': '2025-03-24', 'pnl': np.float64(-8612.36), 'ret': np.float64(-0.1629)}
+{'code': '002724', 'entry': '2025-03-25', 'exit': '2025-03-31', 'pnl': np.float64(-9761.99), 'ret': np.float64(-0.2134)}
+{'code': '603690', 'entry': '2025-04-01', 'exit': '2025-04-17', 'pnl': np.float64(-2632.85), 'ret': np.float64(-0.0627)}
+{'code': '002165', 'entry': '2025-04-21', 'exit': '2025-05-13', 'pnl': np.float64(-3291.38), 'ret': np.float64(-0.0771)}
+{'code': '002809', 'entry': '2025-05-14', 'exit': '2025-05-29', 'pnl': np.float64(-6764.61), 'ret': np.float64(-0.1565)}
+{'code': '002735', 'entry': '2025-05-30', 'exit': '2025-06-12', 'pnl': np.float64(-4953.71), 'ret': np.float64(-0.1398)}
+{'code': '002940', 'entry': '2025-06-13', 'exit': '2025-07-31', 'pnl': np.float64(12670.13), 'ret': np.float64(0.349)}
+{'code': '603280', 'entry': '2025-08-01', 'exit': '2025-08-19', 'pnl': np.float64(549.04), 'ret': np.float64(0.0151)}
+{'code': '002298', 'entry': '2025-08-20', 'exit': '2025-09-04', 'pnl': np.float64(-7661.13), 'ret': np.float64(-0.1773)}
+{'code': '002269', 'entry': '2025-09-05', 'exit': '2025-09-24', 'pnl': np.float64(-682.9), 'ret': np.float64(-0.0174)}
+{'code': '002549', 'entry': '2025-09-25', 'exit': '2025-10-24', 'pnl': np.float64(-1174.69), 'ret': np.float64(-0.0312)}
+{'code': '002278', 'entry': '2025-10-27', 'exit': '2025-11-11', 'pnl': np.float64(-1115.26), 'ret': np.float64(-0.0319)}
+{'code': '002451', 'entry': '2025-11-12', 'exit': '2025-11-25', 'pnl': np.float64(-5605.82), 'ret': np.float64(-0.1435)}
+{'code': '002474', 'entry': '2025-11-26', 'exit': '2025-12-05', 'pnl': np.float64(-6178.73), 'ret': np.float64(-0.182)}
+{'code': '000547', 'entry': '2025-12-09', 'exit': '2026-01-19', 'pnl': np.float64(5412.33), 'ret': np.float64(0.1676)}
+{'code': '002119', 'entry': '2026-01-20', 'exit': '2026-02-11', 'pnl': np.float64(-490.11), 'ret': np.float64(-0.0142)}
+{'code': '603629', 'entry': '2026-02-12', 'exit': '2026-02-27', 'pnl': np.float64(-1920.64), 'ret': np.float64(-0.0581)}
+{'code': '600410', 'entry': '2026-03-02', 'exit': '2026-03-18', 'pnl': np.float64(-516.54), 'ret': np.float64(-0.0152)}
+{'code': '000890', 'entry': '2026-03-19', 'exit': '2026-04-14', 'pnl': np.float64(1756.4), 'ret': np.float64(0.0524)}
+{'code': '002580', 'entry': '2026-04-21', 'exit': '2026-05-18', 'pnl': np.float64(-3200.01), 'ret': np.float64(-0.107)}
+{'code': '603082', 'entry': '2026-05-20', 'exit': '2026-05-25', 'pnl': np.float64(-2717.59), 'ret': np.float64(-0.0995)}
+{'code': '000518', 'entry': '2026-05-26', 'exit': '2026-06-09', 'pnl': np.float64(-6354.34), 'ret': np.float64(-0.1958)}
+{'code': '600367', 'entry': '2026-06-10', 'exit': '2026-06-25', 'pnl': np.float64(-1306.42), 'ret': np.float64(-0.0474)}
+{'code': '002167', 'entry': '2026-06-26', 'exit': '2026-07-08', 'pnl': np.float64(-729.46), 'ret': np.float64(-0.0257)}
+{'code': '600288', 'entry': '2026-07-09', 'exit': '2026-07-20', 'pnl': np.float64(-4652.58), 'ret': np.float64(-0.1599)}
+{'code': '000722', 'entry': '2026-07-21', 'exit': '2026-07-31', 'pnl': np.float64(-4585.13), 'ret': np.float64(-0.1739)}
+{'code': '002131', 'entry': '2026-08-05', 'exit': '2026-08-19', 'pnl': np.float64(503.43), 'ret': np.float64(0.0194)}
+{'code': '603395', 'entry': '2026-08-20', 'exit': '2026-09-15', 'pnl': np.float64(-883.6), 'ret': np.float64(-0.036)}
+{'code': '000823', 'entry': '2026-09-16', 'exit': '2026-10-12', 'pnl': np.float64(-446.6), 'ret': np.float64(-0.0176)}
+{'code': '600241', 'entry': '2026-10-13', 'exit': '2026-10-26', 'pnl': np.float64(-5816.01), 'ret': np.float64(-0.2244)}
+{'code': '603278', 'entry': '2026-10-27', 'exit': '2026-11-09', 'pnl': np.float64(-3110.3), 'ret': np.float64(-0.1306)}
+{'code': '002086', 'entry': '2026-11-10', 'exit': '2026-11-20', 'pnl': np.float64(-3192.67), 'ret': np.float64(-0.1394)}
+期末持仓 {'code': '002148', 'shares': 4000, 'cost_total': np.float64(41548.303261459994), 'buy_date': datetime.date(2026, 11, 27), 'entry': datetime.date(2026, 11, 23), 'brk': 9.8, 'proceeds': 0.0, 'last': 10.66}
 ===== TA-36 成交明细
 {'date': '2023-01-04', 'code': '002875', 'side': 'buy', 'qty': 1800, 'px': np.float64(26.2062), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
 {'date': '2023-01-30', 'code': '002875', 'side': 'sell', 'qty': 1800, 'px': np.float64(17.6024), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
@@ -149,7 +508,9 @@
 {'date': '2023-02-02', 'code': '002345', 'side': 'buy', 'qty': 3700, 'px': np.float64(4.8348), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
 {'date': '2023-03-13', 'code': '002345', 'side': 'buy', 'qty': 1600, 'px': np.float64(5.4054), 'reason': '回踩不破MA20且DIF在零轴上→加仓10%', 'status': 'filled'}
 {'date': '2023-03-14', 'code': '002345', 'side': 'buy', 'qty': 500, 'px': np.float64(5.6556), 'reason': '回踩不破MA20且DIF在零轴上→加仓10%', 'status': 'filled'}
-{'date': '2023-04-28', 'code': '002345', 'side': 'sell', 'qty': 14100, 'px': np.float64(5.6044), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
+{'date': '2023-03-17', 'code': '002345', 'side': 'sell', 'qty': 100, 'px': np.float64(5.8541), 'reason': '回踩不破MA20且DIF在零轴上→加仓10%', 'status': 'filled'}
+{'date': '2023-04-18', 'code': '002345', 'side': 'sell', 'qty': 200, 'px': np.float64(6.4336), 'reason': '回踩不破MA20且DIF在零轴上→加仓10%', 'status': 'filled'}
+{'date': '2023-04-28', 'code': '002345', 'side': 'sell', 'qty': 13800, 'px': np.float64(5.6044), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
 {'date': '2023-05-04', 'code': '000065', 'side': 'buy', 'qty': 2500, 'px': np.float64(17.3774), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
 {'date': '2023-05-08', 'code': '000065', 'side': 'buy', 'qty': 1000, 'px': np.float64(19.5796), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
 {'date': '2023-05-15', 'code': '000065', 'side': 'sell', 'qty': 1800, 'px': np.float64(16.3436), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
@@ -157,23 +518,21 @@
 {'code': '002229', 'side': 'buy', 'type': 'limit', 'price': 24.05, 'qty': 1700, 'reason': '水上二次金叉+站上MA20', 'target_weight': 0.5, 'status': 'unfilled', 'note': '全天未触及限价，收盘撤销(unfilled)'}
 {'date': '2023-05-29', 'code': '603083', 'side': 'buy', 'qty': 500, 'px': np.float64(70.3002), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
 {'date': '2023-05-31', 'code': '603083', 'side': 'buy', 'qty': 300, 'px': np.float64(69.2692), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
-{'date': '2023-06-09', 'code': '603083', 'side': 'sell', 'qty': 400, 'px': np.float64(65.1348), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
-{'date': '2023-07-04', 'code': '603083', 'side': 'sell', 'qty': 400, 'px': np.float64(61.4884), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
+{'date': '2023-06-09', 'code': '603083', 'side': 'sell', 'qty': 500, 'px': np.float64(65.1348), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
+{'date': '2023-07-04', 'code': '603083', 'side': 'sell', 'qty': 300, 'px': np.float64(61.4884), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
 {'date': '2023-07-05', 'code': '002997', 'side': 'buy', 'qty': 1200, 'px': np.float64(30.7307), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
-{'date': '2023-08-03', 'code': '002997', 'side': 'buy', 'qty': 300, 'px': np.float64(37.3373), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
-{'date': '2023-08-29', 'code': '002997', 'side': 'sell', 'qty': 1500, 'px': np.float64(29.7702), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
+{'date': '2023-08-03', 'code': '002997', 'side': 'buy', 'qty': 400, 'px': np.float64(37.3373), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
+{'date': '2023-08-29', 'code': '002997', 'side': 'sell', 'qty': 1600, 'px': np.float64(29.7702), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
 {'date': '2023-08-30', 'code': '000011', 'side': 'buy', 'qty': 3200, 'px': np.float64(11.3714), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
 {'date': '2023-09-06', 'code': '000011', 'side': 'sell', 'qty': 1600, 'px': np.float64(9.7203), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
 {'date': '2023-09-14', 'code': '000011', 'side': 'sell', 'qty': 1600, 'px': np.float64(9.6603), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
 {'date': '2023-09-15', 'code': '000506', 'side': 'buy', 'qty': 6200, 'px': np.float64(5.2653), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
-{'date': '2023-09-22', 'code': '000506', 'side': 'sell', 'qty': 3200, 'px': np.float64(4.8551), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
-{'date': '2023-10-09', 'code': '000506', 'side': 'sell', 'qty': 3000, 'px': np.float64(4.6054), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
+{'date': '2023-09-22', 'code': '000506', 'side': 'sell', 'qty': 3100, 'px': np.float64(4.8551), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
+{'date': '2023-10-09', 'code': '000506', 'side': 'sell', 'qty': 3100, 'px': np.float64(4.6054), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
 {'date': '2023-10-10', 'code': '600114', 'side': 'buy', 'qty': 2700, 'px': 12.1521, 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
-{'date': '2023-10-12', 'code': '600114', 'side': 'buy', 'qty': 1000, 'px': np.float64(12.6927), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
-{'date': '2023-11-24', 'code': '600114', 'side': 'buy', 'qty': 500, 'px': np.float64(12.973), 'reason': '回踩不破MA20且DIF在零轴上→加仓10%', 'status': 'filled'}
-{'date': '2023-12-01', 'code': '600114', 'side': 'buy', 'qty': 200, 'px': np.float64(13.5035), 'reason': '回踩不破MA20且DIF在零轴上→加仓10%', 'status': 'filled'}
-{'date': '2024-01-08', 'code': '600114', 'side': 'sell', 'qty': 2300, 'px': np.float64(12.8471), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
-{'date': '2024-01-11', 'code': '600114', 'side': 'sell', 'qty': 2100, 'px': np.float64(11.7482), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
+{'date': '2023-10-12', 'code': '600114', 'side': 'buy', 'qty': 900, 'px': np.float64(12.6927), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
+{'date': '2024-01-08', 'code': '600114', 'side': 'sell', 'qty': 1800, 'px': np.float64(12.8471), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
+{'date': '2024-01-11', 'code': '600114', 'side': 'sell', 'qty': 1800, 'px': np.float64(11.7482), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
 {'date': '2024-01-12', 'code': '002150', 'side': 'buy', 'qty': 1700, 'px': np.float64(18.4384), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
 {'date': '2024-01-30', 'code': '002150', 'side': 'sell', 'qty': 1700, 'px': np.float64(14.2457), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
 {'date': '2024-01-31', 'code': '002523', 'side': 'buy', 'qty': 8600, 'px': 3.3934, 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
@@ -196,63 +555,65 @@
 {'date': '2024-08-12', 'code': '600377', 'side': 'sell', 'qty': 900, 'px': np.float64(12.1878), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
 {'date': '2024-08-20', 'code': '600377', 'side': 'buy', 'qty': 1500, 'px': np.float64(12.9629), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
 {'date': '2024-09-30', 'code': '600377', 'side': 'sell', 'qty': 2400, 'px': np.float64(12.5674), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
-{'date': '2024-10-08', 'code': '000536', 'side': 'buy', 'qty': 6600, 'px': 3.3934, 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
+{'date': '2024-10-08', 'code': '000536', 'side': 'buy', 'qty': 6700, 'px': 3.3934, 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
 {'date': '2024-10-10', 'code': '000536', 'side': 'buy', 'qty': 1900, 'px': np.float64(4.014), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
 {'date': '2024-11-20', 'code': '000536', 'side': 'buy', 'qty': 800, 'px': np.float64(6.0961), 'reason': '回踩不破MA20且DIF在零轴上→加仓10%', 'status': 'filled'}
+{'date': '2024-11-21', 'code': '000536', 'side': 'sell', 'qty': 100, 'px': np.float64(6.2338), 'reason': '回踩不破MA20且DIF在零轴上→加仓10%', 'status': 'filled'}
 {'date': '2024-12-20', 'code': '000536', 'side': 'sell', 'qty': 9300, 'px': np.float64(5.4246), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
 {'date': '2024-12-23', 'code': '002045', 'side': 'buy', 'qty': 1300, 'px': np.float64(22.9229), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
 {'date': '2025-01-13', 'code': '002045', 'side': 'sell', 'qty': 1300, 'px': np.float64(16.2437), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
 {'date': '2025-01-14', 'code': '603667', 'side': 'buy', 'qty': 800, 'px': np.float64(31.7918), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
 {'code': '603667', 'side': 'buy', 'type': 'limit', 'price': 38.51, 'qty': 200, 'reason': '柱由负转正且连续3日放大→加至70%', 'target_weight': 0.7, 'div': False, 'status': 'unfilled', 'note': '全天未触及限价，收盘撤销(unfilled)'}
-{'date': '2025-03-04', 'code': '603667', 'side': 'sell', 'qty': 400, 'px': np.float64(43.0069), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
-{'date': '2025-03-27', 'code': '603667', 'side': 'sell', 'qty': 400, 'px': np.float64(40.8191), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
-{'date': '2025-03-28', 'code': '002773', 'side': 'buy', 'qty': 1200, 'px': np.float64(22.7527), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
+{'date': '2025-03-04', 'code': '603667', 'side': 'sell', 'qty': 500, 'px': np.float64(43.0069), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
+{'date': '2025-03-27', 'code': '603667', 'side': 'sell', 'qty': 300, 'px': np.float64(40.8191), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
+{'date': '2025-03-28', 'code': '002773', 'side': 'buy', 'qty': 1300, 'px': np.float64(22.7527), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
 {'date': '2025-04-01', 'code': '002773', 'side': 'buy', 'qty': 500, 'px': np.float64(23.6837), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
-{'date': '2025-07-07', 'code': '002773', 'side': 'buy', 'qty': 200, 'px': np.float64(29.3193), 'reason': '回踩不破MA20且DIF在零轴上→加仓10%', 'status': 'filled'}
-{'date': '2025-07-08', 'code': '002773', 'side': 'buy', 'qty': 100, 'px': np.float64(28.8989), 'reason': '回踩不破MA20且DIF在零轴上→加仓10%', 'status': 'filled'}
+{'date': '2025-04-29', 'code': '002773', 'side': 'buy', 'qty': 200, 'px': np.float64(26.6666), 'reason': '回踩不破MA20且DIF在零轴上→加仓10%', 'status': 'filled'}
+{'date': '2025-05-08', 'code': '002773', 'side': 'buy', 'qty': 100, 'px': np.float64(25.8358), 'reason': '回踩不破MA20且DIF在零轴上→加仓10%', 'status': 'filled'}
 {'date': '2025-08-21', 'code': '002773', 'side': 'sell', 'qty': 100, 'px': np.float64(42.5174), 'reason': '回踩不破MA20且DIF在零轴上→加仓10%', 'status': 'filled'}
-{'date': '2025-09-10', 'code': '002773', 'side': 'sell', 'qty': 1900, 'px': np.float64(37.6124), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
+{'date': '2025-09-10', 'code': '002773', 'side': 'sell', 'qty': 2000, 'px': np.float64(37.6124), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
 {'date': '2025-09-11', 'code': '603127', 'side': 'buy', 'qty': 1200, 'px': np.float64(33.8038), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
 {'date': '2025-09-15', 'code': '603127', 'side': 'buy', 'qty': 500, 'px': np.float64(38.5185), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
 {'date': '2025-09-25', 'code': '603127', 'side': 'sell', 'qty': 900, 'px': np.float64(37.0429), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
 {'date': '2025-10-15', 'code': '603127', 'side': 'sell', 'qty': 800, 'px': np.float64(31.7282), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
-{'date': '2025-10-16', 'code': '000833', 'side': 'buy', 'qty': 2800, 'px': np.float64(14.6646), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
-{'date': '2025-12-19', 'code': '000833', 'side': 'sell', 'qty': 2800, 'px': np.float64(18.0819), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
-{'date': '2025-12-22', 'code': '002297', 'side': 'buy', 'qty': 4500, 'px': np.float64(10.4805), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
+{'date': '2025-10-16', 'code': '000833', 'side': 'buy', 'qty': 3000, 'px': np.float64(14.6646), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
+{'date': '2025-12-19', 'code': '000833', 'side': 'sell', 'qty': 3000, 'px': np.float64(18.0819), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
+{'date': '2025-12-22', 'code': '002297', 'side': 'buy', 'qty': 4600, 'px': np.float64(10.4805), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
 {'date': '2026-02-12', 'code': '002297', 'side': 'sell', 'qty': 2300, 'px': np.float64(12.7173), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
-{'date': '2026-02-26', 'code': '002297', 'side': 'buy', 'qty': 3200, 'px': np.float64(13.7838), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
-{'date': '2026-03-04', 'code': '002297', 'side': 'sell', 'qty': 2800, 'px': np.float64(11.6483), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
-{'date': '2026-03-16', 'code': '002297', 'side': 'sell', 'qty': 2600, 'px': np.float64(11.7782), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
-{'date': '2026-03-17', 'code': '600330', 'side': 'buy', 'qty': 2500, 'px': np.float64(19.019), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
-{'date': '2026-04-01', 'code': '600330', 'side': 'sell', 'qty': 2500, 'px': np.float64(16.1938), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
-{'date': '2026-04-02', 'code': '002382', 'side': 'buy', 'qty': 5300, 'px': 8.4685, 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
-{'date': '2026-05-07', 'code': '002382', 'side': 'sell', 'qty': 5300, 'px': np.float64(7.2727), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
+{'date': '2026-02-26', 'code': '002297', 'side': 'buy', 'qty': 3300, 'px': np.float64(13.7838), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
+{'date': '2026-03-04', 'code': '002297', 'side': 'sell', 'qty': 2900, 'px': np.float64(11.6483), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
+{'date': '2026-03-16', 'code': '002297', 'side': 'sell', 'qty': 2700, 'px': np.float64(11.7782), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
+{'date': '2026-03-17', 'code': '600330', 'side': 'buy', 'qty': 2600, 'px': np.float64(19.019), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
+{'date': '2026-04-01', 'code': '600330', 'side': 'sell', 'qty': 2600, 'px': np.float64(16.1938), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
+{'date': '2026-04-02', 'code': '002382', 'side': 'buy', 'qty': 5500, 'px': 8.4685, 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
+{'date': '2026-05-07', 'code': '002382', 'side': 'sell', 'qty': 5500, 'px': np.float64(7.2727), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
 {'date': '2026-05-08', 'code': '603897', 'side': 'buy', 'qty': 700, 'px': np.float64(55.5155), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
 {'date': '2026-06-04', 'code': '603897', 'side': 'sell', 'qty': 700, 'px': np.float64(44.5954), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
 {'date': '2026-06-05', 'code': '601208', 'side': 'buy', 'qty': 600, 'px': np.float64(59.069), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
-{'date': '2026-06-12', 'code': '601208', 'side': 'buy', 'qty': 200, 'px': np.float64(62.1421), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
-{'date': '2026-07-14', 'code': '601208', 'side': 'sell', 'qty': 800, 'px': np.float64(49.2807), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
+{'date': '2026-06-12', 'code': '601208', 'side': 'buy', 'qty': 300, 'px': np.float64(62.1421), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
+{'date': '2026-07-02', 'code': '601208', 'side': 'buy', 'qty': 100, 'px': np.float64(63.9138), 'reason': '回踩不破MA20且DIF在零轴上→加仓10%', 'status': 'filled'}
+{'date': '2026-07-14', 'code': '601208', 'side': 'sell', 'qty': 1000, 'px': np.float64(49.2807), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
 {'date': '2026-07-15', 'code': '002156', 'side': 'buy', 'qty': 400, 'px': 79.5094, 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
 {'date': '2026-07-20', 'code': '002156', 'side': 'sell', 'qty': 300, 'px': np.float64(69.95), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
 {'date': '2026-07-29', 'code': '002156', 'side': 'sell', 'qty': 100, 'px': np.float64(65.8141), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
 {'date': '2026-07-30', 'code': '002141', 'side': 'buy', 'qty': 4900, 'px': np.float64(6.4064), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
 {'date': '2026-07-31', 'code': '002141', 'side': 'sell', 'qty': 2500, 'px': np.float64(5.8142), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
-{'date': '2026-08-13', 'code': '002141', 'side': 'buy', 'qty': 3800, 'px': np.float64(6.997), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
+{'date': '2026-08-13', 'code': '002141', 'side': 'buy', 'qty': 3900, 'px': np.float64(6.997), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
 {'date': '2026-09-29', 'code': '002141', 'side': 'sell', 'qty': 3200, 'px': np.float64(6.2438), 'reason': '顶背离成立且DIF下穿DEA→减半', 'status': 'filled'}
-{'date': '2026-10-12', 'code': '002141', 'side': 'sell', 'qty': 3000, 'px': np.float64(5.5944), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
+{'date': '2026-10-12', 'code': '002141', 'side': 'sell', 'qty': 3100, 'px': np.float64(5.5944), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
 {'date': '2026-10-13', 'code': '002264', 'side': 'buy', 'qty': 3400, 'px': np.float64(8.3083), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
 {'date': '2026-10-26', 'code': '002264', 'side': 'sell', 'qty': 3400, 'px': np.float64(6.3337), 'reason': 'DIF跌破零轴→清仓', 'status': 'filled'}
 {'date': '2026-10-27', 'code': '601595', 'side': 'buy', 'qty': 800, 'px': np.float64(28.9089), 'reason': '水上二次金叉+站上MA20', 'status': 'filled'}
 {'date': '2026-11-09', 'code': '601595', 'side': 'buy', 'qty': 200, 'px': np.float64(36.026), 'reason': '柱由负转正且连续3日放大→加至70%', 'status': 'filled'}
 ===== TA-36 回合
 {'code': '002875', 'entry': '2023-01-04', 'exit': '2023-01-30', 'pnl': np.float64(-15523.18), 'ret': np.float64(-0.329)}
-{'code': '002345', 'entry': '2023-01-31', 'exit': '2023-04-28', 'pnl': np.float64(8943.06), 'ret': np.float64(0.1277)}
+{'code': '002345', 'entry': '2023-01-31', 'exit': '2023-04-28', 'pnl': np.float64(9124.19), 'ret': np.float64(0.1303)}
 {'code': '000065', 'entry': '2023-05-04', 'exit': '2023-05-25', 'pnl': np.float64(-9698.46), 'ret': np.float64(-0.1538)}
-{'code': '603083', 'entry': '2023-05-29', 'exit': '2023-07-04', 'pnl': np.float64(-5334.61), 'ret': np.float64(-0.0954)}
-{'code': '002997', 'entry': '2023-07-05', 'exit': '2023-08-29', 'pnl': np.float64(-3471.37), 'ret': np.float64(-0.0722)}
+{'code': '603083', 'entry': '2023-05-29', 'exit': '2023-07-04', 'pnl': np.float64(-4970.64), 'ret': np.float64(-0.0888)}
+{'code': '002997', 'entry': '2023-07-05', 'exit': '2023-08-29', 'pnl': np.float64(-4230.38), 'ret': np.float64(-0.0816)}
 {'code': '000011', 'entry': '2023-08-30', 'exit': '2023-09-14', 'pnl': np.float64(-5414.67), 'ret': np.float64(-0.1488)}
-{'code': '000506', 'entry': '2023-09-15', 'exit': '2023-10-09', 'pnl': np.float64(-3325.45), 'ret': np.float64(-0.1018)}
-{'code': '600114', 'entry': '2023-10-10', 'exit': '2024-01-11', 'pnl': np.float64(-535.87), 'ret': np.float64(-0.0098)}
+{'code': '000506', 'entry': '2023-09-15', 'exit': '2023-10-09', 'pnl': np.float64(-3350.41), 'ret': np.float64(-0.1026)}
+{'code': '600114', 'entry': '2023-10-10', 'exit': '2024-01-11', 'pnl': np.float64(-9.8), 'ret': np.float64(-0.0002)}
 {'code': '002150', 'entry': '2024-01-12', 'exit': '2024-01-30', 'pnl': np.float64(-7154.11), 'ret': np.float64(-0.2282)}
 {'code': '002523', 'entry': '2024-01-31', 'exit': '2024-02-08', 'pnl': np.float64(-10609.04), 'ret': np.float64(-0.2592)}
 {'code': '601101', 'entry': '2024-02-19', 'exit': '2024-03-28', 'pnl': np.float64(60.73), 'ret': np.float64(0.0019)}
@@ -260,18 +621,18 @@
 {'code': '603507', 'entry': '2024-06-20', 'exit': '2024-07-05', 'pnl': np.float64(-3657.88), 'ret': np.float64(-0.1448)}
 {'code': '603328', 'entry': '2024-07-10', 'exit': '2024-07-29', 'pnl': np.float64(-3519.85), 'ret': np.float64(-0.1071)}
 {'code': '600377', 'entry': '2024-07-31', 'exit': '2024-09-30', 'pnl': np.float64(-15.58), 'ret': np.float64(-0.0004)}
-{'code': '000536', 'entry': '2024-10-08', 'exit': '2024-12-20', 'pnl': np.float64(15494.35), 'ret': np.float64(0.4438)}
+{'code': '000536', 'entry': '2024-10-08', 'exit': '2024-12-20', 'pnl': np.float64(15772.98), 'ret': np.float64(0.4474)}
 {'code': '002045', 'entry': '2024-12-23', 'exit': '2025-01-13', 'pnl': np.float64(-8706.7), 'ret': np.float64(-0.2921)}
-{'code': '603667', 'entry': '2025-01-14', 'exit': '2025-03-27', 'pnl': np.float64(8063.31), 'ret': np.float64(0.317)}
-{'code': '002773', 'entry': '2025-03-28', 'exit': '2025-09-10', 'pnl': np.float64(27732.57), 'ret': np.float64(0.5787)}
+{'code': '603667', 'entry': '2025-01-14', 'exit': '2025-03-27', 'pnl': np.float64(8281.61), 'ret': np.float64(0.3255)}
+{'code': '002773', 'entry': '2025-03-28', 'exit': '2025-09-10', 'pnl': np.float64(30051.93), 'ret': np.float64(0.6088)}
 {'code': '603127', 'entry': '2025-09-11', 'exit': '2025-10-15', 'pnl': np.float64(-1162.91), 'ret': np.float64(-0.0194)}
-{'code': '000833', 'entry': '2025-10-16', 'exit': '2025-12-19', 'pnl': np.float64(9519.15), 'ret': np.float64(0.2318)}
-{'code': '002297', 'entry': '2025-12-22', 'exit': '2026-03-16', 'pnl': np.float64(1124.22), 'ret': np.float64(0.0123)}
-{'code': '600330', 'entry': '2026-03-17', 'exit': '2026-04-01', 'pnl': np.float64(-7106.16), 'ret': np.float64(-0.1494)}
-{'code': '002382', 'entry': '2026-04-02', 'exit': '2026-05-07', 'pnl': np.float64(-6378.39), 'ret': np.float64(-0.1421)}
+{'code': '000833', 'entry': '2025-10-16', 'exit': '2025-12-19', 'pnl': np.float64(10199.08), 'ret': np.float64(0.2318)}
+{'code': '002297', 'entry': '2025-12-22', 'exit': '2026-03-16', 'pnl': np.float64(1038.04), 'ret': np.float64(0.0111)}
+{'code': '600330', 'entry': '2026-03-17', 'exit': '2026-04-01', 'pnl': np.float64(-7390.4), 'ret': np.float64(-0.1494)}
+{'code': '002382', 'entry': '2026-04-02', 'exit': '2026-05-07', 'pnl': np.float64(-6619.08), 'ret': np.float64(-0.1421)}
 {'code': '603897', 'entry': '2026-05-08', 'exit': '2026-06-04', 'pnl': np.float64(-7677.9), 'ret': np.float64(-0.1975)}
-{'code': '601208', 'entry': '2026-06-05', 'exit': '2026-07-14', 'pnl': np.float64(-8489.59), 'ret': np.float64(-0.1773)}
+{'code': '601208', 'entry': '2026-06-05', 'exit': '2026-07-14', 'pnl': np.float64(-11251.66), 'ret': np.float64(-0.186)}
 {'code': '002156', 'entry': '2026-07-15', 'exit': '2026-07-29', 'pnl': np.float64(-4269.94), 'ret': np.float64(-0.1342)}
-{'code': '002141', 'entry': '2026-07-30', 'exit': '2026-10-12', 'pnl': np.float64(-6737.51), 'ret': np.float64(-0.1162)}
+{'code': '002141', 'entry': '2026-07-30', 'exit': '2026-10-12', 'pnl': np.float64(-6878.24), 'ret': np.float64(-0.1172)}
 {'code': '002264', 'entry': '2026-10-13', 'exit': '2026-10-26', 'pnl': np.float64(-6737.49), 'ret': np.float64(-0.2384)}
 期末持仓 {'code': '601595', 'shares': 1000, 'cost_total': np.float64(30343.387099019994), 'buy_date': datetime.date(2026, 11, 9), 'entry': datetime.date(2026, 10, 27), 'brk': None, 'proceeds': 0.0, 'last': 31.16}

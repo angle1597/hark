@@ -2,68 +2,68 @@
   "period": "2023-01-03~2026-11-27",
   "initial_capital": 100000,
   "universe_size": 3063,
-  "runtime_seconds": 343,
+  "runtime_seconds": 377,
   "strategies": {
     "TA-23": {
-      "final_nav": 80616.46,
-      "total_return": -0.1938,
-      "annualized": -0.0541,
-      "max_drawdown": -0.2408,
-      "sharpe": -0.45,
-      "round_trips": 4,
-      "win_rate": 0.0,
-      "avg_round_return": -0.1167,
-      "fills": 21,
-      "unfilled": 0,
-      "excess_vs_hs300": -0.2389,
-      "exposure_days_pct": 0.9947,
+      "final_nav": 56574.48,
+      "total_return": -0.4343,
+      "annualized": -0.1368,
+      "max_drawdown": -0.6412,
+      "sharpe": -0.31,
+      "round_trips": 68,
+      "win_rate": 0.25,
+      "avg_round_return": -0.0127,
+      "fills": 304,
+      "unfilled": 12,
+      "excess_vs_hs300": -0.4793,
+      "exposure_days_pct": 0.9153,
       "by_year": {
         "2023": {
-          "strategy": -0.1946,
+          "strategy": -0.0881,
           "hs300": -0.1175
         },
         "2024": {
-          "strategy": -0.0021,
+          "strategy": 0.4695,
           "hs300": 0.162
         },
         "2025": {
-          "strategy": -0.0007,
+          "strategy": -0.2749,
           "hs300": 0.2119
         },
         "2026": {
-          "strategy": 0.0036,
+          "strategy": -0.402,
           "hs300": -0.1388
         }
       }
     },
     "TA-36": {
-      "final_nav": 50717.09,
-      "total_return": -0.4928,
-      "annualized": -0.1608,
-      "max_drawdown": -0.6231,
-      "sharpe": -0.22,
+      "final_nav": 50986.58,
+      "total_return": -0.4901,
+      "annualized": -0.1596,
+      "max_drawdown": -0.6203,
+      "sharpe": -0.21,
       "round_trips": 29,
       "win_rate": 0.2759,
-      "avg_round_return": -0.0444,
-      "fills": 99,
+      "avg_round_return": -0.0431,
+      "fills": 101,
       "unfilled": 2,
-      "excess_vs_hs300": -0.5379,
+      "excess_vs_hs300": -0.5352,
       "exposure_days_pct": 0.964,
       "by_year": {
         "2023": {
-          "strategy": -0.2434,
+          "strategy": -0.2579,
           "hs300": -0.1175
         },
         "2024": {
-          "strategy": -0.2192,
+          "strategy": -0.1963,
           "hs300": 0.162
         },
         "2025": {
-          "strategy": 0.7229,
+          "strategy": 0.772,
           "hs300": 0.2119
         },
         "2026": {
-          "strategy": -0.5114,
+          "strategy": -0.5269,
           "hs300": -0.1388
         }
       }
