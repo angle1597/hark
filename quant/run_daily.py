@@ -203,7 +203,7 @@ def main():
     else:
         reg = "range"
     mv23 = {"regime": reg, "confidence": 0.5,
-            "note": f"主板(成交额≥1亿)主力净流入：T-1 {mk_net1/1e8:.0f}亿、5日 {mk_net5/1e8:.0f}亿；沪深300 {'在' if hs300>ma20i else '低于'}MA20"}
+            "note": f"主板(成交额≥1亿)主力净流入：T-1 {mk_net1/1e8:.0f}亿、5日 {mk_net5/1e8:.0f}亿；沪深300 {'站上' if hs300>ma20i else '跌破'}MA20"}
 
     # ---------------- 信号 ----------------
     out = {}
