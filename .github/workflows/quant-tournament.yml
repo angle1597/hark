@@ -1,0 +1,24 @@
+name: quant-tournament
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: {group: quant-tournament, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q -U akshare pandas requests numpy
+      - name: tournament
+        env: {TZ: Asia/Shanghai, TQDM_DISABLE: "1", PYTHONUNBUFFERED: "1"}
+        run: python quant/tournament/run.py 2>&1 | tee quant/tournament/run.log
+      - name: commit
+        if: always()
+        run: |
+          git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+          git add quant/tournament && git commit -qm "quant: 锦标赛结果" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
