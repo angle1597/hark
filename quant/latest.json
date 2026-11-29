@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "data_as_of": "2026-11-27",
-  "generated_at": "2026-11-30 02:00 北京",
+  "generated_at": "2026-11-30 03:34 北京",
   "disclaimer": "研究观察，不构成投资建议",
   "strategies": {
     "TA-23": {
@@ -45,8 +45,7 @@
         "002144宏达高科：单日脉冲式流入(次日即流出)→不交易"
       ],
       "data_degraded": [
-        "行业资金流排名改用同花顺口径",
-        "个股所属行业(东财)获取失败，行业资金流加仓条件跳过"
+        "行业资金流排名改用同花顺口径"
       ],
       "violations": 0,
       "candidates_top5": [
@@ -99,12 +98,65 @@
       ],
       "signal_file": "quant/signals/2026-11-30_TA-36.json",
       "one_line": "买入 002422 科伦药业 1000股，目标仓位50%"
+    },
+    "TA-40": {
+      "school": "技术因子派（反转+换手+波动，5只等权，月度）",
+      "market_view": {
+        "regime": "n/a",
+        "confidence": 0.0,
+        "note": "非月末，仅持有"
+      },
+      "orders": [],
+      "positions": [],
+      "position_now": null,
+      "positions_now": [],
+      "cash": 100000,
+      "nav": 100000.0,
+      "cum_return": 0.0,
+      "hs300_cum_return": 0.0,
+      "excess_vs_hs300": 0.0,
+      "veto_log": [
+        "非月末交易日：TA-40 只在每月最后一个交易日收盘后调仓"
+      ],
+      "data_degraded": [],
+      "violations": 0,
+      "candidates_top5": [],
+      "candidates_top5_names": [],
+      "signal_file": "quant/signals/2026-11-30_TA-40.json",
+      "one_line": "不交易；空仓",
+      "paper_start": "2026-11-30"
+    },
+    "TA-32": {
+      "school": "RRG 行业ETF轮动派（同时持1只）",
+      "market_view": {
+        "regime": "n/a",
+        "confidence": 0.0,
+        "note": "每日检查 RRG 象限"
+      },
+      "orders": [],
+      "positions": [],
+      "position_now": null,
+      "positions_now": [],
+      "cash": 100000,
+      "nav": 100000.0,
+      "cum_return": 0.0,
+      "hs300_cum_return": 0.0,
+      "excess_vs_hs300": 0.0,
+      "veto_log": [
+        "今日无『由改善象限进入领先象限』的行业ETF→不开仓"
+      ],
+      "data_degraded": [],
+      "violations": 0,
+      "candidates_top5": [],
+      "candidates_top5_names": [],
+      "signal_file": "quant/signals/2026-11-30_TA-32.json",
+      "one_line": "不交易；空仓",
+      "paper_start": "2026-11-30"
     }
   },
   "resonance": [],
   "data_degraded": [
-    "行业资金流排名改用同花顺口径",
-    "个股所属行业(东财)获取失败，行业资金流加仓条件跳过"
+    "行业资金流排名改用同花顺口径"
   ],
   "interpretations": {
     "TA-36": [
@@ -126,7 +178,8 @@
       "一日游游资：免费源无游资席位库，跳过并标降级；机构专用席位买入占比>50%记为机构主导",
       "资金流入但价格不涨：持仓期间当日主力净流入>0 且涨跌幅≤0，连续 3 次→仓位上限降至30%",
       "单月交易>10次→强制降仓：当月不再加仓/开仓，并把持仓降到一半",
-      "多只合格时排名：资金强度由高到低（用户要求单票）"
+      "多只合格时排名：资金强度由高到低（用户要求单票）",
+      "减半后剩余不足 1 手→全部卖出（整手约束）；离场/减仓信号无论幅度一律执行"
     ],
     "common": [
       "用户要求：每个策略同一时间只持有 1 只，仓位按档案分级(TA-23 40→60→80%，TA-36 50→70→+10%，总仓≤85%)全压在这一只上；与档案『单标的≤40%/50%』冲突，按用户分级执行",
@@ -135,5 +188,5 @@
     ]
   },
   "resonance_rule": "TA-23 入场条件全部成立的候选(或持仓) ∩ TA-36 看多(DIF/DEA均在零轴上方且收盘站上MA20，或持仓)",
-  "runtime_seconds": 187
+  "runtime_seconds": 169
 }

@@ -8,9 +8,9 @@
     "note": "沪深300 DIF=-58.5、DEA=-68.9 均在零轴下方，只做减仓"
   },
   "signal": {
-    "dif": 0.4996,
-    "dea": 0.3742,
-    "hist": 0.2508,
+    "dif": 0.5,
+    "dea": 0.3748,
+    "hist": 0.2505,
     "divergence": "无顶背离",
     "above_zero": true
   },
