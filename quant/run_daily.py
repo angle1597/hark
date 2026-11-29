@@ -15,6 +15,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 import qdata as Q  # noqa
 import strategies as S  # noqa
 import broker as B  # noqa
+try:
+    import paper_new as PN  # noqa  新增纸面账户 TA-40 / TA-32（独立，失败不影响 TA-23/36）
+except Exception as _e:  # noqa
+    PN, PN_IMPORT_ERR = None, repr(_e)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
@@ -82,7 +86,13 @@ def main():
     states = {aid: load_state(aid) for aid in ("TA-23", "TA-36")}
     held = [s["position"]["code"] for s in states.values() if s["position"]]
     pend = [o["code"] for s in states.values() for o in s["pending"]]
-    codes = sorted(set(main["code6"]) | set(etf_names) | set(held) | set(pend))
+    extra = set()
+    if PN:
+        try:
+            extra = PN.extra_codes(STATE_DIR)
+        except Exception as e:  # noqa
+            print("[新账户] extra_codes 失败", e)
+    codes = sorted(set(main["code6"]) | set(etf_names) | set(held) | set(pend) | extra)
     if os.environ.get("QUANT_LIMIT"):
         codes = codes[: int(os.environ["QUANT_LIMIT"])] + list(etf_names)
     start = asof - dt.timedelta(days=CFG["hist_days"])
@@ -495,6 +505,14 @@ def main():
     both = (resonance_23 | h23) & (resonance_36 | h36)
     latest["resonance"] = [{"code": c, "name": names.get(c, "")} for c in sorted(both)]
     latest["resonance_rule"] = "TA-23 入场条件全部成立的候选(或持仓) ∩ TA-36 看多(DIF/DEA均在零轴上方且收盘站上MA20，或持仓)"
+    # ---------------- 新增纸面账户 TA-40 / TA-32（独立运行，异常只记录不中断） ----------------
+    try:
+        if PN is None:
+            raise RuntimeError(PN_IMPORT_ERR)
+        latest["strategies"].update(PN.run(hist, names, set(main["code6"]), asof, decision, hs300, STATE_DIR, SIG_DIR, DISC, now))
+    except Exception as e:  # noqa
+        import traceback; traceback.print_exc()
+        latest["new_accounts_error"] = f"{type(e).__name__}: {e}"
     latest["runtime_seconds"] = round(time.time() - t0)
     for aid, st in states.items():
         for k in ("_nav", "_mv"):
