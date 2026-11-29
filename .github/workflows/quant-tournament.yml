@@ -1,6 +1,8 @@
 name: quant-tournament
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      script: {description: "run.py 或 diag.py", default: "run.py"}
 permissions:
   contents: write
 concurrency: {group: quant-tournament, cancel-in-progress: false}
@@ -15,7 +17,7 @@ jobs:
       - run: pip install -q -U akshare pandas requests numpy
       - name: tournament
         env: {TZ: Asia/Shanghai, TQDM_DISABLE: "1", PYTHONUNBUFFERED: "1"}
-        run: python quant/tournament/run.py 2>&1 | tee quant/tournament/run.log
+        run: python quant/tournament/${{ inputs.script }} 2>&1 | tee quant/tournament/${{ inputs.script }}.log
       - name: commit
         if: always()
         run: |
