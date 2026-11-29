@@ -1,0 +1,27 @@
+name: quant-backtest
+on:
+  workflow_dispatch:
+    inputs:
+      start: {description: "开始", default: "2023-01-03"}
+      end: {description: "结束", default: "2026-11-27"}
+permissions:
+  contents: write
+concurrency: {group: quant-backtest, cancel-in-progress: false}
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q -U akshare pandas requests numpy
+      - name: backtest
+        env: {TZ: Asia/Shanghai, TQDM_DISABLE: "1"}
+        run: python quant/backtest.py --start ${{ inputs.start }} --end ${{ inputs.end }} 2>&1 | tee quant/backtest_run.log
+      - name: commit
+        if: always()
+        run: |
+          git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+          git add quant/backtest quant/backtest_run.log && git commit -qm "quant: 回测结果" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

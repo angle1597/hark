@@ -90,26 +90,52 @@ def spot_tx():
 
 
 # ---------------- 日线（腾讯，前复权） ----------------
-def kline_tx(code, start, end, adjust="qfq", sym=None):
-    sym = sym or (mkt(code) + code)
-    out = []
-    s = start
-    while s <= end:
-        e = min(end, s + dt.timedelta(days=800))
+def _tx_rows(sym, s, e, adjust):
+    """优先 proxy.finance.qq.com(newfqkline，akshare 同源)，失败再试 web.ifzq。返回 [date,o,c,h,l,vol,turn%,amount万]。"""
+    js = None
+    try:
+        url = "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get"
+        r = requests.get(url, params={"_var": "kline_day", "param": f"{sym},day,{s},{e},640,{adjust}"}, headers=UA, timeout=15)
+        t = r.text
+        js = json.loads(t[t.find("={") + 1:])["data"][sym]
+    except Exception:
         url = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get"
-        p = {"param": f"{sym},day,{s},{e},640,{adjust}"}
-        r = requests.get(url, params=p, headers=UA, timeout=15)
+        r = requests.get(url, params={"param": f"{sym},day,{s},{e},640,{adjust}"}, headers=UA, timeout=15)
         js = r.json()["data"][sym]
-        rows = js.get(adjust + "day") or js.get("day") or []
-        out += [x[:6] for x in rows]
-        s = e + dt.timedelta(days=1)
-    if not out:
-        return pd.DataFrame(columns=["date", "open", "close", "high", "low", "vol"])
-    df = pd.DataFrame(out, columns=["date", "open", "close", "high", "low", "vol"])
+    rows = js.get((adjust or "") + "day") or js.get("day") or js.get("qfqday") or []
+    out = []
+    for x in rows:
+        turn = x[7] if len(x) > 7 and not isinstance(x[7], dict) else None
+        amt = x[8] if len(x) > 8 and not isinstance(x[8], dict) else None
+        out.append([x[0], x[1], x[2], x[3], x[4], x[5], turn, amt])
+    return out
+
+
+def kline_tx(code, start, end, adjust="qfq", sym=None):
+    """前复权日线：date, open, close, high, low, vol(手), turn(小数), amount(元)。分段向前翻页直到覆盖 start。"""
+    sym = sym or (mkt(code) + code)
+    allrows, e = [], end
+    for _ in range(6):
+        rows = _tx_rows(sym, max(start, e - dt.timedelta(days=1000)), e, adjust)
+        rows = [x for x in rows if str(x[0]) <= str(e)]
+        if not rows:
+            break
+        allrows = rows + allrows
+        first = dt.date.fromisoformat(rows[0][0])
+        if first <= start or len(rows) < 600:
+            break
+        e = first - dt.timedelta(days=1)
+    cols = ["date", "open", "close", "high", "low", "vol", "turn", "amount"]
+    if not allrows:
+        return pd.DataFrame(columns=cols)
+    df = pd.DataFrame(allrows, columns=cols)
     df["date"] = pd.to_datetime(df["date"]).dt.date
-    for c in ["open", "close", "high", "low", "vol"]:
+    for c in cols[1:]:
         df[c] = pd.to_numeric(df[c], errors="coerce")
-    return df.drop_duplicates("date").sort_values("date").reset_index(drop=True)
+    df["turn"] = df["turn"] / 100
+    df["amount"] = df["amount"] * 1e4
+    df = df.drop_duplicates("date").sort_values("date")
+    return df[df["date"] >= start].reset_index(drop=True)
 
 
 def kline_many(codes, start, end, threads=12, time_budget=1500):
