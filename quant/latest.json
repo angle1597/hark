@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "data_as_of": "2026-11-27",
-  "generated_at": "2026-11-30 03:46 北京",
+  "generated_at": "2026-11-30 03:49 北京",
   "disclaimer": "研究观察，不构成投资建议",
   "strategies": {
     "TA-23": {
@@ -196,7 +196,12 @@
       "rank": 301,
       "total": 554,
       "source": "东方财富概念板块(运行时快照)",
-      "members_main": 32
+      "members_main": 32,
+      "top3": [
+        "高带宽内存 +15.44%",
+        "华为欧拉 +15.43%",
+        "光刻机 +14.76%"
+      ]
     },
     "alerts": [
       {
@@ -760,7 +765,7 @@
     "universe_note": "观察名单+短剧概念主板成份",
     "notes": [],
     "rules": "当日收盘(不复权)：|涨跌幅|≥5%、涨停/跌停、量比(当日量/前5日均量)≥2或成交额≥前5日均值2倍、换手率≥10%、近3日累计|涨跌幅|≥15%",
-    "runtime_seconds": 40
+    "runtime_seconds": 54
   },
-  "runtime_seconds": 184
+  "runtime_seconds": 247
 }
