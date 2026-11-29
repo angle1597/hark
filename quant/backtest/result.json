@@ -1,0 +1,88 @@
+{
+  "period": "2023-01-03~2026-11-27",
+  "initial_capital": 100000,
+  "universe_size": 3063,
+  "runtime_seconds": 343,
+  "strategies": {
+    "TA-23": {
+      "final_nav": 80616.46,
+      "total_return": -0.1938,
+      "annualized": -0.0541,
+      "max_drawdown": -0.2408,
+      "sharpe": -0.45,
+      "round_trips": 4,
+      "win_rate": 0.0,
+      "avg_round_return": -0.1167,
+      "fills": 21,
+      "unfilled": 0,
+      "excess_vs_hs300": -0.2389,
+      "exposure_days_pct": 0.9947,
+      "by_year": {
+        "2023": {
+          "strategy": -0.1946,
+          "hs300": -0.1175
+        },
+        "2024": {
+          "strategy": -0.0021,
+          "hs300": 0.162
+        },
+        "2025": {
+          "strategy": -0.0007,
+          "hs300": 0.2119
+        },
+        "2026": {
+          "strategy": 0.0036,
+          "hs300": -0.1388
+        }
+      }
+    },
+    "TA-36": {
+      "final_nav": 50717.09,
+      "total_return": -0.4928,
+      "annualized": -0.1608,
+      "max_drawdown": -0.6231,
+      "sharpe": -0.22,
+      "round_trips": 29,
+      "win_rate": 0.2759,
+      "avg_round_return": -0.0444,
+      "fills": 99,
+      "unfilled": 2,
+      "excess_vs_hs300": -0.5379,
+      "exposure_days_pct": 0.964,
+      "by_year": {
+        "2023": {
+          "strategy": -0.2434,
+          "hs300": -0.1175
+        },
+        "2024": {
+          "strategy": -0.2192,
+          "hs300": 0.162
+        },
+        "2025": {
+          "strategy": 0.7229,
+          "hs300": 0.2119
+        },
+        "2026": {
+          "strategy": -0.5114,
+          "hs300": -0.1388
+        }
+      }
+    }
+  },
+  "hs300": {
+    "total_return": 0.0451,
+    "annualized": 0.0114,
+    "max_drawdown": -0.248,
+    "sharpe": 0.15
+  },
+  "BM-01_510300_buy_hold": {
+    "total_return": 0.1545,
+    "annualized": 0.0378,
+    "max_drawdown": -0.2415
+  },
+  "caveats": [
+    "- 幸存者偏差：股票池用当前在市的沪深主板股票，退市股不在内；ST 按当前名称剔除。",
+    "TA-23：2023-2026 逐日主力净流入无免费历史（东财仅近100日），全程按档案降级『成交额与涨跌幅估算』：\n  估算主力净额 = 成交额 × clip(涨跌幅/10%, -1, 1)；流通市值 = 成交额 ÷ 换手率；行业资金流排名、龙虎榜全程缺失跳过。",
+    "前复权价格撮合，分红视同再投入；一字涨停买入按未成交（无封单数据）。"
+  ]
+}
