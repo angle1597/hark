@@ -3,6 +3,8 @@
 import datetime as dt
 import time
 
+import pandas as pd
+
 import qdata as Q
 
 BOARD = "短剧互动游戏"
@@ -32,12 +34,15 @@ def _board(asof):
     try:
         df = Q.retry(lambda: ak.stock_board_concept_name_em(), tries=2, wait=3, label="概念板块涨跌")
         df = df.copy()
-        df["涨跌幅"] = df["涨跌幅"].astype(float)
-        df = df.sort_values("涨跌幅", ascending=False).reset_index(drop=True)
+        df["涨跌幅"] = pd.to_numeric(df["涨跌幅"], errors="coerce")
+        key = "板块代码" if "板块代码" in df.columns else "板块名称"
+        df = df.dropna(subset=["涨跌幅"]).drop_duplicates(key)
         hit = df[df["板块名称"] == BOARD]
         if len(hit):
-            info.update(pct=round(float(hit["涨跌幅"].iloc[0]), 2), rank=int(hit.index[0]) + 1,
-                        total=len(df), source="东方财富概念板块(运行时快照)")
+            p = float(hit["涨跌幅"].iloc[0])
+            info.update(pct=round(p, 2), rank=int((df["涨跌幅"] > p).sum()) + 1,
+                        total=len(df), source="东方财富概念板块(运行时快照)",
+                        top3=[f"{r['板块名称']} {r['涨跌幅']:+.2f}%" for _, r in df.nlargest(3, "涨跌幅").iterrows()])
     except Exception as e:  # noqa
         pass
     if info["pct"] is None:
