@@ -1,0 +1,32 @@
+name: quant-daily
+on:
+  schedule:
+    - cron: "30 8 * * 1-5"   # 北京时间 16:30 周一至周五；节假日由脚本按交易日历跳过
+  workflow_dispatch:
+    inputs:
+      force: {description: "非交易日也强制运行(yes/no)", default: "yes"}
+      asof: {description: "数据截至日 YYYY-MM-DD(留空自动)", default: ""}
+permissions:
+  contents: write
+concurrency: {group: quant-daily, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -q -U akshare pandas requests
+      - name: run
+        env: {TZ: Asia/Shanghai, TQDM_DISABLE: "1"}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.force }}" = "yes" ]; then ARGS="$ARGS --force"; fi
+          if [ -n "${{ inputs.asof }}" ]; then ARGS="$ARGS --asof ${{ inputs.asof }}"; fi
+          python quant/run_daily.py $ARGS 2>&1 | tee quant/last_run.log
+      - name: commit
+        run: |
+          git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+          git add quant && git commit -qm "quant: 每日信号 $(TZ=Asia/Shanghai date +%F_%H%M)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

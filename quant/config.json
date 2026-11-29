@@ -1,0 +1,17 @@
+{
+  "initial_capital": {"TA-23": 100000, "TA-36": 100000},
+  "commission_rate": 0.00025,
+  "commission_min": 5.0,
+  "stamp_tax_sell": 0.0005,
+  "lot": 100,
+  "min_amount_yuan": 100000000,
+  "hist_days": 420,
+  "threads": 12,
+  "ta23_flow_candidates": 15,
+  "etfs": [
+    ["510300", "沪深300ETF"], ["510500", "中证500ETF"], ["510050", "上证50ETF"],
+    ["159915", "创业板ETF"], ["512100", "中证1000ETF"], ["588000", "科创50ETF"],
+    ["512880", "证券ETF"], ["512480", "半导体ETF"], ["512010", "医药ETF"], ["512690", "酒ETF"]
+  ],
+  "disclaimer": "研究观察，不构成投资建议"
+}
