@@ -513,6 +513,12 @@ def main():
     except Exception as e:  # noqa
         import traceback; traceback.print_exc()
         latest["new_accounts_error"] = f"{type(e).__name__}: {e}"
+    # ---------------- AI漫剧股票异动（独立，异常只记录 error 字段，不影响订单） ----------------
+    try:
+        import manju as MJ  # noqa
+        latest["manju_alerts"] = MJ.run(asof, spot, now)
+    except Exception as e:  # noqa
+        latest["manju_alerts"] = {"date": str(asof), "alerts": [], "error": f"{type(e).__name__}: {e}"}
     latest["runtime_seconds"] = round(time.time() - t0)
     for aid, st in states.items():
         for k in ("_nav", "_mv"):
