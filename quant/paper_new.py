@@ -1,5 +1,6 @@
 """新增两个纸面账户（2026-11-30 起，各 10 万），挂在 run_daily.py 之后独立运行，不影响 TA-23/TA-36。
-- TA-40 技术因子（5 只等权）：只在每月最后一个交易日收盘后出信号；持有排名前 5，持仓跌出前 20% 卖出；
+- TA-40 技术因子（单只，月末调仓；用户2026-11-30要求每个流派同一时间只持一只）：只在每月最后一个交易日收盘后出信号；
+  满仓持有得分第 1 名，月末第 1 名换了就卖旧买新；
   因子与市值中性化直接复用 quant/tournament/strats.py 的 ta40；股票池按 TOURNAMENT.md 接入说明收紧到上市≥250 交易日。
 - TA-32 RRG 行业 ETF 轮动（用户口径：同时只持 1 只）：复用 strats.ta32，14 只行业 ETF 对 510300；每日收盘后出信号。
 撮合/费用沿用 broker.py：买入限价 = min(收盘×1.02, 涨停价)，卖出开盘市价；结算规则与 run_daily 相同。"""
@@ -20,8 +21,8 @@ import strats as TS  # noqa
 START = dt.date(2026, 11, 30)          # 首个可执行(决策)日
 CAPITAL = 100000
 ACCTS = ("TA-40", "TA-32")
-SCHOOL = {"TA-40": "技术因子派（反转+换手+波动，5只等权，月度）", "TA-32": "RRG 行业ETF轮动派（同时持1只）"}
-MAXN = {"TA-40": 5, "TA-32": 1}
+SCHOOL = {"TA-40": "技术因子派（反转+换手+波动，单只，月末调仓）", "TA-32": "RRG 行业ETF轮动派（同时持1只）"}
+MAXN = {"TA-40": 1, "TA-32": 1}   # 每个流派同一时间只持一只（用户2026-11-30要求）
 TA32_ETFS = ["510300"] + list(TD.SECTOR_ETFS)
 
 
@@ -173,36 +174,32 @@ def _ta40(st, hist, names, stock_codes, asof, month_end, nav, veto):
     if n < 50:
         veto.append(f"TA-40 有效截面仅 {n} 只(<50)，本月不调仓")
         return orders, cands, {}
-    rk = row.rank(ascending=False)
-    thr = 0.20 * n
-    sig = {"universe_n": n, "exit_rank_threshold": round(thr, 1)}
+    rk = row.rank(ascending=False, method="first")
+    top1 = rk.idxmin()
+    sig = {"universe_n": n, "top1": top1, "top1_name": names.get(top1, ""), "top1_rank": 1}
+    cands = list(rk.sort_values().index[:5])
     selling = {o["code"] for o in orders}
     for c, p in held.items():
-        if c in selling:
+        if c in selling or c == top1:
             continue
+        df = hist.get(c)
+        last = float(df["close"].iloc[-1]) if df is not None else p.get("last", p["cost"])
         r = rk.get(c, np.nan)
-        if not (np.isfinite(r) and r <= thr):
-            df = hist.get(c)
-            last = float(df["close"].iloc[-1]) if df is not None else p.get("last", p["cost"])
-            why = f"月末排名{int(r)}/{n}，跌出前20%→清仓" if np.isfinite(r) else "月末不在股票池(成交额<1亿/停牌/上市<250日)→清仓"
-            orders.append(_sell_order(c, p, last, why)); selling.add(c)
-    top = rk[rk <= MAXN["TA-40"]].sort_values()
-    cands = list(top.index)
-    free = MAXN["TA-40"] - (len(held) - len(selling))
+        why = (f"月末排名{int(r)}/{n}，第1名已换成{names.get(top1, top1)}→卖旧换新" if np.isfinite(r)
+               else "月末不在股票池(成交额<1亿/停牌/上市<250日)→清仓")
+        orders.append(_sell_order(c, p, last, why)); selling.add(c)
+    if top1 in held and top1 not in selling:
+        veto.append(f"{names.get(top1, '')} 仍是第1名→继续持有")
+        return orders, cands, sig
     cash_avail = st["cash"] + sum(held[o["code"]]["shares"] * held[o["code"]].get("last", 0) * (1 - B.slip(o["code"]) - 0.0011)
                                   for o in orders if o["side"] == "sell")
-    for c in cands:
-        if free <= 0:
-            break
-        if c in held:
-            continue
-        last = float(hist[c]["close"].iloc[-1])
-        o = _buy_order(c, names.get(c, ""), last, nav / MAXN["TA-40"], cash_avail, 1 / MAXN["TA-40"],
-                       f"月末技术因子(20日反转+低换手+低波动，市值中性)排名第{int(rk[c])}/{n}→等权买入20%")
-        if o is None:
-            veto.append(f"{names.get(c,'')}：资金不足一手→不下单"); continue
-        orders.append(o); free -= 1
-        cash_avail -= o["qty"] * o["price"] * 1.0015
+    last = float(hist[top1]["close"].iloc[-1])
+    o = _buy_order(top1, names.get(top1, ""), last, cash_avail, cash_avail, 1.0,
+                   f"月末技术因子(20日反转+低换手+低波动，市值中性)排名第1/{n}→单只满仓")
+    if o is None:
+        veto.append(f"{names.get(top1,'')}：资金不足一手→不下单")
+    else:
+        orders.append(o)
     return orders, cands, sig
 
 
