@@ -1,85 +1,85 @@
-[    28s] 面板 (4104, 3307) 日期 2010-01-04 ~ 2026-11-27
+[    26s] 面板 (4104, 3421) 日期 2010-01-04 ~ 2026-11-27
 /home/runner/work/hark/hark/quant/research2/run.py:41: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
   "universe_avg_2016": float(U.loc["2016"].sum(1).mean()), "universe_avg_2025": float(U.loc["2025"].sum(1).mean())}
-[    28s] 幸存者偏差检查 {'stocks_total': 3307, 'stocks_delisted': 113, 'delisted_ever_in_universe': 109, 'universe_avg_2016': 1078.0, 'universe_avg_2025': 1823.1810699588477, 'st_infer_recall_on_last_day': 0.021739130434782608, 'st_infer_false_pos_on_last_day': 0.018015067147068457, 'n_current_st': 138, 'nonpositive_qfq_prices_dropped': 93181}
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+[    27s] 幸存者偏差检查 {'stocks_total': 3421, 'stocks_delisted': 227, 'delisted_ever_in_universe': 224, 'universe_avg_2016': 1137.622950819672, 'universe_avg_2025': 1831.267489711934, 'st_infer_check_date': '2026-07-03', 'st_infer_recall_vs_current_ST_names': 0.39855072463768115, 'st_infer_flag_rate_on_current_nonST': 0.01473960039305601, 'n_current_st': 138, 'nonpositive_qfq_prices_dropped': 0}
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-/home/runner/work/hark/hark/quant/research2/run.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
+/home/runner/work/hark/hark/quant/research2/run.py:55: Pandas4Warning: Starting with pandas version 4.0 all arguments of std will be keyword-only.
   return df.sub(df.mean(1), axis=0).div(df.std(1), axis=0)
-[    35s] TA-40 打分完成
-[    35s] Alpha158 样本点 910391
+[    34s] TA-40 打分完成
+[    34s] Alpha158 样本点 936570
   Alpha158 窗口 5 完成，累计 42 个
   Alpha158 窗口 10 完成，累计 71 个
   Alpha158 窗口 20 完成，累计 100 个
   Alpha158 窗口 30 完成，累计 129 个
   Alpha158 窗口 60 完成，累计 158 个
-[   124s] Alpha158 特征 (910391, 158) 0.58GB
-[   125s]   LGB h=5 2013: 训练 34033 验证 12872 测试 21366 轮数 48 RankIC 0.0749
-[   126s]   LGB h=5 2014: 训练 47197 验证 20379 测试 31263 轮数 144 RankIC 0.0928
-[   127s]   LGB h=5 2015: 训练 68329 验证 28899 测试 78678 轮数 20 RankIC 0.0903
-[   129s]   LGB h=5 2016: 训练 83482 验证 72548 测试 59766 轮数 40 RankIC 0.1072
-[   134s]   LGB h=5 2017: 训练 137671 验证 57245 测试 43938 轮数 265 RankIC 0.1135
-[   141s]   LGB h=5 2018: 训练 184262 验证 42196 测试 33778 轮数 356 RankIC 0.1306
-[   147s]   LGB h=5 2019: 训练 206902 验证 32662 测试 46236 轮数 178 RankIC 0.1114
-[   151s]   LGB h=5 2020: 训练 210230 验证 44285 测试 61705 轮数 30 RankIC 0.1225
-[   155s]   LGB h=5 2021: 训练 179827 验证 59407 测试 67855 轮数 33 RankIC 0.0727
-[   158s]   LGB h=5 2022: 训练 182347 验证 64742 测试 77099 轮数 12 RankIC 0.0986
-[   165s]   LGB h=5 2023: 训练 205896 验证 74984 测试 68024 轮数 206 RankIC 0.0770
-[   169s]   LGB h=5 2024: 训练 250384 验证 65494 测试 78897 轮数 19 RankIC 0.1512
-[   174s]   LGB h=5 2025: 训练 271756 验证 75375 测试 101200 轮数 52 RankIC 0.1152
-[   180s]   LGB h=5 2026: 训练 288040 验证 97368 测试 90989 轮数 33 RankIC 0.1145
-[   181s]   LGB h=20 2013: 训练 33379 验证 11787 测试 21366 轮数 94 RankIC 0.0262
-[   181s]   LGB h=20 2014: 训练 45945 验证 19172 测试 31263 轮数 2 RankIC 0.0381
-[   182s]   LGB h=20 2015: 训练 66863 验证 25015 测试 78678 轮数 1 RankIC 0.0649
-[   184s]   LGB h=20 2016: 训练 79152 验证 66346 测试 59766 轮数 116 RankIC 0.1354
-[   187s]   LGB h=20 2017: 训练 130547 验证 53448 测试 43938 轮数 80 RankIC 0.1564
-[   192s]   LGB h=20 2018: 训练 177753 验证 40066 测试 33778 轮数 160 RankIC 0.1475
-[   197s]   LGB h=20 2019: 训练 201258 验证 30992 测试 46236 轮数 65 RankIC 0.1639
-[   202s]   LGB h=20 2020: 训练 205228 验证 41924 测试 61705 轮数 79 RankIC 0.1617
-[   205s]   LGB h=20 2021: 训练 175820 验证 56327 测试 67855 轮数 24 RankIC 0.0710
-[   209s]   LGB h=20 2022: 训练 178619 验证 60388 测试 77099 轮数 4 RankIC 0.1051
-[   214s]   LGB h=20 2023: 训练 201264 验证 70807 测试 68024 轮数 93 RankIC 0.1033
-[   219s]   LGB h=20 2024: 训练 246091 验证 61699 测试 78897 轮数 87 RankIC 0.1741
-[   224s]   LGB h=20 2025: 训练 267870 验证 69091 测试 101200 轮数 24 RankIC 0.1026
-[   229s]   LGB h=20 2026: 训练 281708 验证 91877 测试 90989 轮数 22 RankIC 0.1869
-[   229s] LightGBM 完成
-[   229s] TA-32 行业指数 12 ['sh000986', 'sh000987', 'sh000988', 'sh000989', 'sh000990', 'sh000991', 'sh000992', 'sh000993', 'sh000994', 'sh000995', 'sh000819', 'sz399393']
-[   230s] 回测 A|L10-W-strict 0.2s/次
-[   231s] 回测 A|L10-W-buf20 0.2s/次
-[   232s] 回测 A|L10-M-strict 0.1s/次
-[   232s] 回测 A|L10-M-buf20 0.1s/次
+[   132s] Alpha158 特征 (936570, 158) 0.59GB
+[   133s]   LGB h=5 2013: 训练 37087 验证 14328 测试 23330 轮数 239 RankIC 0.0834
+[   134s]   LGB h=5 2014: 训练 51748 验证 22316 测试 33718 轮数 18 RankIC 0.0918
+[   135s]   LGB h=5 2015: 训练 74889 验证 31276 测试 82810 轮数 12 RankIC 0.0828
+[   138s]   LGB h=5 2016: 训练 91087 验证 76328 测试 63073 轮数 174 RankIC 0.1183
+[   142s]   LGB h=5 2017: 训练 147440 验证 60418 测试 45314 轮数 162 RankIC 0.1228
+[   146s]   LGB h=5 2018: 训练 195841 验证 43526 测试 35082 轮数 149 RankIC 0.1370
+[   152s]   LGB h=5 2019: 训练 217886 验证 33889 测试 47977 轮数 167 RankIC 0.1093
+[   156s]   LGB h=5 2020: 训练 219993 验证 45952 测试 63300 轮数 28 RankIC 0.1188
+[   159s]   LGB h=5 2021: 训练 187354 验证 60962 测试 68949 轮数 35 RankIC 0.0831
+[   162s]   LGB h=5 2022: 训练 188255 验证 65771 测试 78536 轮数 10 RankIC 0.0920
+[   169s]   LGB h=5 2023: 训练 211535 验证 76385 测试 68922 轮数 222 RankIC 0.0692
+[   173s]   LGB h=5 2024: 训练 256220 验证 66364 测试 79016 轮数 15 RankIC 0.1452
+[   177s]   LGB h=5 2025: 训练 276746 验证 75489 测试 101694 轮数 34 RankIC 0.1012
+[   182s]   LGB h=5 2026: 训练 291552 验证 97851 测试 90635 轮数 49 RankIC 0.1182
+[   183s]   LGB h=20 2013: 训练 36406 验证 13191 测试 23330 轮数 146 RankIC 0.0437
+[   184s]   LGB h=20 2014: 训练 50478 验证 21063 测试 33718 轮数 3 RankIC 0.0567
+[   185s]   LGB h=20 2015: 训练 73474 验证 27156 测试 82810 轮数 1 RankIC 0.0250
+[   187s]   LGB h=20 2016: 训练 86671 验证 69754 测试 63073 轮数 10 RankIC 0.1417
+[   190s]   LGB h=20 2017: 训练 140012 验证 56414 测试 45314 轮数 96 RankIC 0.1638
+[   194s]   LGB h=20 2018: 训练 188978 验证 41299 测试 35082 轮数 144 RankIC 0.1687
+[   200s]   LGB h=20 2019: 训练 211890 验证 32126 测试 47977 轮数 143 RankIC 0.1530
+[   204s]   LGB h=20 2020: 训练 214629 验证 43476 测试 63300 轮数 73 RankIC 0.1534
+[   207s]   LGB h=20 2021: 训练 183095 验证 57791 测试 68949 轮数 31 RankIC 0.0741
+[   211s]   LGB h=20 2022: 训练 184341 验证 61343 测试 78536 轮数 3 RankIC 0.1009
+[   215s]   LGB h=20 2023: 训练 206804 验证 72115 测试 68922 轮数 65 RankIC 0.0931
+[   219s]   LGB h=20 2024: 训练 251826 验证 62528 测试 79016 轮数 21 RankIC 0.1456
+[   224s]   LGB h=20 2025: 训练 272810 验证 69212 测试 101694 轮数 33 RankIC 0.0871
+[   228s]   LGB h=20 2026: 训练 285202 验证 92350 测试 90635 轮数 10 RankIC 0.2006
+[   228s] LightGBM 完成
+[   228s] TA-32 行业指数 12 ['sh000986', 'sh000987', 'sh000988', 'sh000989', 'sh000990', 'sh000991', 'sh000992', 'sh000993', 'sh000994', 'sh000995', 'sh000819', 'sz399393']
+[   229s] 回测 A|L10-W-strict 0.2s/次
+[   230s] 回测 A|L10-W-buf20 0.2s/次
+[   231s] 回测 A|L10-M-strict 0.1s/次
+[   231s] 回测 A|L10-M-buf20 0.1s/次
 [   233s] 回测 A|L20-W-strict 0.2s/次
 [   234s] 回测 A|L20-W-buf20 0.2s/次
 [   234s] 回测 A|L20-M-strict 0.1s/次
@@ -88,26 +88,14 @@
 [   237s] 回测 A|L60-W-buf20 0.2s/次
 [   237s] 回测 A|L60-M-strict 0.1s/次
 [   238s] 回测 A|L60-M-buf20 0.1s/次
-/home/runner/work/hark/hark/quant/research2/engine.py:203: RuntimeWarning: invalid value encountered in scalar power
-  return {"total": v[-1] / v[0] - 1, "ann": (v[-1] / v[0]) ** (244 / max(n - 1, 1)) - 1,
-/home/runner/work/hark/hark/quant/research2/engine.py:203: RuntimeWarning: invalid value encountered in scalar power
-  return {"total": v[-1] / v[0] - 1, "ann": (v[-1] / v[0]) ** (244 / max(n - 1, 1)) - 1,
 [   239s] 回测 B|h5-W-strict 0.2s/次
 [   240s] 回测 B|h5-W-buf10 0.2s/次
-/home/runner/work/hark/hark/quant/research2/engine.py:203: RuntimeWarning: invalid value encountered in scalar power
-  return {"total": v[-1] / v[0] - 1, "ann": (v[-1] / v[0]) ** (244 / max(n - 1, 1)) - 1,
 [   240s] 回测 B|h20-M-strict 0.1s/次
 [   241s] 回测 B|h20-M-buf10 0.1s/次
 [   241s] 回测 C|n10-m5 0.0s/次
 [   241s] 回测 C|n10-m10 0.0s/次
 [   241s] 回测 C|n20-m5 0.0s/次
 [   241s] 回测 C|n20-m10 0.0s/次
-[   241s] 回测 C|n40-m5 0.0s/次
+[   242s] 回测 C|n40-m5 0.0s/次
 [   242s] 回测 C|n40-m10 0.0s/次
-/home/runner/work/hark/hark/quant/research2/engine.py:203: RuntimeWarning: invalid value encountered in scalar power
-  return {"total": v[-1] / v[0] - 1, "ann": (v[-1] / v[0]) ** (244 / max(n - 1, 1)) - 1,
-/home/runner/work/hark/hark/quant/research2/run.py:226: RuntimeWarning: invalid value encountered in scalar power
-  ex3 = ((nv.iloc[-1] / 1e5) / adj) ** (1 / yrs) - 1
-/home/runner/work/hark/hark/quant/research2/run.py:253: RuntimeWarning: invalid value encountered in scalar power
-  ex3 = ((nv.iloc[-1] / nv.iloc[0]) / adj) ** (244 / len(nv)) - 1
 [   243s] 全部完成
