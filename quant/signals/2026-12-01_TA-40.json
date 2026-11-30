@@ -4,35 +4,35 @@
   "school": "技术因子派（反转+换手+波动，单只，月末调仓）",
   "data_as_of": "2026-11-30",
   "signal": {
-    "universe_n": 1153,
-    "top1": "002482",
-    "top1_name": "广田集团",
+    "universe_n": 1821,
+    "top1": "002221",
+    "top1_name": "东华能源",
     "top1_rank": 1
   },
   "orders": [
     {
-      "code": "002482",
-      "name": "广田集团",
+      "code": "002221",
+      "name": "东华能源",
       "side": "buy",
       "type": "limit",
-      "price": 1.03,
-      "qty": 96900,
+      "price": 4.16,
+      "qty": 24000,
       "target_weight": 1.0,
-      "reason": "月末技术因子(20日反转+低换手+低波动，市值中性)排名第1/1153→单只满仓",
-      "invalid_if": "开盘价>1.03且全天未触及则撤单"
+      "reason": "月末技术因子(20日反转+低换手+低波动，市值中性)排名第1/1821→单只满仓",
+      "invalid_if": "开盘价>4.16且全天未触及则撤单"
     }
   ],
   "positions_after": [
     {
-      "code": "002482",
-      "name": "广田集团",
-      "weight": 0.9787,
-      "shares": 96900,
+      "code": "002221",
+      "name": "东华能源",
+      "weight": 0.9792,
+      "shares": 24000,
       "cost": null
     }
   ],
-  "cash_weight": 0.0213,
+  "cash_weight": 0.0208,
   "veto_log": [],
-  "one_line": "买入 广田集团 96900股",
+  "one_line": "买入 东华能源 24000股",
   "disclaimer": "研究观察，不构成投资建议"
 }

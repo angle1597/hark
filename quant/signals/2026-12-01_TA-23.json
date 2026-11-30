@@ -10,7 +10,7 @@
   "signal": {
     "net_inflow_5d": 927582100.0,
     "flow_strength": 0.06128,
-    "consecutive_days": 3,
+    "consecutive_days": 6,
     "dragon_tiger": "T-1 未上龙虎榜"
   },
   "orders": [
@@ -22,7 +22,7 @@
       "price": 28.71,
       "qty": 1300,
       "target_weight": 0.4,
-      "reason": "连续3日主力净流入、资金强度6.13%>0.5%、突破20日高点→建仓40%",
+      "reason": "连续6日主力净流入、资金强度6.13%>0.5%、突破20日高点→建仓40%",
       "invalid_if": "开盘价>28.71且全天未触及则撤单；资金强度转负且跌破MA20(22.65)即清仓；次日主力即流出视为脉冲失效"
     }
   ],
@@ -35,7 +35,9 @@
   ],
   "cash_weight": 0.6341,
   "data_degraded": true,
-  "veto_log": [],
+  "veto_log": [
+    "002642荣联科技：单日脉冲式流入(次日即流出)→不交易"
+  ],
   "self_check": {
     "data_date": "2026-11-30",
     "no_future_data": true,
