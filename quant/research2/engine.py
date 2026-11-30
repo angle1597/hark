@@ -70,19 +70,23 @@ def run_rank(P, st, k0, k1, maxn, cap=100000.0, mfilter=None):
         if not st.reb[k]:
             return
         r = st.rank_row(k)
-        thr = maxn if st.exit_pct is None else max(maxn, st.exit_pct * st.n[k])
+        nav = nav_now() if pos or cash > 0 else cap
+        budget = nav / maxn
+        order = np.argsort(np.where(np.isfinite(r), r, 1e9))[: maxn + 60]
+        # 只考虑 100 股买得起的（10 万本金下高价股买不起一手）；已持有的不受此限
+        ok = [j for j in order if np.isfinite(r[j]) and (j in pos or Cv[k, j] * 100 * 1.002 <= budget)]
+        target = ok[:maxn]
+        thr = None if st.exit_pct is None else max(maxn, st.exit_pct * st.n[k])
         for j in pos:
-            if not (np.isfinite(r[j]) and r[j] <= thr):
+            keep = (j in target) if thr is None else (np.isfinite(r[j]) and r[j] <= thr)
+            if not keep:
                 psell.add(j)
         free = maxn - (len(pos) - len(psell))
-        if free <= 0:
-            return
-        order = np.argsort(np.where(np.isfinite(r), r, 1e9))[: maxn + 10]
-        for j in order:
-            if free <= 0 or not np.isfinite(r[j]):
+        for j in ok:
+            if free <= 0:
                 break
             if j in pos:
-                if j in psell and r[j] <= maxn:
+                if j in psell and j in target:
                     psell.discard(j); free -= 1
                 continue
             pbuy.append(j); free -= 1
@@ -101,9 +105,9 @@ def run_rank(P, st, k0, k1, maxn, cap=100000.0, mfilter=None):
             if px is None:
                 continue
             sell(j, k, px); psell.discard(j)
-        # 退市：最后交易日之后仍持有 → 按最后收盘清算
+        # 退市/数据终止：最后交易日之后仍持有 → 按最后收盘清算（退市股后续三板价值按此近似，偏乐观）
         for j in list(pos):
-            if k > lastk[j] and cols[j] in delisted:
+            if k > lastk[j]:
                 kk = lastk[j]
                 sell(j, kk, Cv[kk, j]); psell.discard(j)
         for j in pbuy:
@@ -197,7 +201,7 @@ def run_sig(P, px, st, k0, k1, maxn, cap=100000.0, mfilter=None):
 
 
 def stats(nv):
-    v = nv.values.astype(float)
+    v = np.maximum(nv.values.astype(float), 1e-9)
     r = np.diff(v) / v[:-1]
     n = len(v)
     return {"total": v[-1] / v[0] - 1, "ann": (v[-1] / v[0]) ** (244 / max(n - 1, 1)) - 1,

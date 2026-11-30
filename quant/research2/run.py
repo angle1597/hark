@@ -42,8 +42,10 @@ surv = {"stocks_total": int(len(P.cols)), "stocks_delisted": int(len([c for c in
 last = P.dates[-1]
 cur_st = [c for c in P.cols if c in meta.index and "ST" in str(meta.loc[c, "name"]) and P.TS.loc[last, c]]
 cur_ok = [c for c in P.cols if c in meta.index and meta.loc[c, "status"] == "1" and "ST" not in str(meta.loc[c, "name"]) and P.TS.loc[last, c]]
-surv["st_infer_recall_on_last_day"] = float(P.ST.loc[last, cur_st].mean()) if cur_st else None
-surv["st_infer_false_pos_on_last_day"] = float(P.ST.loc[last, cur_ok].mean()) if cur_ok else None
+chk = P.dates[P.dates < pd.Timestamp("2026-07-06")][-1]
+surv["st_infer_check_date"] = str(chk.date())
+surv["st_infer_recall_vs_current_ST_names"] = float(P.ST_inf.loc[chk, cur_st].mean()) if cur_st else None
+surv["st_infer_flag_rate_on_current_nonST"] = float(P.ST_inf.loc[chk, cur_ok].mean()) if cur_ok else None
 surv["n_current_st"] = len(cur_st)
 surv["nonpositive_qfq_prices_dropped"] = P.n_bad_price
 log("幸存者偏差检查", surv)
@@ -223,7 +225,7 @@ for fam, label in families.items():
             top = sorted([x["ret"] for x in rds], reverse=True)[:3]
             adj = np.prod([1 + (t / maxn) for t in top]) if top else 1.0
             yrs = (len(nv)) / 244
-            ex3 = ((nv.iloc[-1] / 1e5) / adj) ** (1 / yrs) - 1
+            ex3 = (max(nv.iloc[-1] / 1e5 / adj, 1e-9)) ** (1 / yrs) - 1
             yr = {Y: (1 + r.loc[str(Y)]).prod() - 1 for Y in WF_YEARS}
             beat = sum(yr[Y] > yret(bench["510300买入持有"], Y) for Y in WF_YEARS)
             beat_hs = sum(yr[Y] > yret(bench["沪深300指数"], Y) for Y in WF_YEARS)
@@ -250,7 +252,7 @@ for fam, ck in DEFAULT.items():
             rds = [x for x in RND[k] if x["exit"].year >= 2016]
             top = sorted([x["ret"] for x in rds], reverse=True)[:3]
             adj = np.prod([1 + t / maxn for t in top]) if top else 1.0
-            ex3 = ((nv.iloc[-1] / nv.iloc[0]) / adj) ** (244 / len(nv)) - 1
+            ex3 = (max(nv.iloc[-1] / nv.iloc[0] / adj, 1e-9)) ** (244 / len(nv)) - 1
             yr = {Y: yret(NAV[k], Y) for Y in WF_YEARS}
             wf_rows.append({"candidate": f"[固定默认参数] {ck}{' + 大盘过滤' if filt else ''}", "maxn": maxn, "ann": s["ann"], "mdd": s["mdd"], "sharpe": s["sharpe"],
                             "total": s["total"], "rounds": len(rds), "win_rate": np.mean([x["ret"] > 0 for x in rds]) if rds else np.nan,

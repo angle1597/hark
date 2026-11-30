@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/cache/restore@v4
         id: c
-        with: {path: quant/research2/cache, key: r2-data-v2, lookup-only: true}
+        with: {path: quant/research2/cache, key: r2-data-v3, lookup-only: true}
   fetch:
     needs: check
     if: needs.check.outputs.hit != 'true' || inputs.refetch == 'true'
@@ -28,7 +28,7 @@ jobs:
       - run: pip install -q pandas pyarrow requests akshare
       - run: set -o pipefail; python quant/research2/fetch_tx.py 2>&1 | tee quant/research2/fetch.log
       - uses: actions/cache/save@v4
-        with: {path: quant/research2/cache, key: r2-data-v2}
+        with: {path: quant/research2/cache, key: r2-data-v3}
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: fetch-log, path: quant/research2/fetch.log}
@@ -43,7 +43,7 @@ jobs:
         with: {python-version: "3.11"}
       - run: pip install -q pandas pyarrow numpy lightgbm requests
       - uses: actions/cache/restore@v4
-        with: {path: quant/research2/cache, key: r2-data-v2, fail-on-cache-miss: true}
+        with: {path: quant/research2/cache, key: r2-data-v3, fail-on-cache-miss: true}
       - name: run
         run: python quant/research2/run.py 2>&1 | tee quant/research2/run.log
       - name: commit
