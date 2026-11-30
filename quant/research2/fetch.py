@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "cache")
 START, END = "2010-01-01", "2026-11-27"
 FIELDS = "date,code,open,high,low,close,preclose,volume,amount,turn,tradestatus,isST"
+BUDGET = float(os.environ.get("FETCH_BUDGET_MIN", "150")) * 60
 MAIN = ("sh.60", "sz.000", "sz.001", "sz.002", "sz.003")
 
 # 长历史行业指数（2016 年前已发布），TA-32 用指数近似行业 ETF（按 ETF 费率：免印花、滑点 0.03%）
@@ -51,7 +52,12 @@ def shard(i, n):
     codes = meta["code"].tolist()[i::n]
     print(f"shard {i}/{n}: {len(codes)} 只（全表 {len(meta)}，其中已退市 {(meta.status=='0').sum()}）", flush=True)
     parts, fail, t0 = [], [], time.time()
+    skipped = []
     for j, c in enumerate(codes):
+        if time.time() - t0 > BUDGET:
+            skipped = codes[j:]
+            print(f"  时间到，剩余 {len(skipped)} 只未拉", flush=True)
+            break
         ok = False
         for k in range(4):
             try:
@@ -71,7 +77,7 @@ def shard(i, n):
                     pass
         if not ok:
             fail.append(c)
-        if j % 50 == 0:
+        if j % 20 == 0:
             print(f"  {j}/{len(codes)} {time.time()-t0:.0f}s", flush=True)
     df = pd.concat(parts)
     for f in ["open", "high", "low", "close", "preclose", "volume", "amount", "turn"]:
@@ -81,7 +87,8 @@ def shard(i, n):
     os.makedirs(CACHE, exist_ok=True)
     df.to_parquet(os.path.join(CACHE, f"shard_{i}.parquet"))
     meta.to_csv(os.path.join(CACHE, "meta.csv"), index=False)
-    print(f"shard {i} 完成 {len(df)} 行，失败 {len(fail)}: {fail[:20]} 用时 {time.time()-t0:.0f}s", flush=True)
+    pd.Series(fail + skipped, dtype=str).to_csv(os.path.join(CACHE, f"missing_{i}.csv"), index=False)
+    print(f"shard {i} 完成 {len(df)} 行，未拉到 {len(skipped)}，失败 {len(fail)}: {fail[:20]} 用时 {time.time()-t0:.0f}s", flush=True)
 
 
 def merge():
@@ -94,7 +101,11 @@ def merge():
     metas = glob.glob(os.path.join(CACHE, "**", "meta.csv"), recursive=True)
     pd.read_csv(metas[0], dtype=str).to_csv(os.path.join(CACHE, "meta.csv"), index=False)
     print(f"个股合并 {len(fs)} 片，{df['code'].nunique()} 只，{len(df)} 行", flush=True)
-    for f in fs:
+    ms = glob.glob(os.path.join(CACHE, "**", "missing_*.csv"), recursive=True)
+    miss = pd.concat([pd.read_csv(f, dtype=str) for f in ms]) if ms else pd.DataFrame()
+    miss.to_csv(os.path.join(CACHE, "missing.csv"), index=False)
+    print(f"未拉到的股票 {len(miss)} 只", flush=True)
+    for f in fs + ms:
         os.remove(f)
     s, e = dt.date(2009, 1, 1), dt.date.fromisoformat(END)
     out = {}
