@@ -1,0 +1,29 @@
+{
+ "survivorship": {
+  "stocks_total": 3307,
+  "stocks_delisted": 113,
+  "delisted_ever_in_universe": 109,
+  "universe_avg_2016": 1078.0,
+  "universe_avg_2025": 1823.1810699588477,
+  "st_infer_recall_on_last_day": 0.021739130434782608,
+  "st_infer_false_pos_on_last_day": 0.018015067147068457,
+  "n_current_st": 138,
+  "nonpositive_qfq_prices_dropped": 93181
+ },
+ "sector_indices": [
+  "sh000986",
+  "sh000987",
+  "sh000988",
+  "sh000989",
+  "sh000990",
+  "sh000991",
+  "sh000992",
+  "sh000993",
+  "sh000994",
+  "sh000995",
+  "sh000819",
+  "sz399393"
+ ],
+ "elapsed_s": 242.69560432434082,
+ "data_end": "2026-11-27"
+}
