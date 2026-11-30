@@ -39,6 +39,13 @@ dl = set(meta.index[meta["status"] == "0"])
 surv = {"stocks_total": int(len(P.cols)), "stocks_delisted": int(len([c for c in P.cols if c in dl])),
         "delisted_ever_in_universe": int(U[[c for c in P.cols if c in dl]].any().sum()),
         "universe_avg_2016": float(U.loc["2016"].sum(1).mean()), "universe_avg_2025": float(U.loc["2025"].sum(1).mean())}
+last = P.dates[-1]
+cur_st = [c for c in P.cols if c in meta.index and "ST" in str(meta.loc[c, "name"]) and P.TS.loc[last, c]]
+cur_ok = [c for c in P.cols if c in meta.index and meta.loc[c, "status"] == "1" and "ST" not in str(meta.loc[c, "name"]) and P.TS.loc[last, c]]
+surv["st_infer_recall_on_last_day"] = float(P.ST.loc[last, cur_st].mean()) if cur_st else None
+surv["st_infer_false_pos_on_last_day"] = float(P.ST.loc[last, cur_ok].mean()) if cur_ok else None
+surv["n_current_st"] = len(cur_st)
+surv["nonpositive_qfq_prices_dropped"] = P.n_bad_price
 log("幸存者偏差检查", surv)
 
 # ---------------------------------------------------------------- a) TA-40

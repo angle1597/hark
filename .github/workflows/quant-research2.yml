@@ -15,42 +15,26 @@ jobs:
     steps:
       - uses: actions/cache/restore@v4
         id: c
-        with: {path: quant/research2/cache, key: r2-data-v1, lookup-only: true}
+        with: {path: quant/research2/cache, key: r2-data-v2, lookup-only: true}
   fetch:
     needs: check
     if: needs.check.outputs.hit != 'true' || inputs.refetch == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 200
-    strategy:
-      fail-fast: false
-      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.11"}
-      - run: pip install -q baostock pandas pyarrow
-      - env: {FETCH_BUDGET_MIN: "150"}
-        run: python quant/research2/fetch.py --shard ${{ matrix.shard }} --n 20
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: "shard-${{ matrix.shard }}", path: quant/research2/cache/, retention-days: 3}
-  merge:
-    needs: [check, fetch]
-    if: needs.check.outputs.hit != 'true' || inputs.refetch == 'true'
-    runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install -q pandas pyarrow requests akshare
-      - uses: actions/download-artifact@v4
-        with: {path: quant/research2/cache/}
-      - run: python quant/research2/fetch.py --merge
+      - run: set -o pipefail; python quant/research2/fetch_tx.py 2>&1 | tee quant/research2/fetch.log
       - uses: actions/cache/save@v4
-        with: {path: quant/research2/cache, key: r2-data-v1}
+        with: {path: quant/research2/cache, key: r2-data-v2}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: fetch-log, path: quant/research2/fetch.log}
   run:
-    needs: [check, merge]
-    if: always() && (needs.check.outputs.hit == 'true' || needs.merge.result == 'success')
+    needs: [check, fetch]
+    if: always() && (needs.check.outputs.hit == 'true' || needs.fetch.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -59,7 +43,7 @@ jobs:
         with: {python-version: "3.11"}
       - run: pip install -q pandas pyarrow numpy lightgbm requests
       - uses: actions/cache/restore@v4
-        with: {path: quant/research2/cache, key: r2-data-v1, fail-on-cache-miss: true}
+        with: {path: quant/research2/cache, key: r2-data-v2, fail-on-cache-miss: true}
       - name: run
         run: python quant/research2/run.py 2>&1 | tee quant/research2/run.log
       - name: commit

@@ -1,0 +1,136 @@
+"""第二轮数据层 v2（baostock 服务器 2026-11-30 起连不上，改用腾讯日线）。
+- 股票池：当前在市沪深主板（腾讯实时列表）∪ 已退市主板股（akshare：上交所/深交所终止上市名单、东财两网及退市，能拿到哪个用哪个）。
+- 日线：腾讯前复权（含已退市股票历史），2010-01 起，分页拉全。
+- 历史 ST：免费源无逐日 ST 标记，用涨跌停幅度推断（见 panel.py），报告中说明。
+- 指数/510300：同腾讯。输出 cache/stocks.parquet、cache/meta.csv、cache/idx.parquet。"""
+import concurrent.futures as cf
+import datetime as dt
+import os
+import sys
+import time
+
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import qdata as Q  # noqa
+from fetch import SECTOR_IDX  # noqa
+
+CACHE = os.path.join(HERE, "cache")
+S, E = dt.date(2010, 1, 1), dt.date(2026, 11, 27)
+
+
+def main6(c):
+    return c.startswith(("60", "000", "001", "002", "003"))
+
+
+def delisted_codes():
+    import akshare as ak
+    out = {}
+    tries = [
+        ("上交所终止上市", lambda: ak.stock_info_sh_delist(symbol="全部"), ["公司代码", "证券代码"], ["公司简称", "证券简称"]),
+        ("深交所终止上市", lambda: ak.stock_info_sz_delist(symbol="终止上市公司"), ["证券代码"], ["证券简称"]),
+        ("东财两网及退市", lambda: ak.stock_zh_a_stop_em(), ["代码"], ["名称"]),
+    ]
+    for nm, fn, cc, nc in tries:
+        try:
+            d = fn()
+            c = next(x for x in cc if x in d.columns)
+            n = next((x for x in nc if x in d.columns), None)
+            k = 0
+            for _, r in d.iterrows():
+                code = str(r[c]).zfill(6)
+                if main6(code):
+                    out.setdefault(code, str(r[n]) if n else ""); k += 1
+            print(f"{nm}: {len(d)} 条，主板 {k}", flush=True)
+        except Exception as e:  # noqa
+            print(f"{nm} 失败: {e}", flush=True)
+    return out
+
+
+def kline_full(code, sym=None, adjust="qfq"):
+    sym = sym or (Q.mkt(code) + code)
+    allrows, e = [], E
+    for _ in range(14):
+        rows = Q._tx_rows(sym, max(S, e - dt.timedelta(days=900)), e, adjust)
+        rows = [x for x in rows if str(x[0]) <= str(e)]
+        if not rows:
+            break
+        allrows = rows + allrows
+        first = dt.date.fromisoformat(rows[0][0])
+        if first <= S + dt.timedelta(days=7):
+            break
+        e = first - dt.timedelta(days=1)
+        if e < S:
+            break
+    cols = ["date", "open", "close", "high", "low", "vol", "turn", "amount"]
+    df = pd.DataFrame(allrows, columns=cols)
+    if not len(df):
+        return df
+    for c in cols[1:]:
+        df[c] = pd.to_numeric(df[c], errors="coerce")
+    df["turn"] = df["turn"]          # 百分数
+    df["amount"] = df["amount"] * 1e4
+    return df.drop_duplicates("date").sort_values("date")
+
+
+def main():
+    t0 = time.time()
+    spot = Q.spot_tx()
+    spot["code6"] = spot["code"].str[-6:]
+    cur = spot[spot["code6"].map(main6)]
+    names = dict(zip(cur["code6"], cur["name"].astype(str)))
+    dl = delisted_codes()
+    codes = sorted(set(names) | set(dl))
+    print(f"在市主板 {len(names)}，退市名单 {len(dl)}，合计 {len(codes)}", flush=True)
+    res, fail = {}, []
+
+    def job(c):
+        for i in range(3):
+            try:
+                return c, kline_full(c)
+            except Exception:
+                time.sleep(2 * (i + 1))
+        return c, None
+
+    with cf.ThreadPoolExecutor(16) as ex:
+        for n, (c, df) in enumerate(ex.map(job, codes)):
+            if df is None:
+                fail.append(c)
+            elif len(df):
+                df.insert(1, "code", ("sh." if c.startswith("6") else "sz.") + c)
+                res[c] = df
+            if n % 300 == 0:
+                print(f"  日线 {n}/{len(codes)} {time.time()-t0:.0f}s", flush=True)
+    df = pd.concat(res.values())
+    for f in ["open", "close", "high", "low", "vol", "turn"]:
+        df[f] = df[f].astype("float32")
+    os.makedirs(CACHE, exist_ok=True)
+    df.to_parquet(os.path.join(CACHE, "stocks.parquet"))
+    last = df.groupby("code")["date"].max()
+    meta = pd.DataFrame({"code": [("sh." if c.startswith("6") else "sz.") + c for c in codes],
+                         "name": [names.get(c, dl.get(c, "")) for c in codes],
+                         "status": ["0" if (c in dl and c not in names) else "1" for c in codes]})
+    meta["last_date"] = meta["code"].map(last)
+    meta.to_csv(os.path.join(CACHE, "meta.csv"), index=False)
+    nodata = [c for c in codes if c not in res]
+    print(f"个股 {len(res)} 只有数据（退市股有数据 {sum(1 for c in res if c in dl and c not in names)}），无数据 {len(nodata)}，失败 {len(fail)}，{len(df)} 行，{time.time()-t0:.0f}s", flush=True)
+    pd.Series(nodata, dtype=str).to_csv(os.path.join(CACHE, "missing.csv"), index=False)
+    out = {}
+    for sym in ["sh000300"] + list(SECTOR_IDX):
+        try:
+            d = kline_full("x", sym=sym, adjust="")
+            out[sym] = d.set_index("date")["close"].astype(float)
+            print(sym, SECTOR_IDX.get(sym, ""), d["date"].min(), len(d), flush=True)
+        except Exception as ex:  # noqa
+            print("指数失败", sym, ex, flush=True)
+    d = kline_full("510300")
+    out["510300"] = d.set_index("date")["close"].astype(float)
+    print("510300", d["date"].min(), len(d), flush=True)
+    idx = pd.DataFrame(out)
+    idx.index = pd.to_datetime(idx.index)
+    idx.sort_index().to_parquet(os.path.join(CACHE, "idx.parquet"))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,4 @@
-"""把 baostock 长表转成宽表（日×股），并构造后复权价。"""
+"""把腾讯前复权长表转成宽表（日×股），推断历史 ST，定义可交易股票池。"""
 import os
 
 import numpy as np
@@ -21,25 +21,29 @@ class Panel:
 
         def w(f, dtype="float32"):
             return df.pivot(index="date", columns="code", values=f).reindex(s.dates).astype(dtype)
-        s.O, s.H, s.L, s.C, s.PC = w("open"), w("high"), w("low"), w("close"), w("preclose")
+        s.C = w("close")
+        bad = s.C <= 0                                  # 前复权早期可能出现非正价格，剔除
+        s.n_bad_price = int(bad.values.sum())
+        s.C = s.C.mask(bad)
+        s.O, s.H, s.L = w("open").mask(bad), w("high").mask(bad), w("low").mask(bad)
         s.cols = list(s.C.columns)
-        s.V, s.A, s.T = w("volume"), w("amount", "float64"), w("turn")
-        s.ST = w("isST").fillna(1) > 0
-        s.TS = (w("tradestatus").fillna(0) > 0) & s.C.notna() & (s.V > 0)
+        s.V = (w("vol") * 100).mask(bad)                # 手→股
+        s.A, s.T = w("amount", "float64").mask(bad), w("turn").mask(bad)   # turn 为百分数
         del df
-        # 后复权（分红再投资）：adjC_t = adjC_{t-1} * close_t / preclose_t
-        r = (s.C / s.PC)
-        r = r.where((r > 0.2) & (r < 5)).fillna(1.0)
-        lr = np.log(r.astype("float64"))
-        listed = s.C.notna().cummax()
-        first = listed & ~listed.shift(1, fill_value=False)
-        lr = lr.mask(first | ~listed, 0.0)
-        c0 = s.C.where(first).max()                       # 上市首日（或样本首日）收盘作基准
-        s.adjC = (np.exp(lr.cumsum()) * c0).where(s.C.notna()).astype("float64")
-        s.a = (s.adjC / s.C).astype("float64")          # 当日 原始价→复权价 系数
-        s.adjO = (s.O * s.a).astype("float32")
-        s.adjH = (s.H * s.a).astype("float32")
-        s.adjL = (s.L * s.a).astype("float32")
+        s.TS = s.C.notna() & (s.V > 0) & s.O.notna()
+        # 前复权价同时作交易价与复权价（与第一轮一致）；早期价格被前复权压低，整手约束略偏松
+        s.adjC = s.C.astype("float64")
+        s.a = pd.DataFrame(1.0, index=s.dates, columns=s.cols, dtype="float32")
+        s.adjO, s.adjH, s.adjL = s.O, s.H, s.L
+        # 历史 ST 推断（免费源无逐日 ST 标记）：主板 ST 涨跌幅 5%。过去 60 个交易日内
+        # 没有任何一天涨跌幅 >5.5%，且至少一天以涨跌幅≈5% 收在最高/最低价（触及 5% 板）→ 视为 ST。
+        prev = s.C.ffill().shift(1)
+        r = s.C / prev - 1
+        n = s.C.notna().cumsum()
+        big = (r.abs() > 0.055) & (n > 5)
+        ra = r.abs()
+        hit = (ra >= 0.045) & (ra <= 0.0515) & (((r > 0) & (s.C >= s.H * 0.999)) | ((r < 0) & (s.C <= s.L * 1.001)))
+        s.ST = (big.astype("float32").rolling(60, min_periods=20).sum() == 0) & (hit.astype("float32").rolling(60, min_periods=20).sum() >= 1)
         s.k = {d: i for i, d in enumerate(s.dates)}
         s.hs = s.idx["sh000300"]
         s._u = None
