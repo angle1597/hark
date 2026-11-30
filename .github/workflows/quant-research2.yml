@@ -1,0 +1,68 @@
+name: quant-research2
+on:
+  workflow_dispatch:
+    inputs:
+      refetch: {description: "强制重拉数据 (true/false)", default: "false"}
+permissions:
+  contents: write
+concurrency: {group: quant-research2, cancel-in-progress: false}
+env: {TZ: Asia/Shanghai, PYTHONUNBUFFERED: "1"}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      hit: ${{ steps.c.outputs.cache-hit }}
+    steps:
+      - uses: actions/cache/restore@v4
+        id: c
+        with: {path: quant/research2/cache, key: r2-data-v1, lookup-only: true}
+  fetch:
+    needs: check
+    if: needs.check.outputs.hit != 'true' || inputs.refetch == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q baostock pandas pyarrow
+      - run: python quant/research2/fetch.py --shard ${{ matrix.shard }} --n 12
+      - uses: actions/upload-artifact@v4
+        with: {name: "shard-${{ matrix.shard }}", path: quant/research2/cache/, retention-days: 3}
+  merge:
+    needs: [check, fetch]
+    if: needs.check.outputs.hit != 'true' || inputs.refetch == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pandas pyarrow requests akshare
+      - uses: actions/download-artifact@v4
+        with: {path: quant/research2/cache/}
+      - run: python quant/research2/fetch.py --merge
+      - uses: actions/cache/save@v4
+        with: {path: quant/research2/cache, key: r2-data-v1}
+  run:
+    needs: [check, merge]
+    if: always() && (needs.check.outputs.hit == 'true' || needs.merge.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pandas pyarrow numpy lightgbm requests
+      - uses: actions/cache/restore@v4
+        with: {path: quant/research2/cache, key: r2-data-v1, fail-on-cache-miss: true}
+      - name: run
+        run: python quant/research2/run.py 2>&1 | tee quant/research2/run.log
+      - name: commit
+        if: always()
+        run: |
+          git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+          git add quant/research2 && git commit -qm "quant: 第二轮 walk-forward 结果" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
