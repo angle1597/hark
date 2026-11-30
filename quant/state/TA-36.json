@@ -1,9 +1,36 @@
 {
   "agent_id": "TA-36",
   "initial_capital": 100000,
-  "cash": 100000,
-  "position": null,
-  "pending": [
+  "cash": 55343.792404,
+  "position": {
+    "code": "002422",
+    "name": "科伦药业",
+    "shares": 1000,
+    "cost": 44.656207596,
+    "buy_date": "2026-11-30",
+    "entry_date": "2026-11-30",
+    "weight_stage": 0.5,
+    "breakout_level": null,
+    "last": 44.92
+  },
+  "pending": [],
+  "nav_history": [
+    {
+      "date": "2026-11-27",
+      "nav": 100000.0,
+      "nav_ratio": 1.0,
+      "hs300": 4063.06,
+      "hs300_ratio": 1.0
+    },
+    {
+      "date": "2026-11-30",
+      "nav": 100263.79,
+      "nav_ratio": 1.002638,
+      "hs300": 4114.32,
+      "hs300_ratio": 1.012616
+    }
+  ],
+  "trades": [
     {
       "code": "002422",
       "name": "科伦药业",
@@ -16,19 +43,12 @@
       "invalid_if": "开盘价>45.95且全天未触及则撤单；DIF跌破零轴即清仓；收盘跌破MA20(42.97)视为信号失效",
       "breakout_level": null,
       "exec_date": "2026-11-30",
-      "agent_id": "TA-36"
+      "agent_id": "TA-36",
+      "status": "filled",
+      "fill_price": 44.6446,
+      "fee": 11.61
     }
   ],
-  "nav_history": [
-    {
-      "date": "2026-11-27",
-      "nav": 100000.0,
-      "nav_ratio": 1.0,
-      "hs300": 4063.06,
-      "hs300_ratio": 1.0
-    }
-  ],
-  "trades": [],
   "violations": 0,
   "fuse": {
     "month_over": false

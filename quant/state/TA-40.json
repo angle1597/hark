@@ -3,10 +3,84 @@
   "initial_capital": 100000,
   "cash": 100000,
   "positions": {},
-  "pending": [],
-  "nav_history": [],
+  "pending": [
+    {
+      "code": "000928",
+      "name": "中钢国际",
+      "side": "buy",
+      "type": "limit",
+      "price": 5.28,
+      "qty": 3700,
+      "target_weight": 0.2,
+      "reason": "月末技术因子(20日反转+低换手+低波动，市值中性)排名第1/872→等权买入20%",
+      "invalid_if": "开盘价>5.28且全天未触及则撤单",
+      "exec_date": "2026-12-01",
+      "agent_id": "TA-40"
+    },
+    {
+      "code": "002482",
+      "name": "广田集团",
+      "side": "buy",
+      "type": "limit",
+      "price": 1.03,
+      "qty": 19300,
+      "target_weight": 0.2,
+      "reason": "月末技术因子(20日反转+低换手+低波动，市值中性)排名第2/872→等权买入20%",
+      "invalid_if": "开盘价>1.03且全天未触及则撤单",
+      "exec_date": "2026-12-01",
+      "agent_id": "TA-40"
+    },
+    {
+      "code": "603393",
+      "name": "新天然气",
+      "side": "buy",
+      "type": "limit",
+      "price": 20.86,
+      "qty": 900,
+      "target_weight": 0.2,
+      "reason": "月末技术因子(20日反转+低换手+低波动，市值中性)排名第3/872→等权买入20%",
+      "invalid_if": "开盘价>20.86且全天未触及则撤单",
+      "exec_date": "2026-12-01",
+      "agent_id": "TA-40"
+    },
+    {
+      "code": "000069",
+      "name": "华侨城Ａ",
+      "side": "buy",
+      "type": "limit",
+      "price": 1.46,
+      "qty": 13600,
+      "target_weight": 0.2,
+      "reason": "月末技术因子(20日反转+低换手+低波动，市值中性)排名第4/872→等权买入20%",
+      "invalid_if": "开盘价>1.46且全天未触及则撤单",
+      "exec_date": "2026-12-01",
+      "agent_id": "TA-40"
+    },
+    {
+      "code": "600351",
+      "name": "亚宝药业",
+      "side": "buy",
+      "type": "limit",
+      "price": 6.21,
+      "qty": 3200,
+      "target_weight": 0.2,
+      "reason": "月末技术因子(20日反转+低换手+低波动，市值中性)排名第5/872→等权买入20%",
+      "invalid_if": "开盘价>6.21且全天未触及则撤单",
+      "exec_date": "2026-12-01",
+      "agent_id": "TA-40"
+    }
+  ],
+  "nav_history": [
+    {
+      "date": "2026-11-30",
+      "nav": 100000.0,
+      "nav_ratio": 1.0,
+      "hs300": 4114.32,
+      "hs300_ratio": 1.0
+    }
+  ],
   "trades": [],
   "violations": 0,
-  "hs300_base": null,
+  "hs300_base": 4114.32,
   "start_date": "2026-11-30"
 }

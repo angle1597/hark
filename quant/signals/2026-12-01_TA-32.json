@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "agent_id": "TA-32",
+  "school": "RRG 行业ETF轮动派（同时持1只）",
+  "data_as_of": "2026-11-30",
+  "signal": {
+    "leading_entry": [],
+    "rs_momentum_5d": {}
+  },
+  "orders": [],
+  "positions_after": [],
+  "cash_weight": 1,
+  "veto_log": [
+    "今日无『由改善象限进入领先象限』的行业ETF→不开仓"
+  ],
+  "one_line": "不交易；空仓",
+  "disclaimer": "研究观察，不构成投资建议"
+}

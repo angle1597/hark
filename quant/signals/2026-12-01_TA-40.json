@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-01",
+  "agent_id": "TA-40",
+  "school": "技术因子派（反转+换手+波动，5只等权，月度）",
+  "data_as_of": "2026-11-30",
+  "signal": {
+    "universe_n": 872,
+    "exit_rank_threshold": 174.4
+  },
+  "orders": [
+    {
+      "code": "000928",
+      "name": "中钢国际",
+      "side": "buy",
+      "type": "limit",
+      "price": 5.28,
+      "qty": 3700,
+      "target_weight": 0.2,
+      "reason": "月末技术因子(20日反转+低换手+低波动，市值中性)排名第1/872→等权买入20%",
+      "invalid_if": "开盘价>5.28且全天未触及则撤单"
+    },
+    {
+      "code": "002482",
+      "name": "广田集团",
+      "side": "buy",
+      "type": "limit",
+      "price": 1.03,
+      "qty": 19300,
+      "target_weight": 0.2,
+      "reason": "月末技术因子(20日反转+低换手+低波动，市值中性)排名第2/872→等权买入20%",
+      "invalid_if": "开盘价>1.03且全天未触及则撤单"
+    },
+    {
+      "code": "603393",
+      "name": "新天然气",
+      "side": "buy",
+      "type": "limit",
+      "price": 20.86,
+      "qty": 900,
+      "target_weight": 0.2,
+      "reason": "月末技术因子(20日反转+低换手+低波动，市值中性)排名第3/872→等权买入20%",
+      "invalid_if": "开盘价>20.86且全天未触及则撤单"
+    },
+    {
+      "code": "000069",
+      "name": "华侨城Ａ",
+      "side": "buy",
+      "type": "limit",
+      "price": 1.46,
+      "qty": 13600,
+      "target_weight": 0.2,
+      "reason": "月末技术因子(20日反转+低换手+低波动，市值中性)排名第4/872→等权买入20%",
+      "invalid_if": "开盘价>1.46且全天未触及则撤单"
+    },
+    {
+      "code": "600351",
+      "name": "亚宝药业",
+      "side": "buy",
+      "type": "limit",
+      "price": 6.21,
+      "qty": 3200,
+      "target_weight": 0.2,
+      "reason": "月末技术因子(20日反转+低换手+低波动，市值中性)排名第5/872→等权买入20%",
+      "invalid_if": "开盘价>6.21且全天未触及则撤单"
+    }
+  ],
+  "positions_after": [
+    {
+      "code": "000928",
+      "name": "中钢国际",
+      "weight": 0.1917,
+      "shares": 3700,
+      "cost": null
+    },
+    {
+      "code": "002482",
+      "name": "广田集团",
+      "weight": 0.1949,
+      "shares": 19300,
+      "cost": null
+    },
+    {
+      "code": "603393",
+      "name": "新天然气",
+      "weight": 0.184,
+      "shares": 900,
+      "cost": null
+    },
+    {
+      "code": "000069",
+      "name": "华侨城Ａ",
+      "weight": 0.1945,
+      "shares": 13600,
+      "cost": null
+    },
+    {
+      "code": "600351",
+      "name": "亚宝药业",
+      "weight": 0.1949,
+      "shares": 3200,
+      "cost": null
+    }
+  ],
+  "cash_weight": 0.04,
+  "veto_log": [],
+  "one_line": "买入 中钢国际 3700股；买入 广田集团 19300股；买入 新天然气 900股；买入 华侨城Ａ 13600股；买入 亚宝药业 3200股",
+  "disclaimer": "研究观察，不构成投资建议"
+}
