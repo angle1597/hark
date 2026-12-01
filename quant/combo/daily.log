@@ -1,0 +1,37 @@
+[   28s]   增量日线 0/3194
+[   83s]   增量日线 500/3194
+[  138s]   增量日线 1000/3194
+[  193s]   增量日线 1500/3194
+[  248s]   增量日线 2000/3194
+[  303s]   增量日线 2500/3194
+[  358s]   增量日线 3000/3194
+[  379s] 增量：3194 只，失败 0
+Traceback (most recent call last):
+  File "/home/runner/work/hark/hark/quant/combo/daily.py", line 273, in <module>
+    main()
+  File "/home/runner/work/hark/hark/quant/combo/daily.py", line 135, in main
+    P = S.PN.Panel()
+        ^^^^^^^^^^^^
+  File "/home/runner/work/hark/hark/quant/research2/panel.py", line 24, in __init__
+    s.C = w("close")
+          ^^^^^^^^^^
+  File "/home/runner/work/hark/hark/quant/research2/panel.py", line 23, in w
+    return df.pivot(index="date", columns="code", values=f).reindex(s.dates).astype(dtype)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/frame.py", line 13948, in pivot
+    return pivot(self, index=index, columns=columns, values=values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/reshape/pivot.py", line 974, in pivot
+    result = cast("DataFrame", indexed.unstack(columns_listlike))  # type: ignore[arg-type]
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/series.py", line 5016, in unstack
+    return unstack(self, level, fill_value, sort)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/reshape/reshape.py", line 626, in unstack
+    unstacker = _Unstacker(
+                ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/reshape/reshape.py", line 184, in __init__
+    self._make_selectors()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/reshape/reshape.py", line 265, in _make_selectors
+    raise ValueError("Index contains duplicate entries, cannot reshape")
+ValueError: Index contains duplicate entries, cannot reshape
