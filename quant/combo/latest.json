@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-01",
+ "generated_at": "2026-12-01 22:07 北京",
+ "disclaimer": "研究观察，不构成投资建议",
+ "strategy": "综合策略 V3：投票制（进入四派各自前10%的票数，平均百分位作并列裁决）+ 股价≥2元 + 沪深300<MA120空仓（周末检查，跌出前5%才换）",
+ "market_filter": {
+  "enabled": true,
+  "hs300": 4082.27,
+  "ma120": 4479.95,
+  "weak": true
+ },
+ "top1": {
+  "name": "永兴股份",
+  "code": "601033",
+  "close": 15.34,
+  "limit_price": 15.65,
+  "combined_score": 2.894,
+  "combined_rank": 1,
+  "components": {
+   "TA-23": {
+    "school": "资金流向派",
+    "pct_rank": 0.828,
+    "raw": 0.09978
+   },
+   "TA-36": {
+    "school": "MACD趋势派",
+    "pct_rank": 0.8452,
+    "raw": 0.0062
+   },
+   "TA-40": {
+    "school": "技术因子派",
+    "pct_rank": 0.9621,
+    "raw": 2.4401
+   },
+   "LGB": {
+    "school": "Alpha158+LightGBM",
+    "pct_rank": 0.9406,
+    "raw": 0.04349
+   }
+  }
+ },
+ "top5": [
+  {
+   "name": "永兴股份",
+   "score": 2.894
+  },
+  {
+   "name": "丽江股份",
+   "score": 2.8562
+  },
+  {
+   "name": "兰州银行",
+   "score": 2.8112
+  },
+  {
+   "name": "峨眉山Ａ",
+   "score": 2.8102
+  },
+  {
+   "name": "紫金银行",
+   "score": 2.7881
+  }
+ ],
+ "universe_size": 1640,
+ "next_trade_day": "2026-12-02",
+ "week_end_check": false,
+ "paper": {
+  "start": "2026-12-02",
+  "capital": 100000.0,
+  "nav": 100000.0,
+  "cum_return": 0.0,
+  "hs300_cum_return": null,
+  "cash": 100000.0,
+  "position": null,
+  "orders_next_day": [],
+  "fills_today": [],
+  "status": "未开始"
+ },
+ "data": {
+  "as_of": "2026-12-01",
+  "refresh_failed_codes": 0,
+  "notes": [
+   "TA-23 资金流用『成交额×涨跌方向』降级估算（与回测同口径），不是腾讯真实主力数据",
+   "LightGBM 每日用 2021~2024 训练、2025 早停后预测当日"
+  ]
+ }
+}
