@@ -1,0 +1,39 @@
+name: quant-combo
+on:
+  schedule:
+    - cron: "40 8 * * 1-5"   # 北京时间 16:40 周一至周五；非交易日脚本自动跳过
+  workflow_dispatch:
+    inputs:
+      mode: {description: "daily 或 backtest", default: "daily"}
+      force: {description: "非交易日也运行 daily (yes/no)", default: "no"}
+permissions:
+  contents: write
+concurrency: {group: quant-combo, cancel-in-progress: false}
+env: {TZ: Asia/Shanghai, PYTHONUNBUFFERED: "1", TQDM_DISABLE: "1"}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pandas pyarrow numpy lightgbm requests akshare
+      - uses: actions/cache/restore@v4
+        with: {path: quant/research2/cache, key: r2-data-v3, fail-on-cache-miss: true}
+      - name: backtest
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'backtest'
+        run: set -o pipefail; python quant/combo/run_combo.py 2>&1 | tee quant/combo/run.log
+      - name: daily
+        if: github.event_name == 'schedule' || inputs.mode == 'daily'
+        run: |
+          set -o pipefail
+          ARGS=""; if [ "${{ inputs.force }}" = "yes" ]; then ARGS="--force"; fi
+          python quant/combo/daily.py $ARGS 2>&1 | tee quant/combo/daily.log
+      - name: commit
+        if: always()
+        run: |
+          rm -rf quant/combo/cache
+          git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+          git add quant/combo && git commit -qm "quant/combo: ${{ github.event_name == 'schedule' && 'daily' || inputs.mode }} $(date +%F_%H%M)" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
