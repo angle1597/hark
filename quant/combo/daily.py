@@ -80,12 +80,16 @@ def refresh(since, today):
                 log(f"  增量日线 {n}/{len(names)}")
     log(f"增量：{len(res)} 只，失败 {len(fail)}")
     old = pd.read_parquet(os.path.join(SRC, "stocks.parquet"))
-    old["date"] = old["date"].astype(str)
+    old["date"] = pd.to_datetime(old["date"]).dt.strftime("%Y-%m-%d")
     new = pd.concat(res.values())
-    new["date"] = new["date"].astype(str)
+    new["date"] = pd.to_datetime(new["date"]).dt.strftime("%Y-%m-%d")
     got = set(new["code"])
     old = old[~(old["code"].isin(got) & (old["date"] >= since))]
     df = pd.concat([old, new], ignore_index=True)
+    nd = int(df.duplicated(["code", "date"]).sum())
+    if nd:
+        log(f"去重 {nd} 行（同一代码同一日期，保留最新拉取）")
+    df = df.drop_duplicates(["code", "date"], keep="last")
     for f in ["open", "close", "high", "low", "vol", "turn"]:
         df[f] = df[f].astype("float32")
     df.to_parquet(os.path.join(DST, "stocks.parquet"))

@@ -1,10 +1,10 @@
 {
-  "variant": "V2",
-  "variant_desc": "四派排名平均 + 股价≥2元 + 沪深300<MA120空仓（周末检查，跌出前5%才换）",
-  "combine": "avg",
-  "min_price": 2.0,
-  "market_filter": true,
-  "exit_pct": 0.05,
-  "paper_start": "2026-12-02",
-  "refresh_since": "2025-06-01"
+ "variant": "V3",
+ "variant_desc": "投票制（进入四派各自前10%的票数，平均百分位作并列裁决）+ 股价≥2元 + 沪深300<MA120空仓（周末检查，跌出前5%才换）",
+ "combine": "vote",
+ "min_price": 2.0,
+ "market_filter": true,
+ "exit_pct": 0.05,
+ "paper_start": "2026-12-02",
+ "refresh_since": "2025-06-01"
 }
