@@ -1,5 +1,5 @@
 """第三轮每日选股（不接定时工作流，等用户决定）：读前一交易日（含）收盘数据，按 out/final.json 里选定的方案
-输出当日第 1 名与前 5 名到 quant/research3/latest.json。默认方案 = 留出期合格的单只方案中留出夏普最高者；
+输出当日第 1 名与前 5 名到 quant/research3/latest.json。默认方案 = 留出期合格的单只方案中留出年化最高者（6多因子等权）；
 可用 --family 指定任一族的最终方案。数据：research2 缓存 + 腾讯增量日线（在市主板）+ 重新拉取 F10 财报/分红。
 执行规则见 REPORT.md「每日执行规则」。研究观察，不构成投资建议。"""
 import argparse
@@ -109,7 +109,7 @@ def main():
                       open(os.path.join(HERE, "latest.json"), "w"), ensure_ascii=False, indent=1)
             log("无合格方案")
             return
-        fam = q[0]["family"]
+        fam = max(q, key=lambda r: r["留出_ann"])["family"]   # 合格方案中留出期年化最高者（目前为 6多因子等权）
     spec = fin["final_specs"][fam]["spec"]
     name = fin["final_specs"][fam]["name"]
     now = dt.datetime.now()
