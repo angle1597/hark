@@ -1,0 +1,75 @@
+{
+ "date": "2026-12-02",
+ "next_trade_day": "2026-12-03",
+ "family": "6多因子等权",
+ "scheme": "五族等权|M|前5%才换",
+ "rebalance_tomorrow_decision": false,
+ "market_weak_ma120": true,
+ "uses_ma120_filter": false,
+ "pool_size": 1514,
+ "hold_while_rank_within": 75,
+ "top1": {
+  "rank": 1,
+  "name": "天山铝业",
+  "code": "002532",
+  "close": 10.09,
+  "buy_limit": 10.29,
+  "score": 0.7924,
+  "industry": "有色金属",
+  "affordable_100k_one_lot": true
+ },
+ "top5": [
+  {
+   "rank": 1,
+   "name": "天山铝业",
+   "code": "002532",
+   "close": 10.09,
+   "buy_limit": 10.29,
+   "score": 0.7924,
+   "industry": "有色金属",
+   "affordable_100k_one_lot": true
+  },
+  {
+   "rank": 2,
+   "name": "中国建筑",
+   "code": "601668",
+   "close": 4.6,
+   "buy_limit": 4.69,
+   "score": 0.7895,
+   "industry": "建筑",
+   "affordable_100k_one_lot": true
+  },
+  {
+   "rank": 3,
+   "name": "神火股份",
+   "code": "000933",
+   "close": 21.89,
+   "buy_limit": 22.33,
+   "score": 0.788,
+   "industry": "有色金属",
+   "affordable_100k_one_lot": true
+  },
+  {
+   "rank": 4,
+   "name": "贵阳银行",
+   "code": "601997",
+   "close": 5.84,
+   "buy_limit": 5.96,
+   "score": 0.7847,
+   "industry": "金融",
+   "affordable_100k_one_lot": true
+  },
+  {
+   "rank": 5,
+   "name": "华域汽车",
+   "code": "600741",
+   "close": 15.22,
+   "buy_limit": 15.52,
+   "score": 0.7793,
+   "industry": "交运设备",
+   "affordable_100k_one_lot": true
+  }
+ ],
+ "rule": "T 日收盘后看本文件；调仓日（或持仓空/上次未成交）次日买第1名，限价=T收盘×1.02，开盘即涨停不买；持仓排名跌出阈值（见 hold_while_rank_within，空=跌出第1即换）则次日开盘卖出；开启大盘过滤时沪深300<MA120 次日清仓不买。",
+ "disclaimer": "研究观察，不构成投资建议"
+}
