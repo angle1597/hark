@@ -1,24 +1,19 @@
 {
   "agent_id": "TA-23",
   "initial_capital": 100000,
-  "cash": 100000,
-  "position": null,
-  "pending": [
-    {
-      "code": "000716",
-      "name": "黑芝麻",
-      "side": "buy",
-      "type": "limit",
-      "price": 6.17,
-      "qty": 6400,
-      "target_weight": 0.4,
-      "reason": "连续4日主力净流入、资金强度8.28%>0.5%、突破20日高点→建仓40%",
-      "invalid_if": "开盘价>6.17且全天未触及则撤单；资金强度转负且跌破MA20(5.11)即清仓；次日主力即流出视为脉冲失效",
-      "breakout_level": 5.55,
-      "exec_date": "2026-12-02",
-      "agent_id": "TA-23"
-    }
-  ],
+  "cash": 60462.234853120004,
+  "position": {
+    "code": "000716",
+    "name": "黑芝麻",
+    "shares": 6400,
+    "cost": 6.1777758041999995,
+    "buy_date": "2026-12-02",
+    "entry_date": "2026-12-02",
+    "weight_stage": 0.4,
+    "breakout_level": 5.55,
+    "last": 6.66
+  },
+  "pending": [],
   "nav_history": [
     {
       "date": "2026-11-27",
@@ -40,6 +35,13 @@
       "nav_ratio": 1.0,
       "hs300": 4082.27,
       "hs300_ratio": 1.004728
+    },
+    {
+      "date": "2026-12-02",
+      "nav": 103086.23,
+      "nav_ratio": 1.030862,
+      "hs300": 4076.09,
+      "hs300_ratio": 1.003207
     }
   ],
   "trades": [
@@ -74,6 +76,23 @@
       "agent_id": "TA-23",
       "status": "unfilled",
       "note": "全天未触及限价，收盘撤销(unfilled)"
+    },
+    {
+      "code": "000716",
+      "name": "黑芝麻",
+      "side": "buy",
+      "type": "limit",
+      "price": 6.17,
+      "qty": 6400,
+      "target_weight": 0.4,
+      "reason": "连续4日主力净流入、资金强度8.28%>0.5%、突破20日高点→建仓40%",
+      "invalid_if": "开盘价>6.17且全天未触及则撤单；资金强度转负且跌破MA20(5.11)即清仓；次日主力即流出视为脉冲失效",
+      "breakout_level": 5.55,
+      "exec_date": "2026-12-02",
+      "agent_id": "TA-23",
+      "status": "filled",
+      "fill_price": 6.1762,
+      "fee": 10.28
     }
   ],
   "violations": 0,
