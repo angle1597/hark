@@ -1,0 +1,45 @@
+name: quant-research3
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "research（开发期挑参+留出期检验）或 pick（daily_pick 生成 latest.json）", default: "research"}
+      refetch: {description: "强制重拉基本面 (true/false)", default: "false"}
+permissions:
+  contents: write
+concurrency: {group: quant-research3, cancel-in-progress: false}
+env: {TZ: Asia/Shanghai, PYTHONUNBUFFERED: "1"}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pandas pyarrow numpy requests
+      - uses: actions/cache/restore@v4
+        with: {path: quant/research2/cache, key: r2-data-v3, fail-on-cache-miss: true}
+      - uses: actions/cache/restore@v4
+        id: fc
+        with: {path: quant/research3/cache, key: r3-fund-v1}
+      - name: fetch fundamentals
+        if: steps.fc.outputs.cache-hit != 'true' || inputs.refetch == 'true'
+        run: set -o pipefail; python quant/research3/fetch_fund.py 2>&1 | tee quant/research3/fetch.log
+      - uses: actions/cache/save@v4
+        if: steps.fc.outputs.cache-hit != 'true'
+        with: {path: quant/research3/cache, key: r3-fund-v1}
+      - name: research
+        if: inputs.mode == 'research'
+        timeout-minutes: 60
+        run: set -o pipefail; python quant/research3/run.py 2>&1 | tee quant/research3/run.log
+      - name: pick
+        if: inputs.mode == 'pick'
+        run: set -o pipefail; python quant/research3/daily_pick.py 2>&1 | tee quant/research3/pick.log
+      - name: commit
+        if: always()
+        run: |
+          rm -rf quant/research3/cache quant/research3/cache_daily
+          git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+          git add quant/research3 && git commit -qm "quant/research3: ${{ inputs.mode }} $(date +%F_%H%M)" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
