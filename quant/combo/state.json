@@ -1,0 +1,16 @@
+{
+ "start": "2026-12-02",
+ "capital": 100000.0,
+ "cash": 100000.0,
+ "pos": null,
+ "pending": [],
+ "nav": [
+  {
+   "date": "2026-12-02",
+   "nav": 100000.0,
+   "hs300": 4076.09
+  }
+ ],
+ "trades": [],
+ "retry_buy": false
+}
