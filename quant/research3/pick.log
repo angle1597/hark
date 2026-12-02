@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/runner/work/hark/hark/quant/research3/daily_pick.py", line 164, in <module>
+    main()
+  File "/home/runner/work/hark/hark/quant/research3/daily_pick.py", line 116, in main
+    cal = Q.trade_calendar()
+          ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/hark/hark/quant/qdata.py", line 34, in trade_calendar
+    import akshare as ak
+ModuleNotFoundError: No module named 'akshare'
