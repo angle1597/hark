@@ -1,0 +1,30 @@
+/home/runner/work/hark/hark/quant/research3/run.py:35: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  log("面板", P.C.shape, P.dates[0].date(), "~", P.dates[-1].date(), "池均值2016", float(U.loc["2016"].sum(1).mean()))
+[    37s] 面板 (4104, 3421) 2010-01-04 ~ 2026-11-27 池均值2016 1137.622950819672
+[    42s] 价格因子完成
+[    45s] 财报因子完成
+/home/runner/work/hark/hark/quant/research3/run.py:46: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  cov = {"fund_coverage_universe_2016": float(F["EP"].where(U).loc["2016"].notna().sum(1).mean() / U.loc["2016"].sum(1).mean()),
+/home/runner/work/hark/hark/quant/research3/run.py:47: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  "fund_coverage_universe_2024": float(F["EP"].where(U).loc["2024"].notna().sum(1).mean() / U.loc["2024"].sum(1).mean()),
+/home/runner/work/hark/hark/quant/research3/run.py:51: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  "dy_positive_share_2024": float((F["DY"].where(U).loc["2024"] > 0).sum(1).mean() / U.loc["2024"].sum(1).mean())}
+[    46s] 覆盖率 {'fund_coverage_universe_2016': 0.9995604870667916, 'fund_coverage_universe_2024': 1.0, 'delisted_with_fund': 227, 'delisted_in_universe': 224, 'industry_known_share': 1.0, 'dy_positive_share_2024': 0.7779275545799824}
+[    50s] IC 5
+[    51s] IC 20
+[    65s] 开发期 1短期反转 最佳 rev20+成交额≥3亿|M|前5%才换 -0.14
+[    79s] 开发期 2低波低换手 最佳 lowvol60|M|前5%才换 0.68
+[    91s] 开发期 3小市值价值质量 最佳 EP+BP+质量|W|前5%才换 0.26
+[    97s] 开发期 4SUE财报漂移 最佳 SUE近20日公告|M|严格 0.29
+[   105s] 开发期 5高股息低估值 最佳 股息率+质量|W|前5%才换 0.52
+[   110s] 各族最佳打分开发期月度ICIR {'1短期反转': 0.4407390881296779, '2低波低换手': 0.5841679686054504, '3小市值价值质量': 0.31391471208655813, '4SUE财报漂移': 0.5411748721432929, '5高股息低估值': 0.37699116019826556}
+[   118s] 开发期 6 最佳 五族等权|M|前5%才换
+[   121s] 开发期 7 最佳 [2低波低换手:lowvol60|M|前5%才换] + 强行业前3内选股
+[   121s] 留出 1短期反转 rev20+成交额≥3亿|M|前5%才换
+[   121s] 留出 2低波低换手 lowvol60|M|前5%才换
+[   122s] 留出 3小市值价值质量 EP+BP+质量|W|前5%才换
+[   122s] 留出 4SUE财报漂移 SUE近20日公告|M|严格
+[   122s] 留出 5高股息低估值 股息率+质量|W|前5%才换
+[   122s] 留出 6多因子等权 五族等权|M|前5%才换
+[   123s] 留出 7择时叠加 [2低波低换手:lowvol60|M|前5%才换] + 强行业前3内选股
+[   123s] 完成
