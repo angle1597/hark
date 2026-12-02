@@ -17,7 +17,7 @@ jobs:
         with: {ref: main}
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - run: pip install -q pandas pyarrow numpy requests
+      - run: pip install -q pandas pyarrow numpy requests akshare
       - uses: actions/cache/restore@v4
         with: {path: quant/research2/cache, key: r2-data-v3, fail-on-cache-miss: true}
       - uses: actions/cache/restore@v4
