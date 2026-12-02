@@ -5,17 +5,17 @@
   "position": null,
   "pending": [
     {
-      "code": "002708",
-      "name": "光洋股份",
+      "code": "000716",
+      "name": "黑芝麻",
       "side": "buy",
       "type": "limit",
-      "price": 28.71,
-      "qty": 1300,
+      "price": 6.17,
+      "qty": 6400,
       "target_weight": 0.4,
-      "reason": "连续6日主力净流入、资金强度6.13%>0.5%、突破20日高点→建仓40%",
-      "invalid_if": "开盘价>28.71且全天未触及则撤单；资金强度转负且跌破MA20(22.65)即清仓；次日主力即流出视为脉冲失效",
-      "breakout_level": 27.88,
-      "exec_date": "2026-12-01",
+      "reason": "连续4日主力净流入、资金强度8.28%>0.5%、突破20日高点→建仓40%",
+      "invalid_if": "开盘价>6.17且全天未触及则撤单；资金强度转负且跌破MA20(5.11)即清仓；次日主力即流出视为脉冲失效",
+      "breakout_level": 5.55,
+      "exec_date": "2026-12-02",
       "agent_id": "TA-23"
     }
   ],
@@ -33,6 +33,13 @@
       "nav_ratio": 1.0,
       "hs300": 4114.32,
       "hs300_ratio": 1.012616
+    },
+    {
+      "date": "2026-12-01",
+      "nav": 100000.0,
+      "nav_ratio": 1.0,
+      "hs300": 4082.27,
+      "hs300_ratio": 1.004728
     }
   ],
   "trades": [
@@ -51,6 +58,22 @@
       "agent_id": "TA-23",
       "status": "unfilled",
       "note": "执行日无行情(停牌或数据缺失)"
+    },
+    {
+      "code": "002708",
+      "name": "光洋股份",
+      "side": "buy",
+      "type": "limit",
+      "price": 28.71,
+      "qty": 1300,
+      "target_weight": 0.4,
+      "reason": "连续6日主力净流入、资金强度6.13%>0.5%、突破20日高点→建仓40%",
+      "invalid_if": "开盘价>28.71且全天未触及则撤单；资金强度转负且跌破MA20(22.65)即清仓；次日主力即流出视为脉冲失效",
+      "breakout_level": 27.88,
+      "exec_date": "2026-12-01",
+      "agent_id": "TA-23",
+      "status": "unfilled",
+      "note": "全天未触及限价，收盘撤销(unfilled)"
     }
   ],
   "violations": 0,

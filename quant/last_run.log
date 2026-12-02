@@ -1,35 +1,27 @@
-as_of(数据截至)=2026-11-30  决策日=2026-12-01  运行时间=2026-12-01 05:37 北京
-主板非ST且成交额≥1亿：1850 只
-  日线 0/1871 用时1s
-  日线 300/1871 用时17s
-  日线 600/1871 用时34s
-  日线 900/1871 用时51s
-  日线 1200/1871 用时69s
-  日线 1500/1871 用时86s
-  日线 1800/1871 用时103s
-标的池(上市≥120交易日、as_of 有成交)：1852 只，日线失败 0，用时 131s
-TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：45 只
-[重试 1/2] 东财逐日资金流002261: Push2RateLimitError('东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。')
-[重试 1/2] 东财逐日资金流000034: Push2RateLimitError('东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。')
-[重试 1/2] 东财逐日资金流600280: Push2RateLimitError('东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。')
-[重试 1/2] 东财逐日资金流000628: Push2RateLimitError('东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。')
-[重试 2/2] 东财逐日资金流000628: Push2RateLimitError('东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。')
+as_of(数据截至)=2026-12-01  决策日=2026-12-02  运行时间=2026-12-02 14:02 北京
+主板非ST且成交额≥1亿：1371 只
+  日线 0/1393 用时1s
+  日线 300/1393 用时22s
+  日线 600/1393 用时43s
+  日线 900/1393 用时64s
+  日线 1200/1393 用时85s
+标的池(上市≥120交易日、as_of 有成交)：1375 只，日线失败 0，用时 126s
+TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：32 只
+[重试 1/2] 东财逐日资金流000716: Push2RateLimitError('东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。')
+[重试 2/2] 东财逐日资金流000716: Push2RateLimitError('东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。')
 [降级] 东方财富逐日个股资金流不可用(海外IP限流)，连续净流入天数改用『成交额与涨跌幅估算』(原文降级方案)，5日累计主力净流入仍用腾讯真实主力数据
 [重试 1/2] 行业资金流排名(东财): JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
 [重试 2/2] 行业资金流排名(东财): JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
 [降级] 行业资金流排名改用同花顺口径
-[重试 1/2] 个股行业002708: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-[重试 2/2] 个股行业002708: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
-[降级] 个股所属行业(东财)获取失败，行业资金流加仓条件跳过
 [降级] TA-23 连续净流入天数为『涨跌幅估算』(原文降级方案)
-[重试 1/2] 短剧概念成份: HTTPError('502 Server Error: Bad Gateway for url: https://push2.eastmoney.com/api/qt/clist/get?pn=3&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&
+[重试 1/2] 短剧概念成份: HTTPError('502 Server Error: Bad Gateway for url: https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&
 [重试 2/2] 短剧概念成份: HTTPError('502 Server Error: Bad Gateway for url: https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&
 [重试 1/2] 概念板块涨跌: HTTPError('502 Server Error: Bad Gateway for url: https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&
 [重试 2/2] 概念板块涨跌: HTTPError('502 Server Error: Bad Gateway for url: https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&
 {
- "date": "2026-12-01",
- "data_as_of": "2026-11-30",
- "generated_at": "2026-12-01 05:37 北京",
+ "date": "2026-12-02",
+ "data_as_of": "2026-12-01",
+ "generated_at": "2026-12-02 14:02 北京",
  "disclaimer": "研究观察，不构成投资建议",
  "strategies": {
   "TA-23": {
@@ -37,28 +29,28 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：45 只
    "market_view": {
     "regime": "up",
     "confidence": 0.5,
-    "note": "主板(成交额≥1亿)主力净流入：T-1 243亿、5日 512亿；沪深300 站上MA20"
+    "note": "主板(成交额≥1亿)主力净流入：T-1 93亿、5日 701亿；沪深300 站上MA20"
    },
    "orders": [
     {
-     "code": "002708",
-     "name": "光洋股份",
+     "code": "000716",
+     "name": "黑芝麻",
      "side": "buy",
      "type": "limit",
-     "price": 28.71,
-     "qty": 1300,
+     "price": 6.17,
+     "qty": 6400,
      "target_weight": 0.4,
-     "reason": "连续6日主力净流入、资金强度6.13%>0.5%、突破20日高点→建仓40%",
-     "invalid_if": "开盘价>28.71且全天未触及则撤单；资金强度转负且跌破MA20(22.65)即清仓；次日主力即流出视为脉冲失效"
+     "reason": "连续4日主力净流入、资金强度8.28%>0.5%、突破20日高点→建仓40%",
+     "invalid_if": "开盘价>6.17且全天未触及则撤单；资金强度转负且跌破MA20(5.11)即清仓；次日主力即流出视为脉冲失效"
     }
    ],
    "positions": [
     {
-     "code": "002708",
-     "name": "光洋股份",
-     "weight": 0.3659,
-     "stop": 22.65,
-     "shares": 1300,
+     "code": "000716",
+     "name": "黑芝麻",
+     "weight": 0.3872,
+     "stop": 5.11,
+     "shares": 6400,
      "cost": null
     }
    ],
@@ -66,42 +58,39 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：45 只
    "cash": 100000,
    "nav": 100000.0,
    "cum_return": 0.0,
-   "hs300_cum_return": 0.012616,
-   "excess_vs_hs300": -0.012616,
-   "veto_log": [
-    "002642荣联科技：单日脉冲式流入(次日即流出)→不交易"
-   ],
+   "hs300_cum_return": 0.004728,
+   "excess_vs_hs300": -0.004728,
+   "veto_log": [],
    "data_degraded": [
     "东方财富逐日个股资金流不可用(海外IP限流)，连续净流入天数改用『成交额与涨跌幅估算』(原文降级方案)，5日累计主力净流入仍用腾讯真实主力数据",
     "行业资金流排名改用同花顺口径",
-    "个股所属行业(东财)获取失败，行业资金流加仓条件跳过",
     "TA-23 连续净流入天数为『涨跌幅估算』(原文降级方案)"
    ],
    "violations": 0,
    "candidates_top5": [
-    "002708",
-    "002081",
+    "000716",
+    "603232",
+    "002815",
     "002261",
-    "600839",
-    "603666"
+    "003029"
    ],
-   "signal_file": "quant/signals/2026-12-01_TA-23.json",
-   "one_line": "买入 002708 光洋股份 1300股，目标仓位40%"
+   "signal_file": "quant/signals/2026-12-02_TA-23.json",
+   "one_line": "买入 000716 黑芝麻 6400股，目标仓位40%"
   },
   "TA-36": {
    "school": "MACD / 趋势指标派",
    "market_view": {
     "regime": "down",
     "confidence": 0.6,
-    "note": "沪深300 DIF=-43.8、DEA=-63.9 均在零轴下方，只做减仓"
+    "note": "沪深300 DIF=-34.4、DEA=-58.0 均在零轴下方，只做减仓"
    },
    "orders": [],
    "positions": [
     {
      "code": "002422",
      "name": "科伦药业",
-     "weight": 0.448,
-     "stop": 43.2,
+     "weight": 0.4457,
+     "stop": 43.41,
      "shares": 1000,
      "cost": 44.656
     }
@@ -115,22 +104,23 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：45 只
     "entry_date": "2026-11-30",
     "weight_stage": 0.5,
     "breakout_level": null,
-    "last": 44.92
+    "last": 44.5
    },
    "cash": 55343.79,
-   "nav": 100263.79,
-   "cum_return": 0.002638,
-   "hs300_cum_return": 0.012616,
-   "excess_vs_hs300": -0.009978,
+   "nav": 99843.79,
+   "cum_return": -0.001562,
+   "hs300_cum_return": 0.004728,
+   "excess_vs_hs300": -0.00629,
    "veto_log": [],
    "data_degraded": [],
    "violations": 0,
    "candidates_top5": [
-    "002708",
-    "603236",
-    "600233"
+    "600323",
+    "601225",
+    "600031",
+    "603565"
    ],
-   "signal_file": "quant/signals/2026-12-01_TA-36.json",
+   "signal_file": "quant/signals/2026-12-02_TA-36.json",
    "one_line": "不交易；持有 002422 科伦药业"
   },
   "TA-40": {
@@ -138,56 +128,50 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：45 只
    "market_view": {
     "regime": "n/a",
     "confidence": 0.0,
-    "note": "月末调仓日"
+    "note": "非月末，仅持有"
    },
-   "orders": [
-    {
-     "code": "002221",
-     "name": "东华能源",
-     "side": "buy",
-     "type": "limit",
-     "price": 4.16,
-     "qty": 24000,
-     "target_weight": 1.0,
-     "reason": "月末技术因子(20日反转+低换手+低波动，市值中性)排名第1/1821→单只满仓",
-     "invalid_if": "开盘价>4.16且全天未触及则撤单"
-    }
-   ],
+   "orders": [],
    "positions": [
     {
      "code": "002221",
      "name": "东华能源",
-     "weight": 0.9792,
+     "weight": 0.9734,
      "shares": 24000,
-     "cost": null
+     "cost": 4.055
     }
    ],
-   "position_now": null,
-   "positions_now": [],
-   "cash": 100000,
-   "nav": 100000.0,
-   "cum_return": 0.0,
-   "hs300_cum_return": 0.0,
-   "excess_vs_hs300": 0.0,
-   "veto_log": [],
+   "position_now": {
+    "code": "002221",
+    "name": "东华能源",
+    "shares": 24000,
+    "cost": 4.055104052999999,
+    "buy_date": "2026-12-01",
+    "last": 4.08
+   },
+   "positions_now": [
+    {
+     "code": "002221",
+     "name": "东华能源",
+     "shares": 24000,
+     "cost": 4.055104052999999,
+     "buy_date": "2026-12-01",
+     "last": 4.08
+    }
+   ],
+   "cash": 2677.5,
+   "nav": 100597.5,
+   "cum_return": 0.005975,
+   "hs300_cum_return": -0.00779,
+   "excess_vs_hs300": 0.013765,
+   "veto_log": [
+    "非月末交易日：TA-40 只在每月最后一个交易日收盘后调仓"
+   ],
    "data_degraded": [],
    "violations": 0,
-   "candidates_top5": [
-    "002221",
-    "002482",
-    "600351",
-    "000928",
-    "603393"
-   ],
-   "candidates_top5_names": [
-    "东华能源",
-    "广田集团",
-    "亚宝药业",
-    "中钢国际",
-    "新天然气"
-   ],
-   "signal_file": "quant/signals/2026-12-01_TA-40.json",
-   "one_line": "买入 东华能源 24000股",
+   "candidates_top5": [],
+   "candidates_top5_names": [],
+   "signal_file": "quant/signals/2026-12-02_TA-40.json",
+   "one_line": "不交易；持有 东华能源",
    "paper_start": "2026-11-30"
   },
   "TA-32": {
@@ -204,8 +188,8 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：45 只
    "cash": 100000,
    "nav": 100000.0,
    "cum_return": 0.0,
-   "hs300_cum_return": 0.012616,
-   "excess_vs_hs300": -0.012616,
+   "hs300_cum_return": 0.004728,
+   "excess_vs_hs300": -0.004728,
    "veto_log": [
     "今日无『由改善象限进入领先象限』的行业ETF→不开仓"
    ],
@@ -213,25 +197,28 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：45 只
    "violations": 0,
    "candidates_top5": [],
    "candidates_top5_names": [],
-   "signal_file": "quant/signals/2026-12-01_TA-32.json",
+   "signal_file": "quant/signals/2026-12-02_TA-32.json",
    "one_line": "不交易；空仓",
    "paper_start": "2026-11-30"
   }
  },
  "resonance": [
   {
-   "code": "002708",
-   "name": "光洋股份"
+   "code": "000158",
+   "name": "常山北明"
   },
   {
-   "code": "603666",
-   "name": "亿嘉和"
+   "code": "002165",
+   "name": "红 宝 丽"
+  },
+  {
+   "code": "002708",
+   "name": "光洋股份"
   }
  ],
  "data_degraded": [
   "东方财富逐日个股资金流不可用(海外IP限流)，连续净流入天数改用『成交额与涨跌幅估算』(原文降级方案)，5日累计主力净流入仍用腾讯真实主力数据",
   "行业资金流排名改用同花顺口径",
-  "个股所属行业(东财)获取失败，行业资金流加仓条件跳过",
   "TA-23 连续净流入天数为『涨跌幅估算』(原文降级方案)"
  ],
  "interpretations": {
@@ -265,11 +252,11 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：45 只
  },
  "resonance_rule": "TA-23 入场条件全部成立的候选(或持仓) ∩ TA-36 看多(DIF/DEA均在零轴上方且收盘站上MA20，或持仓)",
  "manju_alerts": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "board": {
    "name": "短剧游戏",
-   "pct": 4.44,
-   "rank": 146,
+   "pct": 1.15,
+   "rank": 219,
    "total": 387,
    "source": "同花顺概念(运行时快照，口径不同)"
   },
@@ -277,7 +264,12 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：45 只
    {
     "name": "掌阅科技",
     "code": "603533",
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "source": "观察名单",
-
-完成，用时 276s
+    "type": "涨跌幅≥5%",
+    "value": "-6.55%"
+   },
+   {
+    "name": "掌阅科技",
+    "code": "603
+完成，用时 248s
