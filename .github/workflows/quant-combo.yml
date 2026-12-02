@@ -1,7 +1,9 @@
 name: quant-combo
 on:
   schedule:
-    - cron: "40 8 * * 1-5"   # 北京时间 16:40 周一至周五；非交易日脚本自动跳过
+    - cron: "40 8 * * 1-5"   # 北京时间 16:40 周一至周五
+    - cron: "10 10 * * 1-5"  # 兜底 北京 18:10（GitHub 定时常延迟/漏触发；当日已生成则脚本跳过）
+    - cron: "10 14 * * 1-5"  # 兜底 北京 22:10
   workflow_dispatch:
     inputs:
       mode: {description: "daily 或 backtest", default: "daily"}
@@ -16,6 +18,7 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install -q pandas pyarrow numpy lightgbm requests akshare

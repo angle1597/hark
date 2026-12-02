@@ -131,10 +131,21 @@ def main():
     now = dt.datetime.now()
     today = now.date()
     cal = Q.trade_calendar()
-    if not Q.is_trade_day(today, cal) and not a.force:
-        log("非交易日，跳过")
-        return
-    names, nfail = refresh(CFG["refresh_since"], today)
+    # 数据截至：交易日 15:30 后取当日，否则取上一交易日（避免延迟触发时混入盘中半根K线）
+    if Q.is_trade_day(today, cal) and now.hour * 60 + now.minute >= 15 * 60 + 30:
+        cutoff = today
+    else:
+        cutoff = Q.prev_trade_day(today, cal)
+    # 兜底：GitHub 定时任务可能延迟/重复触发，该交易日已生成就跳过（--force 不跳过）
+    if not a.force:
+        try:
+            done = json.load(open(os.path.join(HERE, "latest.json"))).get("date")
+        except Exception:
+            done = None
+        if done == str(cutoff):
+            log(f"{cutoff} 已生成，跳过")
+            return
+    names, nfail = refresh(CFG["refresh_since"], cutoff)
     S.PN.CACHE = DST
     P = S.PN.Panel()
     T = P.dates[-1]

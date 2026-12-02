@@ -1,7 +1,9 @@
 name: quant-daily
 on:
   schedule:
-    - cron: "30 8 * * 1-5"   # 北京时间 16:30 周一至周五；节假日由脚本按交易日历跳过
+    - cron: "30 8 * * 1-5"   # 北京时间 16:30 周一至周五
+    - cron: "0 10 * * 1-5"   # 兜底 北京 18:00（GitHub 定时常延迟/漏触发；当日已生成则脚本跳过）
+    - cron: "0 14 * * 1-5"   # 兜底 北京 22:00
   workflow_dispatch:
     inputs:
       force: {description: "非交易日也强制运行(yes/no)", default: "yes"}
@@ -15,6 +17,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install -q -U akshare pandas requests

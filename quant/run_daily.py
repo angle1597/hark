@@ -64,13 +64,19 @@ def main():
     if a.asof:
         asof = dt.date.fromisoformat(a.asof)
     else:
-        if not a.force and not Q.is_trade_day(today, cal):
-            print("今天非交易日，跳过。")
-            return
         if Q.is_trade_day(today, cal) and now.hour * 60 + now.minute >= 15 * 60 + 30:
             asof = today
         else:
             asof = Q.prev_trade_day(today, cal)
+        # 兜底：GitHub 定时任务可能延迟/重复触发，最近一个已收盘交易日的数据已生成就跳过（--force 不跳过）
+        if not a.force:
+            try:
+                done = json.load(open(os.path.join(os.environ.get("QUANT_OUT", ROOT), "latest.json"))).get("data_as_of")
+            except Exception:
+                done = None
+            if done == str(asof):
+                print(f"{asof} 收盘数据已生成，跳过。")
+                return
     decision = Q.next_trade_day(asof, cal)
     print(f"as_of(数据截至)={asof}  决策日={decision}  运行时间={now:%Y-%m-%d %H:%M} 北京", flush=True)
 
