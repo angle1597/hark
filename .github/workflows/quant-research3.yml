@@ -1,13 +1,18 @@
 name: quant-research3
 on:
+  schedule:
+    - cron: "50 8 * * 1-5"   # 北京时间 16:50 周一至周五（mode=pick + 纸面账户）
+    - cron: "20 10 * * 1-5"  # 兜底 北京 18:20（GitHub 定时常延迟/漏触发；当期数据已生成则脚本跳过）
+    - cron: "20 14 * * 1-5"  # 兜底 北京 22:20
   workflow_dispatch:
     inputs:
       mode: {description: "research（开发期挑参+留出期检验）或 pick（daily_pick 生成 latest.json）", default: "research"}
       refetch: {description: "强制重拉基本面 (true/false)", default: "false"}
+      force: {description: "pick 时当期数据已生成也重跑 (yes/no)", default: "no"}
 permissions:
   contents: write
 concurrency: {group: quant-research3, cancel-in-progress: false}
-env: {TZ: Asia/Shanghai, PYTHONUNBUFFERED: "1"}
+env: {TZ: Asia/Shanghai, PYTHONUNBUFFERED: "1", TQDM_DISABLE: "1"}
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -34,12 +39,16 @@ jobs:
         timeout-minutes: 60
         run: set -o pipefail; python quant/research3/run.py 2>&1 | tee quant/research3/run.log
       - name: pick
-        if: inputs.mode == 'pick'
-        run: set -o pipefail; python quant/research3/daily_pick.py 2>&1 | tee quant/research3/pick.log
+        if: github.event_name == 'schedule' || inputs.mode == 'pick'
+        timeout-minutes: 55
+        run: |
+          set -o pipefail
+          ARGS=""; if [ "${{ inputs.force }}" = "yes" ]; then ARGS="--force"; fi
+          python quant/research3/daily_pick.py $ARGS 2>&1 | tee quant/research3/pick.log
       - name: commit
         if: always()
         run: |
           rm -rf quant/research3/cache quant/research3/cache_daily
           git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
-          git add quant/research3 && git commit -qm "quant/research3: ${{ inputs.mode }} $(date +%F_%H%M)" || exit 0
+          git add quant/research3 && git commit -qm "quant/research3: ${{ github.event_name == 'schedule' && 'pick(定时)' || inputs.mode }} $(date +%F_%H%M)" || exit 0
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
