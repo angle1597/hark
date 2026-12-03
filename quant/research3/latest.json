@@ -6,7 +6,7 @@
  "rebalance_tomorrow_decision": false,
  "market_weak_ma120": true,
  "uses_ma120_filter": false,
- "pool_size": 1514,
+ "pool_size": 1513,
  "hold_while_rank_within": 75,
  "top1": {
   "rank": 1,
@@ -14,7 +14,7 @@
   "code": "002532",
   "close": 10.09,
   "buy_limit": 10.29,
-  "score": 0.7924,
+  "score": 0.7923,
   "industry": "有色金属",
   "affordable_100k_one_lot": true
  },
@@ -25,7 +25,7 @@
    "code": "002532",
    "close": 10.09,
    "buy_limit": 10.29,
-   "score": 0.7924,
+   "score": 0.7923,
    "industry": "有色金属",
    "affordable_100k_one_lot": true
   },
@@ -35,7 +35,7 @@
    "code": "601668",
    "close": 4.6,
    "buy_limit": 4.69,
-   "score": 0.7895,
+   "score": 0.7897,
    "industry": "建筑",
    "affordable_100k_one_lot": true
   },
@@ -45,7 +45,7 @@
    "code": "000933",
    "close": 21.89,
    "buy_limit": 22.33,
-   "score": 0.788,
+   "score": 0.7879,
    "industry": "有色金属",
    "affordable_100k_one_lot": true
   },
@@ -55,7 +55,7 @@
    "code": "601997",
    "close": 5.84,
    "buy_limit": 5.96,
-   "score": 0.7847,
+   "score": 0.7846,
    "industry": "金融",
    "affordable_100k_one_lot": true
   },
@@ -71,5 +71,24 @@
   }
  ],
  "rule": "T 日收盘后看本文件；调仓日（或持仓空/上次未成交）次日买第1名，限价=T收盘×1.02，开盘即涨停不买；持仓排名跌出阈值（见 hold_while_rank_within，空=跌出第1即换）则次日开盘卖出；开启大盘过滤时沪深300<MA120 次日清仓不买。",
- "disclaimer": "研究观察，不构成投资建议"
+ "disclaimer": "研究观察，不构成投资建议",
+ "data_date": "2026-12-02",
+ "next_trade_date": "2026-12-04",
+ "action": "buy",
+ "holding": null,
+ "holding_cost": null,
+ "holding_shares": null,
+ "holding_rank": null,
+ "target": {
+  "name": "天山铝业",
+  "code": "002532"
+ },
+ "limit_price": 10.29,
+ "sell": null,
+ "is_rebalance_day": false,
+ "nav": 100000.0,
+ "cash": 100000.0,
+ "account_start": "2026-12-04",
+ "preview": true,
+ "note": "预览：2026-12-03 收盘数据尚未出，暂用 2026-12-02 收盘数据；账户 2026-12-04 开户空仓，按规则开户日限价买第1名 天山铝业（限价按 2026-12-02 收盘×1.02）。正式挂单以 2026-12-03 收盘后的定时运行为准，第1名与限价可能变。"
 }
