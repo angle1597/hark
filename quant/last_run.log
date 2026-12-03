@@ -1,28 +1,31 @@
-as_of(数据截至)=2026-12-02  决策日=2026-12-03  运行时间=2026-12-03 03:28 北京
-主板非ST且成交额≥1亿：1560 只
-  日线 0/1582 用时1s
-  日线 300/1582 用时18s
-  日线 600/1582 用时35s
-  日线 900/1582 用时52s
-  日线 1200/1582 用时69s
-  日线 1500/1582 用时87s
-标的池(上市≥120交易日、as_of 有成交)：1564 只，日线失败 0，用时 114s
-TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：51 只
+as_of(数据截至)=2026-12-03  决策日=2026-12-04  运行时间=2026-12-03 18:32 北京
+主板非ST且成交额≥1亿：1509 只
+  日线 0/1531 用时1s
+  日线 300/1531 用时20s
+  日线 600/1531 用时40s
+  日线 900/1531 用时60s
+  日线 1200/1531 用时80s
+  日线 1500/1531 用时100s
+标的池(上市≥120交易日、as_of 有成交)：1513 只，日线失败 0，用时 127s
+TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：59 只
+[重试 1/2] 东财逐日资金流603232: Push2RateLimitError('东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。')
+[重试 2/2] 东财逐日资金流603232: Push2RateLimitError('东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。')
+[降级] 东方财富逐日个股资金流不可用(海外IP限流)，连续净流入天数改用『成交额与涨跌幅估算』(原文降级方案)，5日累计主力净流入仍用腾讯真实主力数据
 [重试 1/2] 行业资金流排名(东财): JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
 [重试 2/2] 行业资金流排名(东财): JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
 [降级] 行业资金流排名改用同花顺口径
-[重试 1/2] 个股行业000716: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+[重试 1/2] 个股行业000716: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='push2.eastmoney.com', port=443): Read timed out. (read timeout=10)"))
 [重试 2/2] 个股行业000716: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
 [降级] 个股所属行业(东财)获取失败，行业资金流加仓条件跳过
-[降级] 一日游游资席位识别：免费源无游资席位库，跳过
-[重试 1/2] 短剧概念成份: HTTPError('502 Server Error: Bad Gateway for url: https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&
+[降级] TA-23 连续净流入天数为『涨跌幅估算』(原文降级方案)
+[重试 1/2] 短剧概念成份: ReadTimeout(ReadTimeoutError("HTTPSConnectionPool(host='push2.eastmoney.com', port=443): Read timed out. (read timeout=10)"))
 [重试 2/2] 短剧概念成份: HTTPError('502 Server Error: Bad Gateway for url: https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&
 [重试 1/2] 概念板块涨跌: HTTPError('502 Server Error: Bad Gateway for url: https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&
 [重试 2/2] 概念板块涨跌: HTTPError('502 Server Error: Bad Gateway for url: https://push2.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&
 {
- "date": "2026-12-03",
- "data_as_of": "2026-12-02",
- "generated_at": "2026-12-03 03:28 北京",
+ "date": "2026-12-04",
+ "data_as_of": "2026-12-03",
+ "generated_at": "2026-12-03 18:32 北京",
  "disclaimer": "研究观察，不构成投资建议",
  "strategies": {
   "TA-23": {
@@ -30,15 +33,15 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：51 只
    "market_view": {
     "regime": "up",
     "confidence": 0.5,
-    "note": "主板(成交额≥1亿)主力净流入：T-1 118亿、5日 727亿；沪深300 站上MA20"
+    "note": "主板(成交额≥1亿)主力净流入：T-1 -126亿、5日 546亿；沪深300 站上MA20"
    },
    "orders": [],
    "positions": [
     {
      "code": "000716",
      "name": "黑芝麻",
-     "weight": 0.4135,
-     "stop": 5.18,
+     "weight": 0.4175,
+     "stop": 5.26,
      "shares": 6400,
      "cost": 6.178
     }
@@ -52,28 +55,29 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：51 只
     "entry_date": "2026-12-02",
     "weight_stage": 0.4,
     "breakout_level": 5.55,
-    "last": 6.66
+    "last": 6.77
    },
    "cash": 60462.23,
-   "nav": 103086.23,
-   "cum_return": 0.030862,
-   "hs300_cum_return": 0.003207,
-   "excess_vs_hs300": 0.027655,
+   "nav": 103790.23,
+   "cum_return": 0.037902,
+   "hs300_cum_return": -0.00077,
+   "excess_vs_hs300": 0.038672,
    "veto_log": [],
    "data_degraded": [
+    "东方财富逐日个股资金流不可用(海外IP限流)，连续净流入天数改用『成交额与涨跌幅估算』(原文降级方案)，5日累计主力净流入仍用腾讯真实主力数据",
     "行业资金流排名改用同花顺口径",
     "个股所属行业(东财)获取失败，行业资金流加仓条件跳过",
-    "一日游游资席位识别：免费源无游资席位库，跳过"
+    "TA-23 连续净流入天数为『涨跌幅估算』(原文降级方案)"
    ],
    "violations": 0,
    "candidates_top5": [
-    "000716",
     "603232",
-    "002261",
     "003029",
-    "000158"
+    "000034",
+    "000158",
+    "002642"
    ],
-   "signal_file": "quant/signals/2026-12-03_TA-23.json",
+   "signal_file": "quant/signals/2026-12-04_TA-23.json",
    "one_line": "不交易；持有 000716 黑芝麻"
   },
   "TA-36": {
@@ -81,15 +85,15 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：51 只
    "market_view": {
     "regime": "down",
     "confidence": 0.6,
-    "note": "沪深300 DIF=-27.1、DEA=-51.8 均在零轴下方，只做减仓"
+    "note": "沪深300 DIF=-22.3、DEA=-45.9 均在零轴下方，只做减仓"
    },
    "orders": [],
    "positions": [
     {
      "code": "002422",
      "name": "科伦药业",
-     "weight": 0.4425,
-     "stop": 43.43,
+     "weight": 0.4455,
+     "stop": 43.4,
      "shares": 1000,
      "cost": 44.656
     }
@@ -103,23 +107,18 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：51 只
     "entry_date": "2026-11-30",
     "weight_stage": 0.5,
     "breakout_level": null,
-    "last": 43.93
+    "last": 44.46
    },
    "cash": 55343.79,
-   "nav": 99273.79,
-   "cum_return": -0.007262,
-   "hs300_cum_return": 0.003207,
-   "excess_vs_hs300": -0.010469,
+   "nav": 99803.79,
+   "cum_return": -0.001962,
+   "hs300_cum_return": -0.00077,
+   "excess_vs_hs300": -0.001192,
    "veto_log": [],
-   "data_degraded": [
-    "一日游游资席位识别：免费源无游资席位库，跳过"
-   ],
+   "data_degraded": [],
    "violations": 0,
-   "candidates_top5": [
-    "603103",
-    "600642"
-   ],
-   "signal_file": "quant/signals/2026-12-03_TA-36.json",
+   "candidates_top5": [],
+   "signal_file": "quant/signals/2026-12-04_TA-36.json",
    "one_line": "不交易；持有 002422 科伦药业"
   },
   "TA-40": {
@@ -134,7 +133,7 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：51 只
     {
      "code": "002221",
      "name": "东华能源",
-     "weight": 0.9733,
+     "weight": 0.9736,
      "shares": 24000,
      "cost": 4.055
     }
@@ -145,7 +144,7 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：51 只
     "shares": 24000,
     "cost": 4.055104052999999,
     "buy_date": "2026-12-01",
-    "last": 4.07
+    "last": 4.12
    },
    "positions_now": [
     {
@@ -154,14 +153,14 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：51 只
      "shares": 24000,
      "cost": 4.055104052999999,
      "buy_date": "2026-12-01",
-     "last": 4.07
+     "last": 4.12
     }
    ],
    "cash": 2677.5,
-   "nav": 100357.5,
-   "cum_return": 0.003575,
-   "hs300_cum_return": -0.009292,
-   "excess_vs_hs300": 0.012867,
+   "nav": 101557.5,
+   "cum_return": 0.015575,
+   "hs300_cum_return": -0.01322,
+   "excess_vs_hs300": 0.028795,
    "veto_log": [
     "非月末交易日：TA-40 只在每月最后一个交易日收盘后调仓"
    ],
@@ -169,7 +168,7 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：51 只
    "violations": 0,
    "candidates_top5": [],
    "candidates_top5_names": [],
-   "signal_file": "quant/signals/2026-12-03_TA-40.json",
+   "signal_file": "quant/signals/2026-12-04_TA-40.json",
    "one_line": "不交易；持有 东华能源",
    "paper_start": "2026-11-30"
   },
@@ -187,8 +186,8 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：51 只
    "cash": 100000,
    "nav": 100000.0,
    "cum_return": 0.0,
-   "hs300_cum_return": 0.003207,
-   "excess_vs_hs300": -0.003207,
+   "hs300_cum_return": -0.00077,
+   "excess_vs_hs300": 0.00077,
    "veto_log": [
     "今日无『由改善象限进入领先象限』的行业ETF→不开仓"
    ],
@@ -196,12 +195,16 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：51 只
    "violations": 0,
    "candidates_top5": [],
    "candidates_top5_names": [],
-   "signal_file": "quant/signals/2026-12-03_TA-32.json",
+   "signal_file": "quant/signals/2026-12-04_TA-32.json",
    "one_line": "不交易；空仓",
    "paper_start": "2026-11-30"
   }
  },
  "resonance": [
+  {
+   "code": "000034",
+   "name": "神州数码"
+  },
   {
    "code": "000158",
    "name": "常山北明"
@@ -211,14 +214,15 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：51 只
    "name": "黑芝麻"
   },
   {
-   "code": "002261",
-   "name": "拓维信息"
+   "code": "002642",
+   "name": "荣联科技"
   }
  ],
  "data_degraded": [
+  "东方财富逐日个股资金流不可用(海外IP限流)，连续净流入天数改用『成交额与涨跌幅估算』(原文降级方案)，5日累计主力净流入仍用腾讯真实主力数据",
   "行业资金流排名改用同花顺口径",
   "个股所属行业(东财)获取失败，行业资金流加仓条件跳过",
-  "一日游游资席位识别：免费源无游资席位库，跳过"
+  "TA-23 连续净流入天数为『涨跌幅估算』(原文降级方案)"
  ],
  "interpretations": {
   "TA-36": [
@@ -251,33 +255,25 @@ TA-23 粗筛(5日主力净流入>0、强度>0.5%、突破20日高)：51 只
  },
  "resonance_rule": "TA-23 入场条件全部成立的候选(或持仓) ∩ TA-36 看多(DIF/DEA均在零轴上方且收盘站上MA20，或持仓)",
  "manju_alerts": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "board": {
    "name": "短剧游戏",
-   "pct": 1.45,
-   "rank": 182,
+   "pct": -0.94,
+   "rank": 385,
    "total": 387,
    "source": "同花顺概念(运行时快照，口径不同)"
   },
   "alerts": [
    {
-    "name": "掌阅科技",
-    "code": "603533",
-    "date": "2026-12-02",
+    "name": "浙文影业",
+    "code": "601599",
+    "date": "2026-12-03",
     "source": "观察名单",
-    "type": "换手率≥10%",
-    "value": "10.77%"
+    "type": "涨跌幅≥5%",
+    "value": "-5.54%"
    },
    {
     "name": "浙文影业",
     "code": "601599",
-    "date": "2026-12-02",
-    "source": "观察名单",
-    "type": "换手率≥10%",
-    "value": "11.70%"
-   },
-   {
-    "name": "慈文传媒",
-    "code": "002343",
-    "date": "2026-
-完成，用时 234s
+    "date": "
+完成，用时 293s
