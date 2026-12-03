@@ -1,0 +1,56 @@
+name: quant-short
+on:
+  schedule:
+    - cron: "5 9 * * 1-5"    # 北京时间 17:05 周一至周五（mode=pick + 纸面账户）
+    - cron: "25 10 * * 1-5"  # 兜底 北京 18:25（当期数据已生成则脚本跳过）
+    - cron: "25 14 * * 1-5"  # 兜底 北京 22:25
+  workflow_dispatch:
+    inputs:
+      mode: {description: "research（开发期挑参+留出期一次评估）/ pick（daily_pick 生成 latest.json）/ export（导出数据缓存为 artifact）", default: "research"}
+      force: {description: "pick 时当期数据已生成也重跑 (yes/no)", default: "no"}
+      shard: {description: "research 分片 all / dev / holdout", default: "all"}
+permissions:
+  contents: write
+concurrency: {group: quant-short, cancel-in-progress: false}
+env: {TZ: Asia/Shanghai, PYTHONUNBUFFERED: "1", TQDM_DISABLE: "1"}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pandas pyarrow numpy requests akshare
+      - uses: actions/cache/restore@v4
+        with: {path: quant/research2/cache, key: r2-data-v3, fail-on-cache-miss: true}
+      - uses: actions/cache/restore@v4
+        with: {path: quant/research3/cache, key: r3-fund-v1}
+      - name: export
+        if: inputs.mode == 'export'
+        run: |
+          mkdir -p /tmp/exp && cp quant/research2/cache/stocks.parquet quant/research2/cache/idx.parquet quant/research2/cache/meta.csv /tmp/exp/
+          cp quant/research3/cache/industry.csv /tmp/exp/ || true
+          ls -la /tmp/exp
+      - uses: actions/upload-artifact@v4
+        if: inputs.mode == 'export'
+        with: {name: r2cache, path: /tmp/exp, retention-days: 3, compression-level: 0}
+      - name: research
+        if: inputs.mode == 'research'
+        timeout-minutes: 58
+        run: set -o pipefail; python quant/short/run.py --shard "${{ inputs.shard }}" 2>&1 | tee quant/short/run.log
+      - name: pick
+        if: github.event_name == 'schedule' || inputs.mode == 'pick'
+        timeout-minutes: 55
+        run: |
+          set -o pipefail
+          ARGS=""; if [ "${{ inputs.force }}" = "yes" ]; then ARGS="--force"; fi
+          python quant/short/daily_pick.py $ARGS 2>&1 | tee quant/short/pick.log
+      - name: commit
+        if: always() && inputs.mode != 'export'
+        run: |
+          rm -rf quant/research2/cache quant/research3/cache quant/short/cache_daily
+          git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+          git add quant/short && git commit -qm "quant/short: ${{ github.event_name == 'schedule' && 'pick(定时)' || inputs.mode }} $(date +%F_%H%M)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 9; done
