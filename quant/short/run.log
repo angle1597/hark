@@ -1,0 +1,23 @@
+[    20s] panel (2892, 3405) 2015-01-05 2026-11-27
+[    21s] dev 2016-01-04 2021-11-30 hold 2021-12-01 2026-11-27
+[    21s] signal breakout {'look': 20, 'vr': 1.5} 有信号天数 2756
+[    22s] signal breakout {'look': 20, 'vr': 2.0} 有信号天数 2739
+[    22s] signal breakout {'look': 60, 'vr': 1.5} 有信号天数 2702
+[    23s] signal breakout {'look': 60, 'vr': 2.0} 有信号天数 2663
+[    24s] signal first_board {} 有信号天数 2710
+[    25s] signal pullback {'top': 0.05, 'm': 5} 有信号天数 2668
+[    26s] signal pullback {'top': 0.05, 'm': 10} 有信号天数 2527
+[    27s] signal pullback {'top': 0.1, 'm': 5} 有信号天数 2740
+[    28s] signal pullback {'top': 0.1, 'm': 10} 有信号天数 2703
+[    28s] signal reversal {'turn_cap': 8.0} 有信号天数 2765
+[    29s] signal reversal {'turn_cap': 15.0} 有信号天数 2768
+[    29s] signal sector_leader {'how': 'ret'} 有信号天数 2643
+[    29s] signal sector_leader {'how': 'amt'} 有信号天数 2643
+[    29s] 基础网格完成 60
+[    29s] 择时叠加完成 70
+[    29s] 完成：过关 [] 选中 c强势回踩
+[    29s] a放量突破 新高20|量比>2.0 最长10日|止损-5%|止盈+15% dev年化-31.3% 回撤-95.0% | hold年化-69.9% 回撤-99.8% ex5 -74.5% n=245 pass=False
+[    29s] b首板次日 首板|换手3-15%|高开≤3% 最长3日|止损-7%|止盈+15%|沪深300<MA60空仓 dev年化-29.5% 回撤-94.4% | hold年化-29.4% 回撤-89.4% ex5 -40.2% n=185 pass=False
+[    29s] c强势回踩 20日涨幅前5%|回踩MA5|缩量 最长10日|止损-7%|止盈+15%|沪深300<MA60空仓 dev年化-10.1% 回撤-75.7% | hold年化-5.2% 回撤-55.4% ex5 -21.5% n=125 pass=False
+[    29s] d反转过滤 5日最弱|MA60上|换手1-15% 最长10日|止损-7%|止盈+10%|沪深300<MA60空仓 dev年化-26.4% 回撤-85.2% | hold年化-7.7% 回撤-58.6% ex5 -17.6% n=114 pass=False
+[    29s] e行业领涨 最强行业|成交额龙头 最长5日|止损-7%|止盈+15% dev年化-24.5% 回撤-88.2% | hold年化-43.6% 回撤-95.1% ex5 -52.2% n=284 pass=False
