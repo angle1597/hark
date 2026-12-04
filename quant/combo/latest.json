@@ -1,75 +1,75 @@
 {
- "date": "2026-12-03",
- "generated_at": "2026-12-03 18:37 北京",
+ "date": "2026-12-04",
+ "generated_at": "2026-12-04 16:34 北京",
  "disclaimer": "研究观察，不构成投资建议",
  "strategy": "综合策略 V3：投票制（进入四派各自前10%的票数，平均百分位作并列裁决）+ 股价≥2元 + 沪深300<MA120空仓（周末检查，跌出前5%才换）",
  "market_filter": {
   "enabled": true,
-  "hs300": 4059.93,
-  "ma120": 4468.45,
+  "hs300": 4005.79,
+  "ma120": 4462.26,
   "weak": true
  },
  "top1": {
   "name": "美亚光电",
   "code": "002690",
-  "close": 18.06,
-  "limit_price": 18.42,
-  "combined_score": 2.7745,
+  "close": 18.18,
+  "limit_price": 18.54,
+  "combined_score": 2.8524,
   "combined_rank": 1,
   "components": {
    "TA-23": {
     "school": "资金流向派",
-    "pct_rank": 0.5098,
-    "raw": 0.05862
+    "pct_rank": 0.8284,
+    "raw": 0.06256
    },
    "TA-36": {
     "school": "MACD趋势派",
-    "pct_rank": 0.9042,
-    "raw": 0.01699
+    "pct_rank": 0.919,
+    "raw": 0.01788
    },
    "TA-40": {
     "school": "技术因子派",
-    "pct_rank": 0.7796,
-    "raw": 1.50674
+    "pct_rank": 0.6929,
+    "raw": 1.2001
    },
    "LGB": {
     "school": "Alpha158+LightGBM",
-    "pct_rank": 0.9042,
-    "raw": 0.04299
+    "pct_rank": 0.9692,
+    "raw": 0.04874
    }
   }
  },
  "top5": [
   {
    "name": "美亚光电",
-   "score": 2.7745
+   "score": 2.8524
   },
   {
-   "name": "博源化工",
-   "score": 2.7491
+   "name": "广州酒家",
+   "score": 2.7923
   },
   {
-   "name": "圣农发展",
-   "score": 2.7322
+   "name": "威孚高科",
+   "score": 2.7858
   },
   {
-   "name": "隆鑫通用",
-   "score": 2.7116
+   "name": "青岛银行",
+   "score": 2.7798
   },
   {
-   "name": "大参林",
-   "score": 2.6993
+   "name": "国药股份",
+   "score": 2.7747
   }
  ],
- "universe_size": 1465,
- "next_trade_day": "2026-12-04",
- "week_end_check": false,
+ "universe_size": 1667,
+ "next_trade_day": "2026-12-07",
+ "week_end_check": true,
  "paper": {
   "start": "2026-12-02",
   "capital": 100000.0,
   "nav": 100000.0,
   "cum_return": 0.0,
-  "hs300_cum_return": -0.004,
+  "hs300_cum_return": -0.0172,
   "cash": 100000.0,
   "position": null,
   "orders_next_day": [],
@@ -77,7 +77,7 @@
   "status": "运行中"
  },
  "data": {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "refresh_failed_codes": 0,
   "notes": [
    "TA-23 资金流用『成交额×涨跌方向』降级估算（与回测同口径），不是腾讯真实主力数据",
