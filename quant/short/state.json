@@ -4,13 +4,18 @@
  "cash": 100000.0,
  "pos": null,
  "pending": null,
- "last_date": "2026-12-03",
+ "last_date": "2026-12-04",
  "market_weak": true,
  "nav": [
   {
    "date": "2026-12-03",
    "nav": 100000.0,
    "hs300": 4059.93
+  },
+  {
+   "date": "2026-12-04",
+   "nav": 100000.0,
+   "hs300": 4005.79
   }
  ],
  "trades": [],
