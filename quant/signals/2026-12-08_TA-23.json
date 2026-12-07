@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-08",
+  "agent_id": "TA-23",
+  "school": "资金流向派",
+  "market_view": {
+    "regime": "down",
+    "confidence": 0.5,
+    "note": "主板(成交额≥1亿)主力净流入：T-1 -141亿、5日 -775亿；沪深300 跌破MA20"
+  },
+  "signal": {
+    "net_inflow_5d": 107166200.0,
+    "flow_strength": 0.02647,
+    "consecutive_days": 0,
+    "dragon_tiger": "上榜，机构专用买入占比32%"
+  },
+  "orders": [
+    {
+      "code": "000716",
+      "name": "黑芝麻",
+      "side": "sell",
+      "type": "market",
+      "price": 5.48,
+      "qty": 3200,
+      "target_weight": 0.1836,
+      "reason": "连续2日主力净流出且价格滞涨(<1%)→减半",
+      "invalid_if": "无（风控离场，开盘市价执行）"
+    }
+  ],
+  "positions_after": [
+    {
+      "code": "000716",
+      "weight": 0.1836,
+      "stop": 5.31
+    }
+  ],
+  "cash_weight": 0.8164,
+  "data_degraded": true,
+  "veto_log": [],
+  "self_check": {
+    "data_date": "2026-12-07",
+    "no_future_data": true,
+    "within_universe": true,
+    "lot_size_ok": true
+  },
+  "confidence": 0.5,
+  "one_line": "卖出 000716 黑芝麻 3200股，目标仓位18%",
+  "disclaimer": "研究观察，不构成投资建议",
+  "precheck": {
+    "多日数据而非单日": true,
+    "资金强度除以流通市值": true,
+    "未用北向实时数据": true
+  }
+}
