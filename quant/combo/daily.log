@@ -1,1 +1,19 @@
-[    2s] 2026-12-07 已生成，跳过
+[   22s]   增量日线 0/3194
+[   65s]   增量日线 500/3194
+[  109s]   增量日线 1000/3194
+[  152s]   增量日线 1500/3194
+[  196s]   增量日线 2000/3194
+[  240s]   增量日线 2500/3194
+[  284s]   增量日线 3000/3194
+[  301s] 增量：3194 只，失败 0
+[  308s] 去重 843959 行（同一代码同一日期，保留最新拉取）
+[  369s] 面板 (4111, 3421) 最后交易日 2026-12-08
+  Alpha158 窗口 5 完成，累计 42 个
+  Alpha158 窗口 10 完成，累计 71 个
+  Alpha158 窗口 20 完成，累计 100 个
+  Alpha158 窗口 30 完成，累计 129 个
+  Alpha158 窗口 60 完成，累计 158 个
+[  475s]   LGB 2026: 训练 260296 验证 92328 轮数 25
+/home/runner/work/hark/hark/quant/combo/scores.py:140: RuntimeWarning: Mean of empty slice
+  avg = np.nanmean(st, axis=0)
+[  476s] 完成 {"name": "天津港", "code": "600717", "close": 4.43, "limit_price": 4.52, "combined_score": 2.8132, "combined_rank": 1, "components": {"TA-23": {"school": "资金流向派", "pct_rank": 0.6406, "raw": 0.02244}, "TA-36": {"school": "MACD趋势派", "pct_rank": 0.7039, "raw": 0.00153}, "TA-40": {"school": "技术因子派", "pct_r

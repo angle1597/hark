@@ -1,75 +1,75 @@
 {
- "date": "2026-12-07",
- "generated_at": "2026-12-08 06:06 北京",
+ "date": "2026-12-08",
+ "generated_at": "2026-12-09 04:49 北京",
  "disclaimer": "研究观察，不构成投资建议",
  "strategy": "综合策略 V3：投票制（进入四派各自前10%的票数，平均百分位作并列裁决）+ 股价≥2元 + 沪深300<MA120空仓（周末检查，跌出前5%才换）",
  "market_filter": {
   "enabled": true,
-  "hs300": 3994.11,
-  "ma120": 4456.19,
+  "hs300": 4013.84,
+  "ma120": 4449.83,
   "weak": true
  },
  "top1": {
-  "name": "福建高速",
-  "code": "600033",
-  "close": 3.57,
-  "limit_price": 3.64,
-  "combined_score": 2.8504,
+  "name": "天津港",
+  "code": "600717",
+  "close": 4.43,
+  "limit_price": 4.52,
+  "combined_score": 2.8132,
   "combined_rank": 1,
   "components": {
    "TA-23": {
     "school": "资金流向派",
-    "pct_rank": 0.8235,
-    "raw": 0.03108
+    "pct_rank": 0.6406,
+    "raw": 0.02244
    },
    "TA-36": {
     "school": "MACD趋势派",
-    "pct_rank": 0.6254,
-    "raw": -0.00495
+    "pct_rank": 0.7039,
+    "raw": 0.00153
    },
    "TA-40": {
     "school": "技术因子派",
-    "pct_rank": 0.958,
-    "raw": 2.01027
+    "pct_rank": 0.9173,
+    "raw": 1.79103
    },
    "LGB": {
     "school": "Alpha158+LightGBM",
-    "pct_rank": 0.9947,
-    "raw": 0.05597
+    "pct_rank": 0.9911,
+    "raw": 0.06067
    }
   }
  },
  "top5": [
   {
-   "name": "福建高速",
-   "score": 2.8504
+   "name": "天津港",
+   "score": 2.8132
   },
   {
-   "name": "江阴银行",
-   "score": 2.8433
+   "name": "福建高速",
+   "score": 2.8117
   },
   {
    "name": "广深铁路",
-   "score": 2.8262
+   "score": 2.7859
   },
   {
-   "name": "重百集团",
-   "score": 2.8134
+   "name": "苏农银行",
+   "score": 2.7794
   },
   {
-   "name": "威孚高科",
-   "score": 2.8066
+   "name": "恒顺醋业",
+   "score": 2.778
   }
  ],
- "universe_size": 1479,
- "next_trade_day": "2026-12-08",
+ "universe_size": 1558,
+ "next_trade_day": "2026-12-09",
  "week_end_check": false,
  "paper": {
   "start": "2026-12-02",
   "capital": 100000.0,
   "nav": 100000.0,
   "cum_return": 0.0,
-  "hs300_cum_return": -0.0201,
+  "hs300_cum_return": -0.0153,
   "cash": 100000.0,
   "position": null,
   "orders_next_day": [],
@@ -77,7 +77,7 @@
   "status": "运行中"
  },
  "data": {
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "refresh_failed_codes": 0,
   "notes": [
    "TA-23 资金流用『成交额×涨跌方向』降级估算（与回测同口径），不是腾讯真实主力数据",
