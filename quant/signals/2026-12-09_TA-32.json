@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-09",
+  "agent_id": "TA-32",
+  "school": "RRG 行业ETF轮动派（同时持1只）",
+  "data_as_of": "2026-12-08",
+  "signal": {
+    "leading_entry": [
+      "通信ETF"
+    ],
+    "rs_momentum_5d": {
+      "证券ETF": -0.00773,
+      "半导体ETF": 0.018,
+      "医药ETF": -0.00083,
+      "酒ETF": 0.01104,
+      "新能源车ETF": -0.02568,
+      "银行ETF": 0.00975,
+      "军工ETF": -0.01227,
+      "煤炭ETF": -0.00627,
+      "有色金属ETF": -0.02408,
+      "消费ETF": 0.00843,
+      "通信ETF": 0.00658,
+      "传媒ETF": -0.02629,
+      "房地产ETF": -0.01504,
+      "钢铁ETF": -0.01342,
+      "农业ETF": -0.00529
+    }
+  },
+  "orders": [
+    {
+      "code": "515880",
+      "name": "通信ETF",
+      "side": "buy",
+      "type": "limit",
+      "price": 0.42,
+      "qty": 237900,
+      "target_weight": 1.0,
+      "reason": "RRG 由改善象限进入领先象限、RS 5日动量0.66%(候选中最高)→满仓",
+      "invalid_if": "开盘价>0.42且全天未触及则撤单"
+    }
+  ],
+  "positions_after": [
+    {
+      "code": "515880",
+      "name": "通信ETF",
+      "weight": 0.9801,
+      "shares": 237900,
+      "cost": null
+    }
+  ],
+  "cash_weight": 0.0199,
+  "veto_log": [],
+  "one_line": "买入 通信ETF 237900份",
+  "disclaimer": "研究观察，不构成投资建议"
+}

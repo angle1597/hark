@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-09",
+  "agent_id": "TA-23",
+  "school": "资金流向派",
+  "market_view": {
+    "regime": "range",
+    "confidence": 0.5,
+    "note": "主板(成交额≥1亿)主力净流入：T-1 199亿、5日 -336亿；沪深300 站上MA20"
+  },
+  "signal": {
+    "net_inflow_5d": 149180900.0,
+    "flow_strength": 0.03349,
+    "consecutive_days": 1,
+    "dragon_tiger": "T-1 未上龙虎榜"
+  },
+  "orders": [],
+  "positions_after": [
+    {
+      "code": "000716",
+      "weight": 0.1969,
+      "stop": 5.34
+    }
+  ],
+  "cash_weight": 0.8031,
+  "data_degraded": true,
+  "veto_log": [],
+  "self_check": {
+    "data_date": "2026-12-08",
+    "no_future_data": true,
+    "within_universe": true,
+    "lot_size_ok": true
+  },
+  "confidence": 0.4,
+  "one_line": "不交易；持有 000716 黑芝麻",
+  "disclaimer": "研究观察，不构成投资建议",
+  "precheck": {
+    "多日数据而非单日": true,
+    "资金强度除以流通市值": true,
+    "未用北向实时数据": true
+  }
+}

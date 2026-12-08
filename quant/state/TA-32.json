@@ -3,7 +3,21 @@
   "initial_capital": 100000,
   "cash": 100000,
   "positions": {},
-  "pending": [],
+  "pending": [
+    {
+      "code": "515880",
+      "name": "通信ETF",
+      "side": "buy",
+      "type": "limit",
+      "price": 0.42,
+      "qty": 237900,
+      "target_weight": 1.0,
+      "reason": "RRG 由改善象限进入领先象限、RS 5日动量0.66%(候选中最高)→满仓",
+      "invalid_if": "开盘价>0.42且全天未触及则撤单",
+      "exec_date": "2026-12-09",
+      "agent_id": "TA-32"
+    }
+  ],
   "nav_history": [
     {
       "date": "2026-11-27",
@@ -53,6 +67,13 @@
       "nav_ratio": 1.0,
       "hs300": 3994.11,
       "hs300_ratio": 0.98303
+    },
+    {
+      "date": "2026-12-08",
+      "nav": 100000.0,
+      "nav_ratio": 1.0,
+      "hs300": 4013.84,
+      "hs300_ratio": 0.987886
     }
   ],
   "trades": [],
