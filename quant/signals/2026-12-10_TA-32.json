@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-10",
+  "agent_id": "TA-32",
+  "school": "RRG 行业ETF轮动派（同时持1只）",
+  "data_as_of": "2026-12-09",
+  "signal": {
+    "leading_entry": [],
+    "rs_momentum_5d": {
+      "证券ETF": -0.00648,
+      "半导体ETF": 0.01467,
+      "医药ETF": 0.00129,
+      "酒ETF": 0.01572,
+      "新能源车ETF": -0.02667,
+      "银行ETF": 0.00966,
+      "军工ETF": -0.01208,
+      "煤炭ETF": -0.00399,
+      "有色金属ETF": -0.02324,
+      "消费ETF": 0.01205,
+      "通信ETF": -0.00134,
+      "传媒ETF": -0.02834,
+      "房地产ETF": -0.015,
+      "钢铁ETF": -0.0128,
+      "农业ETF": -0.00329
+    }
+  },
+  "orders": [
+    {
+      "code": "515880",
+      "name": "通信ETF",
+      "side": "sell",
+      "type": "market",
+      "price": 0.404,
+      "qty": 237900,
+      "target_weight": 0.0,
+      "reason": "RRG 进入落后象限(RS<20日均值且RS动量<0)→清仓",
+      "invalid_if": "无（离场，开盘市价执行）"
+    }
+  ],
+  "positions_after": [],
+  "cash_weight": 1,
+  "veto_log": [
+    "今日无『由改善象限进入领先象限』的行业ETF→不开仓"
+  ],
+  "one_line": "卖出 通信ETF 237900份",
+  "disclaimer": "研究观察，不构成投资建议"
+}

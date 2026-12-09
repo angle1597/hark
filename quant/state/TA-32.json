@@ -1,20 +1,29 @@
 {
   "agent_id": "TA-32",
   "initial_capital": 100000,
-  "cash": 100000,
-  "positions": {},
+  "cash": 3358.5035221828,
+  "positions": {
+    "515880": {
+      "code": "515880",
+      "name": "通信ETF",
+      "shares": 237900,
+      "cost": 0.406227391668,
+      "buy_date": "2026-12-09",
+      "last": 0.404
+    }
+  },
   "pending": [
     {
       "code": "515880",
       "name": "通信ETF",
-      "side": "buy",
-      "type": "limit",
-      "price": 0.42,
+      "side": "sell",
+      "type": "market",
+      "price": 0.404,
       "qty": 237900,
-      "target_weight": 1.0,
-      "reason": "RRG 由改善象限进入领先象限、RS 5日动量0.66%(候选中最高)→满仓",
-      "invalid_if": "开盘价>0.42且全天未触及则撤单",
-      "exec_date": "2026-12-09",
+      "target_weight": 0.0,
+      "reason": "RRG 进入落后象限(RS<20日均值且RS动量<0)→清仓",
+      "invalid_if": "无（离场，开盘市价执行）",
+      "exec_date": "2026-12-10",
       "agent_id": "TA-32"
     }
   ],
@@ -74,9 +83,33 @@
       "nav_ratio": 1.0,
       "hs300": 4013.84,
       "hs300_ratio": 0.987886
+    },
+    {
+      "date": "2026-12-09",
+      "nav": 99470.1,
+      "nav_ratio": 0.994701,
+      "hs300": 3995.85,
+      "hs300_ratio": 0.983458
     }
   ],
-  "trades": [],
+  "trades": [
+    {
+      "code": "515880",
+      "name": "通信ETF",
+      "side": "buy",
+      "type": "limit",
+      "price": 0.42,
+      "qty": 237900,
+      "target_weight": 1.0,
+      "reason": "RRG 由改善象限进入领先象限、RS 5日动量0.66%(候选中最高)→满仓",
+      "invalid_if": "开盘价>0.42且全天未触及则撤单",
+      "exec_date": "2026-12-09",
+      "agent_id": "TA-32",
+      "status": "filled",
+      "fill_price": 0.4061,
+      "fee": 25.12
+    }
+  ],
   "violations": 0,
   "hs300_base": 4063.06,
   "start_date": "2026-11-30"

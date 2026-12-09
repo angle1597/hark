@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-10",
+  "agent_id": "TA-36",
+  "school": "MACD / 趋势指标派",
+  "market_view": {
+    "regime": "down",
+    "confidence": 0.6,
+    "note": "沪深300 DIF=-22.8、DEA=-32.3 均在零轴下方，只做减仓"
+  },
+  "signal": {
+    "dif": 0.7781,
+    "dea": 0.6663,
+    "hist": 0.2235,
+    "divergence": "顶背离成立",
+    "above_zero": true
+  },
+  "orders": [],
+  "positions_after": [
+    {
+      "code": "002422",
+      "weight": 0.4482,
+      "stop": 43.55
+    }
+  ],
+  "cash_weight": 0.5518,
+  "data_degraded": false,
+  "veto_log": [],
+  "self_check": {
+    "data_date": "2026-12-09",
+    "no_future_data": true,
+    "within_universe": true,
+    "lot_size_ok": true
+  },
+  "confidence": 0.4,
+  "one_line": "不交易；持有 002422 科伦药业",
+  "disclaimer": "研究观察，不构成投资建议",
+  "precheck": {
+    "EMA参数12/26/9": true,
+    "背离设10%最小差距": true,
+    "未在零轴下方开仓": true
+  }
+}
