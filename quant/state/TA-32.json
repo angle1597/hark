@@ -1,32 +1,9 @@
 {
   "agent_id": "TA-32",
   "initial_capital": 100000,
-  "cash": 3358.5035221828,
-  "positions": {
-    "515880": {
-      "code": "515880",
-      "name": "通信ETF",
-      "shares": 237900,
-      "cost": 0.406227391668,
-      "buy_date": "2026-12-09",
-      "last": 0.404
-    }
-  },
-  "pending": [
-    {
-      "code": "515880",
-      "name": "通信ETF",
-      "side": "sell",
-      "type": "market",
-      "price": 0.404,
-      "qty": 237900,
-      "target_weight": 0.0,
-      "reason": "RRG 进入落后象限(RS<20日均值且RS动量<0)→清仓",
-      "invalid_if": "无（离场，开盘市价执行）",
-      "exec_date": "2026-12-10",
-      "agent_id": "TA-32"
-    }
-  ],
+  "cash": 100605.12249566859,
+  "positions": {},
+  "pending": [],
   "nav_history": [
     {
       "date": "2026-11-27",
@@ -90,6 +67,13 @@
       "nav_ratio": 0.994701,
       "hs300": 3995.85,
       "hs300_ratio": 0.983458
+    },
+    {
+      "date": "2026-12-10",
+      "nav": 100605.12,
+      "nav_ratio": 1.006051,
+      "hs300": 4016.95,
+      "hs300_ratio": 0.988651
     }
   ],
   "trades": [
@@ -108,6 +92,22 @@
       "status": "filled",
       "fill_price": 0.4061,
       "fee": 25.12
+    },
+    {
+      "code": "515880",
+      "name": "通信ETF",
+      "side": "sell",
+      "type": "market",
+      "price": 0.404,
+      "qty": 237900,
+      "target_weight": 0.0,
+      "reason": "RRG 进入落后象限(RS<20日均值且RS动量<0)→清仓",
+      "invalid_if": "无（离场，开盘市价执行）",
+      "exec_date": "2026-12-10",
+      "agent_id": "TA-32",
+      "status": "filled",
+      "fill_price": 0.4089,
+      "fee": 25.29
     }
   ],
   "violations": 0,
