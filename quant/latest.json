@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-14",
-  "data_as_of": "2026-12-11",
-  "generated_at": "2026-12-12 09:47 北京",
+  "date": "2026-12-15",
+  "data_as_of": "2026-12-14",
+  "generated_at": "2026-12-15 13:30 北京",
   "disclaimer": "研究观察，不构成投资建议",
   "strategies": {
     "TA-23": {
@@ -9,15 +9,15 @@
       "market_view": {
         "regime": "down",
         "confidence": 0.5,
-        "note": "主板(成交额≥1亿)主力净流入：T-1 -184亿、5日 -241亿；沪深300 跌破MA20"
+        "note": "主板(成交额≥1亿)主力净流入：T-1 -140亿、5日 -402亿；沪深300 跌破MA20"
       },
       "orders": [],
       "positions": [
         {
           "code": "000716",
           "name": "黑芝麻",
-          "weight": 0.2003,
-          "stop": 5.43,
+          "weight": 0.2013,
+          "stop": 5.48,
           "shares": 3200,
           "cost": 6.178
         }
@@ -31,27 +31,29 @@
         "entry_date": "2026-12-02",
         "weight_stage": 0.1836,
         "breakout_level": 5.55,
-        "last": 6.16
+        "last": 6.2
       },
       "cash": 78701.65,
-      "nav": 98413.65,
-      "cum_return": -0.015863,
-      "hs300_cum_return": -0.018043,
-      "excess_vs_hs300": 0.00218,
-      "veto_log": [],
+      "nav": 98541.65,
+      "cum_return": -0.014583,
+      "hs300_cum_return": -0.015951,
+      "excess_vs_hs300": 0.001368,
+      "veto_log": [
+        "000888峨眉山Ａ：单日脉冲式流入(次日即流出)→不交易"
+      ],
       "data_degraded": [
         "行业资金流排名改用同花顺口径",
         "个股所属行业(东财)获取失败，行业资金流加仓条件跳过"
       ],
       "violations": 0,
       "candidates_top5": [
-        "000721",
+        "000812",
         "603370",
-        "002017",
-        "600706",
-        "600571"
+        "605366",
+        "603667",
+        "603890"
       ],
-      "signal_file": "quant/signals/2026-12-14_TA-23.json",
+      "signal_file": "quant/signals/2026-12-15_TA-23.json",
       "one_line": "不交易；持有 000716 黑芝麻"
     },
     "TA-36": {
@@ -59,15 +61,15 @@
       "market_view": {
         "regime": "down",
         "confidence": 0.6,
-        "note": "沪深300 DIF=-21.7、DEA=-28.4 均在零轴下方，只做减仓"
+        "note": "沪深300 DIF=-21.3、DEA=-27.0 均在零轴下方，只做减仓"
       },
       "orders": [],
       "positions": [
         {
           "code": "002422",
           "name": "科伦药业",
-          "weight": 0.4504,
-          "stop": 43.82,
+          "weight": 0.4508,
+          "stop": 43.98,
           "shares": 1000,
           "cost": 44.656
         }
@@ -81,21 +83,20 @@
         "entry_date": "2026-11-30",
         "weight_stage": 0.5,
         "breakout_level": null,
-        "last": 45.35
+        "last": 45.43
       },
       "cash": 55343.79,
-      "nav": 100693.79,
-      "cum_return": 0.006938,
-      "hs300_cum_return": -0.018043,
-      "excess_vs_hs300": 0.024981,
+      "nav": 100773.79,
+      "cum_return": 0.007738,
+      "hs300_cum_return": -0.015951,
+      "excess_vs_hs300": 0.023689,
       "veto_log": [],
       "data_degraded": [],
       "violations": 0,
       "candidates_top5": [
-        "605378",
-        "000902"
+        "603666"
       ],
-      "signal_file": "quant/signals/2026-12-14_TA-36.json",
+      "signal_file": "quant/signals/2026-12-15_TA-36.json",
       "one_line": "不交易；持有 002422 科伦药业"
     },
     "TA-40": {
@@ -110,7 +111,7 @@
         {
           "code": "002221",
           "name": "东华能源",
-          "weight": 0.9731,
+          "weight": 0.9732,
           "shares": 24000,
           "cost": 4.055
         }
@@ -121,7 +122,7 @@
         "shares": 24000,
         "cost": 4.055104052999999,
         "buy_date": "2026-12-01",
-        "last": 4.04
+        "last": 4.05
       },
       "positions_now": [
         {
@@ -130,14 +131,14 @@
           "shares": 24000,
           "cost": 4.055104052999999,
           "buy_date": "2026-12-01",
-          "last": 4.04
+          "last": 4.05
         }
       ],
       "cash": 2677.5,
-      "nav": 99637.5,
-      "cum_return": -0.003625,
-      "hs300_cum_return": -0.030277,
-      "excess_vs_hs300": 0.026652,
+      "nav": 99877.5,
+      "cum_return": -0.001225,
+      "hs300_cum_return": -0.028211,
+      "excess_vs_hs300": 0.026986,
       "veto_log": [
         "非月末交易日：TA-40 只在每月最后一个交易日收盘后调仓"
       ],
@@ -145,7 +146,7 @@
       "violations": 0,
       "candidates_top5": [],
       "candidates_top5_names": [],
-      "signal_file": "quant/signals/2026-12-14_TA-40.json",
+      "signal_file": "quant/signals/2026-12-15_TA-40.json",
       "one_line": "不交易；持有 东华能源",
       "paper_start": "2026-11-30"
     },
@@ -163,8 +164,8 @@
       "cash": 100605.12,
       "nav": 100605.12,
       "cum_return": 0.006051,
-      "hs300_cum_return": -0.018043,
-      "excess_vs_hs300": 0.024094,
+      "hs300_cum_return": -0.015951,
+      "excess_vs_hs300": 0.022002,
       "veto_log": [
         "今日无『由改善象限进入领先象限』的行业ETF→不开仓"
       ],
@@ -172,7 +173,7 @@
       "violations": 0,
       "candidates_top5": [],
       "candidates_top5_names": [],
-      "signal_file": "quant/signals/2026-12-14_TA-32.json",
+      "signal_file": "quant/signals/2026-12-15_TA-32.json",
       "one_line": "不交易；空仓",
       "paper_start": "2026-11-30"
     }
@@ -187,12 +188,8 @@
       "name": "西安饮食"
     },
     {
-      "code": "000888",
-      "name": "峨眉山Ａ"
-    },
-    {
-      "code": "002017",
-      "name": "东信和平"
+      "code": "603667",
+      "name": "五洲新春"
     }
   ],
   "data_degraded": [
@@ -230,43 +227,43 @@
   },
   "resonance_rule": "TA-23 入场条件全部成立的候选(或持仓) ∩ TA-36 看多(DIF/DEA均在零轴上方且收盘站上MA20，或持仓)",
   "manju_alerts": {
-    "date": "2026-12-11",
+    "date": "2026-12-14",
     "board": {
-      "name": "短剧游戏",
-      "pct": 1.01,
-      "rank": 37,
-      "total": 287,
-      "source": "同花顺概念(运行时快照，口径不同)"
+      "name": "短剧互动游戏",
+      "pct": null,
+      "rank": null,
+      "total": null,
+      "source": null
     },
     "alerts": [
       {
         "name": "慈文传媒",
         "code": "002343",
-        "date": "2026-12-11",
+        "date": "2026-12-14",
         "source": "观察名单",
         "type": "换手率≥10%",
-        "value": "13.52%"
+        "value": "11.85%"
       },
       {
         "name": "文投控股",
         "code": "600715",
-        "date": "2026-12-11",
+        "date": "2026-12-14",
         "source": "观察名单",
         "type": "换手率≥10%",
-        "value": "12.58%"
+        "value": "13.54%"
       }
     ],
     "summary": [
       {
         "name": "慈文传媒",
         "reasons": [
-          "换手率≥10% 13.52%"
+          "换手率≥10% 11.85%"
         ]
       },
       {
         "name": "文投控股",
         "reasons": [
-          "换手率≥10% 12.58%"
+          "换手率≥10% 13.54%"
         ]
       }
     ],
@@ -274,10 +271,11 @@
     "missing": [],
     "universe_note": "仅观察名单（概念成份未取到）",
     "notes": [
-      "东方财富『短剧互动游戏』成份获取失败(HTTPError)，只检查观察名单"
+      "东方财富『短剧互动游戏』成份获取失败(HTTPError)，只检查观察名单",
+      "板块当日涨跌幅/排名获取失败"
     ],
     "rules": "当日收盘(不复权)：|涨跌幅|≥5%、涨停/跌停、量比(当日量/前5日均量)≥2或成交额≥前5日均值2倍、换手率≥10%、近3日累计|涨跌幅|≥15%",
-    "runtime_seconds": 76
+    "runtime_seconds": 126
   },
-  "runtime_seconds": 286
+  "runtime_seconds": 340
 }
