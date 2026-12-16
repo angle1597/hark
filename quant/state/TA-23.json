@@ -11,9 +11,24 @@
     "entry_date": "2026-12-02",
     "weight_stage": 0.1836,
     "breakout_level": 5.55,
-    "last": 5.96
+    "last": 5.75
   },
-  "pending": [],
+  "pending": [
+    {
+      "code": "000716",
+      "name": "黑芝麻",
+      "side": "sell",
+      "type": "market",
+      "price": 5.75,
+      "qty": 1700,
+      "target_weight": 0.0947,
+      "reason": "连续2日主力净流出且价格滞涨(<1%)→减半",
+      "invalid_if": "无（风控离场，开盘市价执行）",
+      "divergence": false,
+      "exec_date": "2026-12-17",
+      "agent_id": "TA-23"
+    }
+  ],
   "nav_history": [
     {
       "date": "2026-11-27",
@@ -105,6 +120,13 @@
       "nav_ratio": 0.977737,
       "hs300": 3991.33,
       "hs300_ratio": 0.982346
+    },
+    {
+      "date": "2026-12-16",
+      "nav": 97101.65,
+      "nav_ratio": 0.971017,
+      "hs300": 3995.2,
+      "hs300_ratio": 0.983298
     }
   ],
   "trades": [
