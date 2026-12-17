@@ -1,17 +1,17 @@
 {
   "agent_id": "TA-23",
   "initial_capital": 100000,
-  "cash": 78701.65345184001,
+  "cash": 88372.02649374002,
   "position": {
     "code": "000716",
     "name": "黑芝麻",
-    "shares": 3200,
+    "shares": 1500,
     "cost": 6.1777758041999995,
     "buy_date": "2026-12-02",
     "entry_date": "2026-12-02",
-    "weight_stage": 0.1836,
+    "weight_stage": 0.0947,
     "breakout_level": 5.55,
-    "last": 5.75
+    "last": 5.73
   },
   "pending": [
     {
@@ -19,13 +19,13 @@
       "name": "黑芝麻",
       "side": "sell",
       "type": "market",
-      "price": 5.75,
-      "qty": 1700,
-      "target_weight": 0.0947,
+      "price": 5.73,
+      "qty": 800,
+      "target_weight": 0.0443,
       "reason": "连续2日主力净流出且价格滞涨(<1%)→减半",
       "invalid_if": "无（风控离场，开盘市价执行）",
       "divergence": false,
-      "exec_date": "2026-12-17",
+      "exec_date": "2026-12-18",
       "agent_id": "TA-23"
     }
   ],
@@ -127,6 +127,13 @@
       "nav_ratio": 0.971017,
       "hs300": 3995.2,
       "hs300_ratio": 0.983298
+    },
+    {
+      "date": "2026-12-17",
+      "nav": 96967.03,
+      "nav_ratio": 0.96967,
+      "hs300": 3992.54,
+      "hs300_ratio": 0.982644
     }
   ],
   "trades": [
@@ -195,6 +202,23 @@
       "status": "filled",
       "fill_price": 5.7043,
       "fee": 14.31
+    },
+    {
+      "code": "000716",
+      "name": "黑芝麻",
+      "side": "sell",
+      "type": "market",
+      "price": 5.75,
+      "qty": 1700,
+      "target_weight": 0.0947,
+      "reason": "连续2日主力净流出且价格滞涨(<1%)→减半",
+      "invalid_if": "无（风控离场，开盘市价执行）",
+      "divergence": false,
+      "exec_date": "2026-12-17",
+      "agent_id": "TA-23",
+      "status": "filled",
+      "fill_price": 5.6943,
+      "fee": 9.94
     }
   ],
   "violations": 0,
