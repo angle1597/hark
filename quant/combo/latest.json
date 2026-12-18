@@ -1,75 +1,75 @@
 {
- "date": "2026-12-17",
- "generated_at": "2026-12-17 23:21 北京",
+ "date": "2026-12-18",
+ "generated_at": "2026-12-18 23:18 北京",
  "disclaimer": "研究观察，不构成投资建议",
  "strategy": "综合策略 V3：投票制（进入四派各自前10%的票数，平均百分位作并列裁决）+ 股价≥2元 + 沪深300<MA120空仓（周末检查，跌出前5%才换）",
  "market_filter": {
   "enabled": true,
-  "hs300": 3992.54,
-  "ma120": 4394.9,
+  "hs300": 3990.7,
+  "ma120": 4386.32,
   "weak": true
  },
  "top1": {
-  "name": "伟星股份",
-  "code": "002003",
-  "close": 12.98,
-  "limit_price": 13.24,
-  "combined_score": 2.8341,
+  "name": "江阴银行",
+  "code": "002807",
+  "close": 4.3,
+  "limit_price": 4.39,
+  "combined_score": 2.8384,
   "combined_rank": 1,
   "components": {
    "TA-23": {
     "school": "资金流向派",
-    "pct_rank": 0.6882,
-    "raw": 0.02497
+    "pct_rank": 0.8366,
+    "raw": 0.05378
    },
    "TA-36": {
     "school": "MACD趋势派",
-    "pct_rank": 0.7219,
-    "raw": 0.00946
+    "pct_rank": 0.5528,
+    "raw": 0.00016
    },
    "TA-40": {
     "school": "技术因子派",
-    "pct_rank": 0.9565,
-    "raw": 2.3907
+    "pct_rank": 0.9735,
+    "raw": 2.76443
    },
    "LGB": {
     "school": "Alpha158+LightGBM",
-    "pct_rank": 0.97,
-    "raw": 0.05585
+    "pct_rank": 0.9905,
+    "raw": 0.06001
    }
   }
  },
  "top5": [
   {
-   "name": "伟星股份",
-   "score": 2.8341
+   "name": "江阴银行",
+   "score": 2.8384
   },
   {
-   "name": "兴蓉环境",
-   "score": 2.8152
+   "name": "森马服饰",
+   "score": 2.8154
   },
   {
-   "name": "涪陵榨菜",
-   "score": 2.8101
+   "name": "圣农发展",
+   "score": 2.8115
   },
   {
-   "name": "中南传媒",
-   "score": 2.8025
+   "name": "南钢股份",
+   "score": 2.8081
   },
   {
-   "name": "皖能电力",
-   "score": 2.7952
+   "name": "福建高速",
+   "score": 2.8079
   }
  ],
- "universe_size": 1320,
- "next_trade_day": "2026-12-18",
- "week_end_check": false,
+ "universe_size": 1449,
+ "next_trade_day": "2026-12-21",
+ "week_end_check": true,
  "paper": {
   "start": "2026-12-02",
   "capital": 100000.0,
   "nav": 100000.0,
   "cum_return": 0.0,
-  "hs300_cum_return": -0.0205,
+  "hs300_cum_return": -0.0209,
   "cash": 100000.0,
   "position": null,
   "orders_next_day": [],
@@ -77,7 +77,7 @@
   "status": "运行中"
  },
  "data": {
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-18",
   "refresh_failed_codes": 0,
   "notes": [
    "TA-23 资金流用『成交额×涨跌方向』降级估算（与回测同口径），不是腾讯真实主力数据",
