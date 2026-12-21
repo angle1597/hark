@@ -3,7 +3,21 @@
   "initial_capital": 100000,
   "cash": 100605.12249566859,
   "positions": {},
-  "pending": [],
+  "pending": [
+    {
+      "code": "512660",
+      "name": "军工ETF",
+      "side": "buy",
+      "type": "limit",
+      "price": 0.999,
+      "qty": 100600,
+      "target_weight": 1.0,
+      "reason": "RRG 由改善象限进入领先象限、RS 5日动量0.61%(候选中最高)→满仓",
+      "invalid_if": "开盘价>0.999且全天未触及则撤单",
+      "exec_date": "2026-12-22",
+      "agent_id": "TA-32"
+    }
+  ],
   "nav_history": [
     {
       "date": "2026-11-27",
@@ -116,6 +130,13 @@
       "nav_ratio": 1.006051,
       "hs300": 3990.7,
       "hs300_ratio": 0.982191
+    },
+    {
+      "date": "2026-12-21",
+      "nav": 100605.12,
+      "nav_ratio": 1.006051,
+      "hs300": 3987.46,
+      "hs300_ratio": 0.981393
     }
   ],
   "trades": [
