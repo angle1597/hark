@@ -11,7 +11,7 @@
     "entry_date": "2026-12-02",
     "weight_stage": 0.0443,
     "breakout_level": 5.55,
-    "last": 5.98
+    "last": 6.02
   },
   "pending": [],
   "nav_history": [
@@ -133,6 +133,13 @@
       "nav_ratio": 0.971381,
       "hs300": 3987.46,
       "hs300_ratio": 0.981393
+    },
+    {
+      "date": "2026-12-22",
+      "nav": 97166.09,
+      "nav_ratio": 0.971661,
+      "hs300": 3956.55,
+      "hs300_ratio": 0.973786
     }
   ],
   "trades": [
