@@ -1,75 +1,75 @@
 {
- "date": "2026-12-21",
- "generated_at": "2026-12-22 02:10 北京",
+ "date": "2026-12-22",
+ "generated_at": "2026-12-23 00:08 北京",
  "disclaimer": "研究观察，不构成投资建议",
  "strategy": "综合策略 V3：投票制（进入四派各自前10%的票数，平均百分位作并列裁决）+ 股价≥2元 + 沪深300<MA120空仓（周末检查，跌出前5%才换）",
  "market_filter": {
   "enabled": true,
-  "hs300": 3987.46,
-  "ma120": 4378.98,
+  "hs300": 3956.55,
+  "ma120": 4370.9,
   "weak": true
  },
  "top1": {
-  "name": "洪城环境",
-  "code": "600461",
-  "close": 8.68,
-  "limit_price": 8.85,
-  "combined_score": 2.8052,
+  "name": "安徽合力",
+  "code": "600761",
+  "close": 16.12,
+  "limit_price": 16.44,
+  "combined_score": 2.8337,
   "combined_rank": 1,
   "components": {
    "TA-23": {
     "school": "资金流向派",
-    "pct_rank": 0.6626,
-    "raw": 0.01812
+    "pct_rank": 0.6875,
+    "raw": 0.01342
    },
    "TA-36": {
     "school": "MACD趋势派",
-    "pct_rank": 0.616,
-    "raw": 0.00362
+    "pct_rank": 0.763,
+    "raw": 0.01263
    },
    "TA-40": {
     "school": "技术因子派",
-    "pct_rank": 0.961,
-    "raw": 2.46532
+    "pct_rank": 0.9005,
+    "raw": 1.87146
    },
    "LGB": {
     "school": "Alpha158+LightGBM",
-    "pct_rank": 0.9812,
-    "raw": 0.05847
+    "pct_rank": 0.9837,
+    "raw": 0.05664
    }
   }
  },
  "top5": [
   {
-   "name": "洪城环境",
-   "score": 2.8052
+   "name": "安徽合力",
+   "score": 2.8337
   },
   {
-   "name": "江阴银行",
-   "score": 2.7802
+   "name": "南钢股份",
+   "score": 2.7964
   },
   {
-   "name": "盘江股份",
-   "score": 2.7794
+   "name": "威孚高科",
+   "score": 2.7786
   },
   {
-   "name": "天津港",
-   "score": 2.7782
+   "name": "柳    工",
+   "score": 2.776
   },
   {
-   "name": "张家港行",
-   "score": 2.7727
+   "name": "新洋丰",
+   "score": 2.7753
   }
  ],
- "universe_size": 1473,
- "next_trade_day": "2026-12-22",
+ "universe_size": 1389,
+ "next_trade_day": "2026-12-23",
  "week_end_check": false,
  "paper": {
   "start": "2026-12-02",
   "capital": 100000.0,
   "nav": 100000.0,
   "cum_return": 0.0,
-  "hs300_cum_return": -0.0217,
+  "hs300_cum_return": -0.0293,
   "cash": 100000.0,
   "position": null,
   "orders_next_day": [],
@@ -77,7 +77,7 @@
   "status": "运行中"
  },
  "data": {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "refresh_failed_codes": 0,
   "notes": [
    "TA-23 资金流用『成交额×涨跌方向』降级估算（与回测同口径），不是腾讯真实主力数据",
