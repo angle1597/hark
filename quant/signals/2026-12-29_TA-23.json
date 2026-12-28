@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-29",
+  "agent_id": "TA-23",
+  "school": "资金流向派",
+  "market_view": {
+    "regime": "down",
+    "confidence": 0.5,
+    "note": "主板(成交额≥1亿)主力净流入：T-1 -55亿、5日 -818亿；沪深300 跌破MA20"
+  },
+  "signal": {
+    "net_inflow_5d": 697309100.0,
+    "flow_strength": 0.06412,
+    "consecutive_days": 4,
+    "dragon_tiger": "上榜，机构专用买入占比25%"
+  },
+  "orders": [
+    {
+      "code": "002212",
+      "name": "天融信",
+      "side": "buy",
+      "type": "limit",
+      "price": 9.51,
+      "qty": 4000,
+      "target_weight": 0.4,
+      "reason": "连续4日主力净流入、资金强度6.41%>0.5%、突破20日高点→建仓40%",
+      "invalid_if": "开盘价>9.51且全天未触及则撤单；资金强度转负且跌破MA20(6.96)即清仓；次日主力即流出视为脉冲失效"
+    }
+  ],
+  "positions_after": [
+    {
+      "code": "002212",
+      "weight": 0.3848,
+      "stop": 6.96
+    }
+  ],
+  "cash_weight": 0.6152,
+  "data_degraded": true,
+  "veto_log": [
+    "002448中原内配：单日脉冲式流入(次日即流出)→不交易"
+  ],
+  "self_check": {
+    "data_date": "2026-12-28",
+    "no_future_data": true,
+    "within_universe": true,
+    "lot_size_ok": true
+  },
+  "confidence": 0.5,
+  "one_line": "买入 002212 天融信 4000股，目标仓位40%",
+  "disclaimer": "研究观察，不构成投资建议",
+  "precheck": {
+    "多日数据而非单日": true,
+    "资金强度除以流通市值": true,
+    "未用北向实时数据": true
+  }
+}

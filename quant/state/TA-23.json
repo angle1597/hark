@@ -1,31 +1,21 @@
 {
   "agent_id": "TA-23",
   "initial_capital": 100000,
-  "cash": 92952.09491566003,
-  "position": {
-    "code": "000716",
-    "name": "黑芝麻",
-    "shares": 700,
-    "cost": 6.1777758041999995,
-    "buy_date": "2026-12-02",
-    "entry_date": "2026-12-02",
-    "weight_stage": 0.0443,
-    "breakout_level": 5.55,
-    "last": 5.71
-  },
+  "cash": 96875.15658200003,
+  "position": null,
   "pending": [
     {
-      "code": "000716",
-      "name": "黑芝麻",
-      "side": "sell",
-      "type": "market",
-      "price": 5.71,
-      "qty": 700,
-      "target_weight": 0.0,
-      "reason": "资金强度转负且跌破MA20→清仓",
-      "invalid_if": "无（风控离场，开盘市价执行）",
-      "divergence": false,
-      "exec_date": "2026-12-25",
+      "code": "002212",
+      "name": "天融信",
+      "side": "buy",
+      "type": "limit",
+      "price": 9.51,
+      "qty": 4000,
+      "target_weight": 0.4,
+      "reason": "连续4日主力净流入、资金强度6.41%>0.5%、突破20日高点→建仓40%",
+      "invalid_if": "开盘价>9.51且全天未触及则撤单；资金强度转负且跌破MA20(6.96)即清仓；次日主力即流出视为脉冲失效",
+      "breakout_level": 8.47,
+      "exec_date": "2026-12-29",
       "agent_id": "TA-23"
     }
   ],
@@ -169,6 +159,13 @@
       "nav_ratio": 0.969491,
       "hs300": 3929.5,
       "hs300_ratio": 0.967128
+    },
+    {
+      "date": "2026-12-28",
+      "nav": 96875.16,
+      "nav_ratio": 0.968752,
+      "hs300": 3899.96,
+      "hs300_ratio": 0.959858
     }
   ],
   "trades": [
@@ -271,6 +268,23 @@
       "status": "filled",
       "fill_price": 5.7343,
       "fee": 7.34
+    },
+    {
+      "code": "000716",
+      "name": "黑芝麻",
+      "side": "sell",
+      "type": "market",
+      "price": 5.71,
+      "qty": 700,
+      "target_weight": 0.0,
+      "reason": "资金强度转负且跌破MA20→清仓",
+      "invalid_if": "无（风控离场，开盘市价执行）",
+      "divergence": false,
+      "exec_date": "2026-12-25",
+      "agent_id": "TA-23",
+      "status": "filled",
+      "fill_price": 5.6144,
+      "fee": 7.0
     }
   ],
   "violations": 0,

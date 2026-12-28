@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-29",
+  "agent_id": "TA-36",
+  "school": "MACD / 趋势指标派",
+  "market_view": {
+    "regime": "down",
+    "confidence": 0.6,
+    "note": "沪深300 DIF=-33.8、DEA=-26.8 均在零轴下方，只做减仓"
+  },
+  "signal": {
+    "dif": -0.1549,
+    "dea": 0.1831,
+    "hist": -0.676,
+    "divergence": "无顶背离",
+    "above_zero": false
+  },
+  "orders": [
+    {
+      "code": "002422",
+      "name": "科伦药业",
+      "side": "sell",
+      "type": "market",
+      "price": 42.1,
+      "qty": 1000,
+      "target_weight": 0.0,
+      "reason": "DIF跌破零轴→清仓",
+      "invalid_if": "无（风控离场，开盘市价执行）"
+    }
+  ],
+  "positions_after": [],
+  "cash_weight": 1,
+  "data_degraded": true,
+  "veto_log": [],
+  "self_check": {
+    "data_date": "2026-12-28",
+    "no_future_data": true,
+    "within_universe": true,
+    "lot_size_ok": true
+  },
+  "confidence": 0.5,
+  "one_line": "卖出 002422 科伦药业 1000股，目标仓位0%",
+  "disclaimer": "研究观察，不构成投资建议",
+  "precheck": {
+    "EMA参数12/26/9": true,
+    "背离设10%最小差距": true,
+    "未在零轴下方开仓": true
+  }
+}
