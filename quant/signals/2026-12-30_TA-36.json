@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-30",
+  "agent_id": "TA-36",
+  "school": "MACD / 趋势指标派",
+  "market_view": {
+    "regime": "down",
+    "confidence": 0.6,
+    "note": "沪深300 DIF=-34.6、DEA=-28.4 均在零轴下方，只做减仓"
+  },
+  "signal": {
+    "dif": 1.5741,
+    "dea": 1.4906,
+    "hist": 0.1669,
+    "divergence": "无顶背离",
+    "above_zero": true
+  },
+  "orders": [
+    {
+      "code": "003029",
+      "name": "吉大正元",
+      "side": "buy",
+      "type": "limit",
+      "price": 26.48,
+      "qty": 1800,
+      "target_weight": 0.5,
+      "reason": "零轴上方二次金叉且收盘在MA20之上→建仓50%",
+      "invalid_if": "开盘价>26.48且全天未触及则撤单；DIF跌破零轴即清仓；收盘跌破MA20(23.13)视为信号失效"
+    }
+  ],
+  "positions_after": [
+    {
+      "code": "003029",
+      "weight": 0.4793,
+      "stop": 23.13
+    }
+  ],
+  "cash_weight": 0.5207,
+  "data_degraded": true,
+  "veto_log": [],
+  "self_check": {
+    "data_date": "2026-12-29",
+    "no_future_data": true,
+    "within_universe": true,
+    "lot_size_ok": true
+  },
+  "confidence": 0.5,
+  "one_line": "买入 003029 吉大正元 1800股，目标仓位50%",
+  "disclaimer": "研究观察，不构成投资建议",
+  "precheck": {
+    "EMA参数12/26/9": true,
+    "背离设10%最小差距": true,
+    "未在零轴下方开仓": true
+  }
+}

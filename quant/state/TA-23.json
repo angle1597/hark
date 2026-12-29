@@ -1,24 +1,19 @@
 {
   "agent_id": "TA-23",
   "initial_capital": 100000,
-  "cash": 96875.15658200003,
-  "position": null,
-  "pending": [
-    {
-      "code": "002212",
-      "name": "天融信",
-      "side": "buy",
-      "type": "limit",
-      "price": 9.51,
-      "qty": 4000,
-      "target_weight": 0.4,
-      "reason": "连续4日主力净流入、资金强度6.41%>0.5%、突破20日高点→建仓40%",
-      "invalid_if": "开盘价>9.51且全天未触及则撤单；资金强度转负且跌破MA20(6.96)即清仓；次日主力即流出视为脉冲失效",
-      "breakout_level": 8.47,
-      "exec_date": "2026-12-29",
-      "agent_id": "TA-23"
-    }
-  ],
+  "cash": 59868.57737240003,
+  "position": {
+    "code": "002212",
+    "name": "天融信",
+    "shares": 4000,
+    "cost": 9.251644802399998,
+    "buy_date": "2026-12-29",
+    "entry_date": "2026-12-29",
+    "weight_stage": 0.4,
+    "breakout_level": 8.47,
+    "last": 10.25
+  },
+  "pending": [],
   "nav_history": [
     {
       "date": "2026-11-27",
@@ -166,6 +161,13 @@
       "nav_ratio": 0.968752,
       "hs300": 3899.96,
       "hs300_ratio": 0.959858
+    },
+    {
+      "date": "2026-12-29",
+      "nav": 100868.58,
+      "nav_ratio": 1.008686,
+      "hs300": 3912.01,
+      "hs300_ratio": 0.962824
     }
   ],
   "trades": [
@@ -285,6 +287,23 @@
       "status": "filled",
       "fill_price": 5.6144,
       "fee": 7.0
+    },
+    {
+      "code": "002212",
+      "name": "天融信",
+      "side": "buy",
+      "type": "limit",
+      "price": 9.51,
+      "qty": 4000,
+      "target_weight": 0.4,
+      "reason": "连续4日主力净流入、资金强度6.41%>0.5%、突破20日高点→建仓40%",
+      "invalid_if": "开盘价>9.51且全天未触及则撤单；资金强度转负且跌破MA20(6.96)即清仓；次日主力即流出视为脉冲失效",
+      "breakout_level": 8.47,
+      "exec_date": "2026-12-29",
+      "agent_id": "TA-23",
+      "status": "filled",
+      "fill_price": 9.2492,
+      "fee": 9.62
     }
   ],
   "violations": 0,
