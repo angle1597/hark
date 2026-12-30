@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-30",
-  "data_as_of": "2026-12-29",
-  "generated_at": "2026-12-30 00:42 北京",
+  "date": "2026-12-31",
+  "data_as_of": "2026-12-30",
+  "generated_at": "2026-12-31 00:25 北京",
   "disclaimer": "研究观察，不构成投资建议",
   "strategies": {
     "TA-23": {
@@ -9,15 +9,15 @@
       "market_view": {
         "regime": "down",
         "confidence": 0.5,
-        "note": "主板(成交额≥1亿)主力净流入：T-1 64亿、5日 -480亿；沪深300 跌破MA20"
+        "note": "主板(成交额≥1亿)主力净流入：T-1 -65亿、5日 -343亿；沪深300 跌破MA20"
       },
       "orders": [],
       "positions": [
         {
           "code": "002212",
           "name": "天融信",
-          "weight": 0.4065,
-          "stop": 7.18,
+          "weight": 0.4107,
+          "stop": 7.39,
           "shares": 4000,
           "cost": 9.252
         }
@@ -31,13 +31,13 @@
         "entry_date": "2026-12-29",
         "weight_stage": 0.4,
         "breakout_level": 8.47,
-        "last": 10.25
+        "last": 10.43
       },
       "cash": 59868.58,
-      "nav": 100868.58,
-      "cum_return": 0.008686,
-      "hs300_cum_return": -0.037176,
-      "excess_vs_hs300": 0.045862,
+      "nav": 101588.58,
+      "cum_return": 0.015886,
+      "hs300_cum_return": -0.027698,
+      "excess_vs_hs300": 0.043584,
       "veto_log": [],
       "data_degraded": [
         "东方财富逐日个股资金流不可用(海外IP限流)，连续净流入天数改用『成交额与涨跌幅估算』(原文降级方案)，5日累计主力净流入仍用腾讯真实主力数据",
@@ -48,13 +48,13 @@
       ],
       "violations": 0,
       "candidates_top5": [
+        "002439",
+        "001257",
         "002212",
-        "603270",
-        "001339",
-        "603138",
-        "002912"
+        "002735",
+        "603169"
       ],
-      "signal_file": "quant/signals/2026-12-30_TA-23.json",
+      "signal_file": "quant/signals/2026-12-31_TA-23.json",
       "one_line": "不交易；持有 002212 天融信"
     },
     "TA-36": {
@@ -62,28 +62,28 @@
       "market_view": {
         "regime": "down",
         "confidence": 0.6,
-        "note": "沪深300 DIF=-34.6、DEA=-28.4 均在零轴下方，只做减仓"
+        "note": "沪深300 DIF=-31.8、DEA=-29.0 均在零轴下方，只做减仓"
       },
       "orders": [
         {
-          "code": "003029",
-          "name": "吉大正元",
+          "code": "000039",
+          "name": "中集集团",
           "side": "buy",
           "type": "limit",
-          "price": 26.48,
-          "qty": 1800,
+          "price": 10.87,
+          "qty": 4400,
           "target_weight": 0.5,
           "reason": "零轴上方二次金叉且收盘在MA20之上→建仓50%",
-          "invalid_if": "开盘价>26.48且全天未触及则撤单；DIF跌破零轴即清仓；收盘跌破MA20(23.13)视为信号失效"
+          "invalid_if": "开盘价>10.87且全天未触及则撤单；DIF跌破零轴即清仓；收盘跌破MA20(10.15)视为信号失效"
         }
       ],
       "positions": [
         {
-          "code": "003029",
-          "name": "吉大正元",
-          "weight": 0.4793,
-          "stop": 23.13,
-          "shares": 1800,
+          "code": "000039",
+          "name": "中集集团",
+          "weight": 0.4811,
+          "stop": 10.15,
+          "shares": 4400,
           "cost": null
         }
       ],
@@ -91,19 +91,22 @@
       "cash": 97499.5,
       "nav": 97499.5,
       "cum_return": -0.025005,
-      "hs300_cum_return": -0.037176,
-      "excess_vs_hs300": 0.012171,
+      "hs300_cum_return": -0.027698,
+      "excess_vs_hs300": 0.002693,
       "veto_log": [],
       "data_degraded": [
         "一日游游资席位识别：免费源无游资席位库，跳过"
       ],
       "violations": 0,
       "candidates_top5": [
-        "003029",
-        "002657"
+        "000039",
+        "600710",
+        "600436",
+        "000423",
+        "002507"
       ],
-      "signal_file": "quant/signals/2026-12-30_TA-36.json",
-      "one_line": "买入 003029 吉大正元 1800股，目标仓位50%"
+      "signal_file": "quant/signals/2026-12-31_TA-36.json",
+      "one_line": "买入 000039 中集集团 4400股，目标仓位50%"
     },
     "TA-40": {
       "school": "技术因子派（反转+换手+波动，单只，月末调仓）",
@@ -117,7 +120,7 @@
         {
           "code": "002221",
           "name": "东华能源",
-          "weight": 0.96,
+          "weight": 0.9636,
           "shares": 24000,
           "cost": 4.055
         }
@@ -128,7 +131,7 @@
         "shares": 24000,
         "cost": 4.055104052999999,
         "buy_date": "2026-12-01",
-        "last": 2.68
+        "last": 2.95
       },
       "positions_now": [
         {
@@ -137,14 +140,14 @@
           "shares": 24000,
           "cost": 4.055104052999999,
           "buy_date": "2026-12-01",
-          "last": 2.68
+          "last": 2.95
         }
       ],
       "cash": 2677.5,
-      "nav": 66997.5,
-      "cum_return": -0.330025,
-      "hs300_cum_return": -0.049172,
-      "excess_vs_hs300": -0.280853,
+      "nav": 73477.5,
+      "cum_return": -0.265225,
+      "hs300_cum_return": -0.039812,
+      "excess_vs_hs300": -0.225413,
       "veto_log": [
         "非月末交易日：TA-40 只在每月最后一个交易日收盘后调仓"
       ],
@@ -152,7 +155,7 @@
       "violations": 0,
       "candidates_top5": [],
       "candidates_top5_names": [],
-      "signal_file": "quant/signals/2026-12-30_TA-40.json",
+      "signal_file": "quant/signals/2026-12-31_TA-40.json",
       "one_line": "不交易；持有 东华能源",
       "paper_start": "2026-11-30"
     },
@@ -168,7 +171,7 @@
         {
           "code": "512660",
           "name": "军工ETF",
-          "weight": 0.9759,
+          "weight": 0.9757,
           "shares": 100600,
           "cost": 0.977
         }
@@ -179,7 +182,7 @@
         "shares": 100600,
         "cost": 0.976546636128,
         "buy_date": "2026-12-22",
-        "last": 0.95
+        "last": 0.945
       },
       "positions_now": [
         {
@@ -188,48 +191,52 @@
           "shares": 100600,
           "cost": 0.976546636128,
           "buy_date": "2026-12-22",
-          "last": 0.95
+          "last": 0.945
         }
       ],
       "cash": 2364.53,
-      "nav": 97934.53,
-      "cum_return": -0.020655,
-      "hs300_cum_return": -0.037176,
-      "excess_vs_hs300": 0.016521,
+      "nav": 97431.53,
+      "cum_return": -0.025685,
+      "hs300_cum_return": -0.027698,
+      "excess_vs_hs300": 0.002013,
       "veto_log": [],
       "data_degraded": [],
       "violations": 0,
-      "candidates_top5": [],
-      "candidates_top5_names": [],
-      "signal_file": "quant/signals/2026-12-30_TA-32.json",
+      "candidates_top5": [
+        "515210"
+      ],
+      "candidates_top5_names": [
+        "钢铁ETF"
+      ],
+      "signal_file": "quant/signals/2026-12-31_TA-32.json",
       "one_line": "不交易；持有 军工ETF",
       "paper_start": "2026-11-30"
     }
   },
   "resonance": [
     {
-      "code": "001339",
-      "name": "智微智能"
+      "code": "001332",
+      "name": "锡装股份"
     },
     {
       "code": "002212",
       "name": "天融信"
     },
     {
-      "code": "002235",
-      "name": "安妮股份"
+      "code": "002439",
+      "name": "启明星辰"
     },
     {
-      "code": "002912",
-      "name": "中新赛克"
+      "code": "002735",
+      "name": "王子新材"
     },
     {
-      "code": "600135",
-      "name": "乐凯胶片"
+      "code": "600444",
+      "name": "国机通用"
     },
     {
-      "code": "603270",
-      "name": "金帝股份"
+      "code": "603169",
+      "name": "兰石重装"
     }
   ],
   "data_degraded": [
@@ -270,56 +277,75 @@
   },
   "resonance_rule": "TA-23 入场条件全部成立的候选(或持仓) ∩ TA-36 看多(DIF/DEA均在零轴上方且收盘站上MA20，或持仓)",
   "manju_alerts": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "board": {
-      "name": "短剧互动游戏",
-      "pct": null,
-      "rank": null,
-      "total": null,
-      "source": null
+      "name": "短剧游戏",
+      "pct": -1.26,
+      "rank": 111,
+      "total": 387,
+      "source": "同花顺概念(运行时快照，口径不同)"
     },
     "alerts": [
       {
-        "name": "欢瑞世纪",
-        "code": "000892",
-        "date": "2026-12-29",
-        "source": "观察名单",
-        "type": "涨停",
-        "value": "+10.13%"
-      },
-      {
-        "name": "欢瑞世纪",
-        "code": "000892",
-        "date": "2026-12-29",
+        "name": "博纳影业",
+        "code": "001330",
+        "date": "2026-12-30",
         "source": "观察名单",
         "type": "涨跌幅≥5%",
-        "value": "+10.13%"
+        "value": "+7.31%"
+      },
+      {
+        "name": "文投控股",
+        "code": "600715",
+        "date": "2026-12-30",
+        "source": "观察名单",
+        "type": "涨跌幅≥5%",
+        "value": "-8.07%"
       },
       {
         "name": "欢瑞世纪",
         "code": "000892",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
+        "source": "观察名单",
+        "type": "涨跌幅≥5%",
+        "value": "-5.75%"
+      },
+      {
+        "name": "欢瑞世纪",
+        "code": "000892",
+        "date": "2026-12-30",
         "source": "观察名单",
         "type": "量比≥2",
-        "value": "3.31"
+        "value": "2.36"
       },
       {
         "name": "欢瑞世纪",
         "code": "000892",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "source": "观察名单",
         "type": "成交额≥5日均值2倍",
-        "value": "1.19亿(为5日均值2.6倍)"
+        "value": "1.05亿(为5日均值2.1倍)"
       }
     ],
     "summary": [
       {
+        "name": "博纳影业",
+        "reasons": [
+          "涨跌幅≥5% +7.31%"
+        ]
+      },
+      {
+        "name": "文投控股",
+        "reasons": [
+          "涨跌幅≥5% -8.07%"
+        ]
+      },
+      {
         "name": "欢瑞世纪",
         "reasons": [
-          "涨停 +10.13%",
-          "涨跌幅≥5% +10.13%",
-          "量比≥2 3.31",
-          "成交额≥5日均值2倍 1.19亿(为5日均值2.6倍)"
+          "涨跌幅≥5% -5.75%",
+          "量比≥2 2.36",
+          "成交额≥5日均值2倍 1.05亿(为5日均值2.1倍)"
         ]
       }
     ],
@@ -327,11 +353,10 @@
     "missing": [],
     "universe_note": "仅观察名单（概念成份未取到）",
     "notes": [
-      "东方财富『短剧互动游戏』成份获取失败(HTTPError)，只检查观察名单",
-      "板块当日涨跌幅/排名获取失败"
+      "东方财富『短剧互动游戏』成份获取失败(HTTPError)，只检查观察名单"
     ],
     "rules": "当日收盘(不复权)：|涨跌幅|≥5%、涨停/跌停、量比(当日量/前5日均量)≥2或成交额≥前5日均值2倍、换手率≥10%、近3日累计|涨跌幅|≥15%",
-    "runtime_seconds": 224
+    "runtime_seconds": 76
   },
-  "runtime_seconds": 411
+  "runtime_seconds": 247
 }

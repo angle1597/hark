@@ -5,17 +5,17 @@
   "position": null,
   "pending": [
     {
-      "code": "003029",
-      "name": "吉大正元",
+      "code": "000039",
+      "name": "中集集团",
       "side": "buy",
       "type": "limit",
-      "price": 26.48,
-      "qty": 1800,
+      "price": 10.87,
+      "qty": 4400,
       "target_weight": 0.5,
       "reason": "零轴上方二次金叉且收盘在MA20之上→建仓50%",
-      "invalid_if": "开盘价>26.48且全天未触及则撤单；DIF跌破零轴即清仓；收盘跌破MA20(23.13)视为信号失效",
+      "invalid_if": "开盘价>10.87且全天未触及则撤单；DIF跌破零轴即清仓；收盘跌破MA20(10.15)视为信号失效",
       "breakout_level": null,
-      "exec_date": "2026-12-30",
+      "exec_date": "2026-12-31",
       "agent_id": "TA-36"
     }
   ],
@@ -173,6 +173,13 @@
       "nav_ratio": 0.974995,
       "hs300": 3912.01,
       "hs300_ratio": 0.962824
+    },
+    {
+      "date": "2026-12-30",
+      "nav": 97499.5,
+      "nav_ratio": 0.974995,
+      "hs300": 3950.52,
+      "hs300_ratio": 0.972302
     }
   ],
   "trades": [
@@ -209,6 +216,22 @@
       "status": "filled",
       "fill_price": 42.1878,
       "fee": 32.06
+    },
+    {
+      "code": "003029",
+      "name": "吉大正元",
+      "side": "buy",
+      "type": "limit",
+      "price": 26.48,
+      "qty": 1800,
+      "target_weight": 0.5,
+      "reason": "零轴上方二次金叉且收盘在MA20之上→建仓50%",
+      "invalid_if": "开盘价>26.48且全天未触及则撤单；DIF跌破零轴即清仓；收盘跌破MA20(23.13)视为信号失效",
+      "breakout_level": null,
+      "exec_date": "2026-12-30",
+      "agent_id": "TA-36",
+      "status": "unfilled",
+      "note": "全天未触及限价，收盘撤销(unfilled)"
     }
   ],
   "violations": 0,
