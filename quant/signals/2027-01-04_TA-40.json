@@ -1,0 +1,49 @@
+{
+  "date": "2027-01-04",
+  "agent_id": "TA-40",
+  "school": "技术因子派（反转+换手+波动，单只，月末调仓）",
+  "data_as_of": "2026-12-31",
+  "signal": {
+    "universe_n": 1366,
+    "top1": "000727",
+    "top1_name": "冠捷科技",
+    "top1_rank": 1
+  },
+  "orders": [
+    {
+      "code": "002221",
+      "name": "东华能源",
+      "side": "sell",
+      "type": "market",
+      "price": 2.69,
+      "qty": 24000,
+      "target_weight": 0.0,
+      "reason": "月末排名74/1366，第1名已换成冠捷科技→卖旧换新",
+      "invalid_if": "无（离场，开盘市价执行）"
+    },
+    {
+      "code": "000727",
+      "name": "冠捷科技",
+      "side": "buy",
+      "type": "limit",
+      "price": 1.57,
+      "qty": 42600,
+      "target_weight": 1.0,
+      "reason": "月末技术因子(20日反转+低换手+低波动，市值中性)排名第1/1366→单只满仓",
+      "invalid_if": "开盘价>1.57且全天未触及则撤单"
+    }
+  ],
+  "positions_after": [
+    {
+      "code": "000727",
+      "name": "冠捷科技",
+      "weight": 0.9757,
+      "shares": 42600,
+      "cost": null
+    }
+  ],
+  "cash_weight": 0.0243,
+  "veto_log": [],
+  "one_line": "卖出 东华能源 24000股；买入 冠捷科技 42600股",
+  "disclaimer": "研究观察，不构成投资建议"
+}
